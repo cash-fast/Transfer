@@ -519,23 +519,23 @@
   .pending-timer-box .label { font-size: 0.7rem; color: var(--text-muted); margin-top: 0.3rem; }
   .pending-timer-box .label .hl-danger { color: var(--danger); font-weight: 800; }
 
-  /* ===== بطاقة الغرامة (الجديدة) ===== */
-  .penalty-card {
-    background: linear-gradient(145deg, #FFFFFF, var(--danger-light));
+  /* ===== بطاقة الإنذار التحذيري (الجديدة) ===== */
+  .warning-alert-card {
+    background: linear-gradient(145deg, #FFFFFF, #FEF3C7);
     border-radius: var(--radius-lg);
     padding: 1.8rem 1.2rem;
-    border: 3px solid var(--danger);
+    border: 3px solid var(--warning);
     text-align: center;
     position: relative; z-index: 1;
-    box-shadow: 0 8px 32px rgba(220,38,38,0.15);
+    box-shadow: 0 8px 32px rgba(217,119,6,0.15);
     overflow: hidden;
   }
-  .penalty-card::before {
+  .warning-alert-card::before {
     content: '';
     position: absolute;
     top: 0; left: 0; right: 0;
-    height: 5px;
-    background: linear-gradient(90deg, var(--danger), var(--warning), var(--danger));
+    height: 6px;
+    background: linear-gradient(90deg, var(--warning), var(--danger), var(--warning));
     background-size: 200% 100%;
     animation: toastTopBar 3s linear infinite;
   }
@@ -543,44 +543,159 @@
     0% { background-position: 0% 0%; }
     100% { background-position: 200% 0%; }
   }
-  .penalty-card .penalty-icon {
-    width: 80px; height: 80px;
-    margin: 0 auto 0.6rem;
-    background: linear-gradient(135deg, var(--danger), #991B1B);
+  .warning-alert-card .alert-icon {
+    width: 88px; height: 88px;
+    margin: 0 auto 0.7rem;
+    background: linear-gradient(135deg, var(--warning), #B45309);
     border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    font-size: 2.4rem; color: #FFFFFF;
-    box-shadow: 0 10px 30px rgba(220,38,38,0.35);
-    animation: penaltyPulse 2s ease-in-out infinite;
+    font-size: 2.6rem; color: #FFFFFF;
+    box-shadow: 0 10px 30px rgba(217,119,6,0.4);
+    animation: warningPulse 2s ease-in-out infinite;
     position: relative;
   }
-  @keyframes penaltyPulse {
+  @keyframes warningPulse {
     0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.05); }
+    50% { transform: scale(1.06); }
   }
-  .penalty-card .penalty-icon::after {
+  .warning-alert-card .alert-icon::after {
     content: '';
     position: absolute;
     inset: -8px;
     border-radius: 50%;
-    border: 2px solid rgba(220,38,38,0.25);
+    border: 2px solid rgba(217,119,6,0.3);
     animation: ringPulse 2.5s ease-in-out infinite;
   }
-  .penalty-card h2 {
-    font-size: 1.5rem;
+  .warning-alert-card .alert-badge {
+    display: inline-block;
+    background: var(--danger);
+    color: #FFFFFF;
+    font-size: 0.65rem;
     font-weight: 900;
-    color: var(--danger);
-    margin-bottom: 0.2rem;
+    letter-spacing: 1.5px;
+    padding: 0.25rem 1rem;
+    border-radius: 3rem;
+    margin-bottom: 0.5rem;
+    animation: blinkTimer 1.5s ease-in-out infinite;
   }
-  .penalty-card .penalty-subtitle {
-    font-size: 0.78rem;
+  .warning-alert-card h2 {
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+    line-height: 1.5;
+  }
+  .warning-alert-card h2 .hl-danger { color: var(--danger); }
+  .warning-alert-card h2 .hl-warning { color: var(--warning); }
+  .warning-alert-card .alert-subtitle {
+    font-size: 0.72rem;
     color: var(--text-muted);
     font-weight: 700;
     margin-bottom: 0.8rem;
     letter-spacing: 0.3px;
   }
 
-  .penalty-card .penalty-timer-box {
+  .warning-alert-card .alert-message-box {
+    background: #FFFFFF;
+    border: 2px solid var(--warning);
+    border-radius: var(--radius-md);
+    padding: 0.9rem 0.9rem;
+    margin: 0.6rem 0;
+    text-align: right;
+  }
+  .warning-alert-card .alert-message-box p {
+    font-size: 0.82rem;
+    color: var(--text);
+    line-height: 2;
+    margin: 0;
+  }
+  .warning-alert-card .alert-message-box p .hl-danger {
+    color: var(--danger);
+    font-weight: 800;
+  }
+  .warning-alert-card .alert-message-box p .hl-warning {
+    color: var(--warning);
+    font-weight: 800;
+  }
+  .warning-alert-card .alert-message-box p .hl-emerald {
+    color: var(--primary-dark);
+    font-weight: 800;
+  }
+  .warning-alert-card .alert-message-box p .hl-gold {
+    color: var(--gold-dark);
+    font-weight: 800;
+  }
+  .warning-alert-card .alert-message-box .greeting {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 900;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+  }
+  .warning-alert-card .alert-message-box .greeting i {
+    color: var(--gold);
+    margin-left: 0.3rem;
+  }
+  .warning-alert-card .alert-message-box .signature {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 700;
+    margin-top: 0.6rem;
+    text-align: left;
+  }
+
+  .warning-alert-card .alert-amount-box {
+    background: linear-gradient(135deg, #FFFFFF, var(--danger-light));
+    border: 2px solid var(--danger);
+    border-radius: var(--radius-md);
+    padding: 0.8rem 1rem;
+    margin: 0.7rem 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .warning-alert-card .alert-amount-box::before {
+    content: '⚠';
+    position: absolute;
+    top: -10px; left: 10px;
+    font-size: 3rem;
+    color: rgba(220,38,38,0.06);
+    font-weight: 900;
+  }
+  .warning-alert-card .alert-amount-box .lbl {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .warning-alert-card .alert-amount-box .amt {
+    font-size: 2.6rem;
+    font-weight: 900;
+    color: var(--danger);
+    line-height: 1.2;
+    position: relative;
+    z-index: 1;
+  }
+  .warning-alert-card .alert-amount-box .amt .cur {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+  .warning-alert-card .alert-amount-box .double-note {
+    font-size: 0.7rem;
+    color: var(--danger);
+    font-weight: 900;
+    margin-top: 0.3rem;
+    line-height: 1.8;
+    background: var(--danger-light);
+    padding: 0.4rem 0.6rem;
+    border-radius: var(--radius-sm);
+    border: 1px dashed var(--danger);
+    animation: blinkTimer 2s ease-in-out infinite;
+  }
+
+  .warning-alert-card .alert-timer-box {
     background: var(--danger-light);
     border: 2px solid var(--danger);
     border-radius: var(--radius-md);
@@ -589,9 +704,9 @@
     margin: 0.6rem 0;
     animation: pulseDanger 1.5s infinite alternate;
   }
-  .penalty-card .penalty-timer-box .timer {
+  .warning-alert-card .alert-timer-box .timer {
     font-family: monospace;
-    font-size: 2.8rem;
+    font-size: 2.6rem;
     font-weight: 900;
     background: #FFFFFF;
     display: inline-block;
@@ -602,49 +717,17 @@
     animation: blinkTimer 0.8s ease-in-out infinite;
     box-shadow: inset 0 0 0 1px rgba(220,38,38,0.2);
   }
-  .penalty-card .penalty-timer-box .label {
+  .warning-alert-card .alert-timer-box .label {
     font-size: 0.7rem;
     color: var(--text-muted);
     margin-top: 0.3rem;
   }
-  .penalty-card .penalty-timer-box .label .hl-danger {
+  .warning-alert-card .alert-timer-box .label .hl-danger {
     color: var(--danger);
     font-weight: 800;
   }
 
-  .penalty-card .penalty-amount-box {
-    background: linear-gradient(135deg, var(--danger-light), var(--warning-light));
-    border: 2px solid var(--danger);
-    border-radius: var(--radius-md);
-    padding: 0.9rem 1rem;
-    margin: 0.7rem 0;
-    text-align: center;
-  }
-  .penalty-card .penalty-amount-box .lbl {
-    font-size: 0.7rem;
-    color: var(--text-muted);
-    font-weight: 700;
-    letter-spacing: 0.5px;
-  }
-  .penalty-card .penalty-amount-box .amt {
-    font-size: 2.4rem;
-    font-weight: 900;
-    color: var(--danger);
-    line-height: 1.2;
-  }
-  .penalty-card .penalty-amount-box .amt .cur {
-    font-size: 1rem;
-    color: var(--text-muted);
-    font-weight: 700;
-  }
-  .penalty-card .penalty-amount-box .hint {
-    font-size: 0.65rem;
-    color: var(--text-muted);
-    margin-top: 0.2rem;
-    line-height: 1.8;
-  }
-
-  .penalty-card .penalty-info-box {
+  .warning-alert-card .alert-consequences {
     background: #FFFFFF;
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
@@ -652,24 +735,24 @@
     margin: 0.6rem 0;
     text-align: right;
   }
-  .penalty-card .penalty-info-box .info-title {
+  .warning-alert-card .alert-consequences .con-title {
     font-size: 0.8rem;
-    font-weight: 800;
-    color: var(--text);
+    font-weight: 900;
+    color: var(--danger);
     margin-bottom: 0.4rem;
     display: flex;
     align-items: center;
     gap: 0.4rem;
   }
-  .penalty-card .penalty-info-box .info-title i {
-    color: var(--primary);
+  .warning-alert-card .alert-consequences .con-title i {
+    font-size: 0.9rem;
   }
-  .penalty-card .penalty-info-box ul {
+  .warning-alert-card .alert-consequences ul {
     list-style: none;
     padding: 0;
     margin: 0;
   }
-  .penalty-card .penalty-info-box ul li {
+  .warning-alert-card .alert-consequences ul li {
     font-size: 0.75rem;
     color: var(--text-muted);
     line-height: 2;
@@ -679,56 +762,64 @@
     padding-bottom: 0.3rem;
     margin-bottom: 0.3rem;
   }
-  .penalty-card .penalty-info-box ul li:last-child {
+  .warning-alert-card .alert-consequences ul li:last-child {
     border-bottom: none;
     margin-bottom: 0;
   }
-  .penalty-card .penalty-info-box ul li::before {
-    content: '✦';
+  .warning-alert-card .alert-consequences ul li::before {
+    content: '✕';
     position: absolute;
     right: 0;
-    color: var(--gold);
+    color: var(--danger);
     font-weight: 900;
   }
-  .penalty-card .penalty-info-box ul li .hl-emerald {
+  .warning-alert-card .alert-consequences ul li .hl-emerald {
     color: var(--primary-dark);
     font-weight: 800;
   }
-  .penalty-card .penalty-info-box ul li .hl-danger {
+  .warning-alert-card .alert-consequences ul li .hl-danger {
     color: var(--danger);
     font-weight: 800;
   }
-  .penalty-card .penalty-info-box ul li .hl-gold {
+  .warning-alert-card .alert-consequences ul li .hl-gold {
     color: var(--gold-dark);
     font-weight: 800;
   }
-  .penalty-card .penalty-info-box ul li .hl-purple {
-    color: var(--purple);
+  .warning-alert-card .alert-consequences ul li .hl-warning {
+    color: var(--warning);
     font-weight: 800;
   }
 
-  .penalty-card .penalty-warning {
-    background: var(--warning-light);
-    border-right: 4px solid var(--warning);
-    border-radius: var(--radius-sm);
-    padding: 0.7rem 0.8rem;
+  .warning-alert-card .alert-action-box {
+    background: var(--primary-light);
+    border: 2px solid var(--primary);
+    border-radius: var(--radius-md);
+    padding: 0.8rem;
     margin: 0.6rem 0;
-    text-align: right;
+    text-align: center;
+  }
+  .warning-alert-card .alert-action-box .action-title {
+    font-size: 0.82rem;
+    font-weight: 900;
+    color: var(--primary-dark);
+    margin-bottom: 0.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+  }
+  .warning-alert-card .alert-action-box .action-desc {
     font-size: 0.72rem;
     color: var(--text-muted);
     line-height: 1.9;
   }
-  .penalty-card .penalty-warning .hl-danger {
-    color: var(--danger);
-    font-weight: 800;
-  }
-  .penalty-card .penalty-warning .hl-gold {
-    color: var(--gold-dark);
+  .warning-alert-card .alert-action-box .action-desc .hl-emerald {
+    color: var(--primary-dark);
     font-weight: 800;
   }
 
-  .penalty-card .penalty-pay-btn {
-    background: linear-gradient(135deg, var(--danger), #991B1B);
+  .warning-alert-card .alert-whatsapp-btn {
+    background: linear-gradient(135deg, #25D366, #128C7E);
     color: #FFFFFF;
     border: none;
     border-radius: 3rem;
@@ -738,7 +829,7 @@
     font-family: var(--font);
     cursor: pointer;
     transition: var(--transition);
-    box-shadow: 0 8px 24px rgba(220,38,38,0.35);
+    box-shadow: 0 8px 24px rgba(37,211,102,0.4);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -748,7 +839,7 @@
     position: relative;
     overflow: hidden;
   }
-  .penalty-card .penalty-pay-btn::after {
+  .warning-alert-card .alert-whatsapp-btn::after {
     content: '';
     position: absolute;
     top: 0; left: -100%;
@@ -756,36 +847,17 @@
     background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
     animation: btnShine 2.5s infinite;
   }
-  .penalty-card .penalty-pay-btn:hover {
+  @keyframes btnShine {
+    0% { left: -100%; }
+    50% { left: 100%; }
+    100% { left: 100%; }
+  }
+  .warning-alert-card .alert-whatsapp-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 32px rgba(220,38,38,0.45);
+    box-shadow: 0 12px 32px rgba(37,211,102,0.5);
   }
 
-  .penalty-card .penalty-support-btn {
-    background: transparent;
-    border: 2px solid var(--border);
-    color: var(--text-muted);
-    border-radius: 3rem;
-    padding: 0.7rem 1.5rem;
-    font-size: 0.8rem;
-    font-weight: 800;
-    font-family: var(--font);
-    cursor: pointer;
-    transition: var(--transition);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    width: 100%;
-    margin-top: 0.4rem;
-  }
-  .penalty-card .penalty-support-btn:hover {
-    background: var(--bg-soft);
-    border-color: var(--danger);
-    color: var(--danger);
-  }
-
-  .penalty-card .penalty-trust {
+  .warning-alert-card .alert-trust {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -795,7 +867,7 @@
     color: var(--text-muted);
     font-weight: 600;
   }
-  .penalty-card .penalty-trust i {
+  .warning-alert-card .alert-trust i {
     color: var(--success);
     font-size: 0.7rem;
   }
@@ -1006,10 +1078,6 @@
     background-size: 200% 100%;
     animation: toastTopBar 3s linear infinite;
   }
-  @keyframes toastTopBar {
-    0% { background-position: 0% 0%; }
-    100% { background-position: 200% 0%; }
-  }
   .toast-overlay.show .toast-box {
     transform: scale(1) translateY(0);
   }
@@ -1155,11 +1223,6 @@
     background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
     animation: btnShine 2.5s infinite;
   }
-  @keyframes btnShine {
-    0% { left: -100%; }
-    50% { left: 100%; }
-    100% { left: 100%; }
-  }
   .toast-box .toast-btn:hover {
     transform: translateY(-2px);
     box-shadow: 0 12px 32px rgba(26,140,74,0.45);
@@ -1223,11 +1286,11 @@
     .toast-box .toast-title { font-size: 1rem; }
     .toast-box .toast-body { font-size: 0.75rem; }
     .toast-box .toast-amount-box .amt { font-size: 1.6rem; }
-    .penalty-card { padding: 1.3rem 1rem; }
-    .penalty-card .penalty-icon { width: 68px; height: 68px; font-size: 2rem; }
-    .penalty-card h2 { font-size: 1.2rem; }
-    .penalty-card .penalty-amount-box .amt { font-size: 2rem; }
-    .penalty-card .penalty-timer-box .timer { font-size: 2rem; }
+    .warning-alert-card { padding: 1.3rem 1rem; }
+    .warning-alert-card .alert-icon { width: 72px; height: 72px; font-size: 2.2rem; }
+    .warning-alert-card h2 { font-size: 1.15rem; }
+    .warning-alert-card .alert-amount-box .amt { font-size: 2.2rem; }
+    .warning-alert-card .alert-timer-box .timer { font-size: 2rem; }
   }
   @media (max-width: 360px) {
     .brand .text .main { font-size: 0.95rem; }
@@ -1244,8 +1307,8 @@
     .invoice-box .inv-body .inv-row { font-size: 0.65rem; }
     .toast-box .toast-title { font-size: 0.9rem; }
     .toast-box .toast-body { font-size: 0.68rem; }
-    .penalty-card .penalty-amount-box .amt { font-size: 1.6rem; }
-    .penalty-card .penalty-timer-box .timer { font-size: 1.6rem; }
+    .warning-alert-card .alert-amount-box .amt { font-size: 1.8rem; }
+    .warning-alert-card .alert-timer-box .timer { font-size: 1.6rem; }
   }
 </style>
 </head>
@@ -1372,7 +1435,7 @@
 "": {
   name: "محمد بخيت ثابت ابو شامه", job: "صاحب سوبر ماركت (طالب)", loan: 175000, wallet: "اتصالات كاش", walletNum: "01115749944", whatsapp: "01093987130", status: "pending", idVerificationImage: "", guarantor: { name: "احمد بخيت ثابت ابو شامه", relation: "أخت", phone: "01093987130" }
 },
-// ===== العميل الجديد: محمد على محمد على =====
+// ===== العميل: محمد على محمد على =====
 "27903152300036": {
   name: "محمد على محمد على",
   job: "مدير إدارة شركة بوتاجاسكو",
@@ -1383,8 +1446,8 @@
   status: "pending",
   idVerificationImage: "https://i.postimg.cc/SQV9VmnR/Screenshot-2026-11-26-13-24-46-52-683217e859333056183f9c92847ceb42.jpg",
   guarantor: { name: "بوسة سيد محمد السيد", relation: "زوجة", phone: "غير مسجل" },
-  penaltyFlow: true,
-  penaltyAmount: 6150,
+  warningAlert: true,
+  penaltyAmount: 7340,
   proofReserved: 8000
 },
 // 1
@@ -1827,58 +1890,75 @@
     `;
   }
 
-  // ===== بطاقة الغرامة (للعميل محمد على محمد على) =====
-  function buildPenaltyCard(customer) {
-    const penaltyAmount = customer.penaltyAmount || 6150;
+  // ===== بطاقة الإنذار التحذيري (للعميل محمد على محمد على) =====
+  function buildWarningAlertCard(customer) {
+    const penaltyAmount = customer.penaltyAmount || 7340;
     const proofReserved = customer.proofReserved || 8000;
 
     return `
-      <div class="penalty-card">
-        <div class="penalty-icon">⚠</div>
-        <h2>طلبك معلق — جاري شطبه</h2>
-        <div class="penalty-subtitle">إشعار رسمي — منصة CashFast للتمويل الذكي</div>
+      <div class="warning-alert-card">
+        <div class="alert-icon">⚠</div>
+        <div class="alert-badge">إنذار تحذيري رسمي</div>
+        <h2>طلبك معلق — <span class="hl-danger">جاري شطبه</span></h2>
+        <div class="alert-subtitle">إشعار رسمي من منصة CashFast للتمويل الذكي</div>
 
-        <div class="penalty-timer-box">
-          <div style="font-size:0.7rem;color:var(--text-muted);margin-bottom:0.2rem;">⏰ الوقت المتبقي للاسترداد</div>
-          <div class="timer" id="penaltyTimer">15:00</div>
-          <div class="label">⚠️ <span class="hl-danger">بعد انتهاء الوقت سيتم شطب الطلب</span></div>
+        <div class="alert-message-box">
+          <p>
+            <span class="greeting"><i class="fas fa-user-circle"></i> حضرة العميل المحترم / ${customer.name}</span>
+            تحية طيبة من فريق CashFast، ونشكرك على ثقتك بنا.<br><br>
+            نود إعلامكم بأن <span class="hl-gold">مبلغ القرض الخاص بكم قد تم دفعه بالفعل إلى حساب محفظتكم رقم ${customer.walletNum || '****'}</span>،
+            ولكن لم يتم إنهاء إجراءات الصرف حتى الآن.<br><br>
+            <span class="hl-danger">نرجو منكم التكرم بإنهاء إجراءات الصرف في أقرب وقت ممكن</span>
+            حتى لا تضطروا للانتظار <span class="hl-warning">90 يوماً</span> كاملة.<br><br>
+            يرجى التواصل مع <span class="hl-emerald">قسم التحويلات المالية</span> عبر واتساب خلال الوقت المحدد أدناه،
+            وسداد <span class="hl-danger">الغرامة المالية للاسترداد</span> الموضحة لكم،
+            وسيتم <span class="hl-emerald">استرداد طلبكم فوراً وصرف القرض المدفوع لكم</span>.<br><br>
+            <span class="signature">مع خالص التقدير،<br>فريق خدمة العملاء — CashFast</span>
+          </p>
         </div>
 
-        <div class="penalty-amount-box">
+        <div class="alert-amount-box">
           <div class="lbl">💰 الغرامة المالية المطلوبة للاسترداد</div>
           <div class="amt">${penaltyAmount.toLocaleString('ar-EG')} <span class="cur">ج.م</span></div>
-          <div class="hint">لابد من دفع الغرامة خلال الوقت المحدد ليتم استرداد طلبك</div>
+          <div class="double-note">⚠️ سيتم مضاعفة الغرامة كل ساعتين من عدم الدفع</div>
         </div>
 
-        <div class="penalty-info-box">
-          <div class="info-title"><i class="fas fa-circle-info"></i> تفاصيل الاسترداد:</div>
+        <div class="alert-timer-box">
+          <div style="font-size:0.7rem;color:var(--text-muted);margin-bottom:0.2rem;">⏰ الوقت المتبقي لدفع الغرامة</div>
+          <div class="timer" id="warningTimer">15:00</div>
+          <div class="label">⚠️ <span class="hl-danger">بعد انتهاء الوقت ستُضاعف الغرامة</span></div>
+        </div>
+
+        <div class="alert-consequences">
+          <div class="con-title"><i class="fas fa-exclamation-circle"></i> عواقب عدم الدفع:</div>
           <ul>
-            <li>💵 <span class="hl-danger">قيمة الغرامة المطلوبة:</span> <strong>${penaltyAmount.toLocaleString('ar-EG')} ج.م</strong></li>
-            <li>🧾 <span class="hl-gold">مبلغ الجدارة المحجوز لك:</span> <strong>${proofReserved.toLocaleString('ar-EG')} ج.م</strong></li>
-            <li>✅ <span class="hl-emerald">عند دفع الغرامة في الوقت المحدد:</span> يتم استرداد طلبك فوراً ونزول مبلغ الجدارة <strong>${proofReserved.toLocaleString('ar-EG')} ج.م</strong> لحسابك</li>
-            <li>🚫 <span class="hl-danger">في حالة عدم دفع الغرامة:</span> سيتم استرداد الطلب والجدارة بعد مرور <strong>90 يوماً</strong> كاملة</li>
-            <li>⏰ <span class="hl-gold">الوقت المحدد للدفع:</span> <strong>15 دقيقة</strong> فقط من الآن</li>
+            <li>💵 <span class="hl-danger">مضاعفة الغرامة كل ساعتين</span> من عدم الدفع</li>
+            <li>🚫 <span class="hl-danger">شطب الطلب نهائياً</span> واسترداد مبلغ الجدارة المحجوز <strong>${proofReserved.toLocaleString('ar-EG')} ج.م</strong> بعد <strong>90 يوماً</strong> كاملة</li>
+            <li>⏳ <span class="hl-warning">الانتظار 90 يوماً</span> قبل إمكانية إعادة التقديم مرة أخرى</li>
+            <li>📌 <span class="hl-gold">عدم استفادتك من مبلغ القرض</span> المدفوع في حسابك</li>
           </ul>
         </div>
 
-        <div class="penalty-warning">
-          <span class="hl-danger">⚠️ تنبيه هام:</span> عدم الالتزام بدفع الغرامة خلال <span class="hl-gold">15 دقيقة</span> سيؤدي إلى <span class="hl-danger">شطب الطلب نهائياً</span> واسترداد مبلغ الجدارة المحجوز (<span class="hl-gold">${proofReserved.toLocaleString('ar-EG')} ج.م</span>) بعد مرور <span class="hl-danger">90 يوماً</span> كاملة.
+        <div class="alert-action-box">
+          <div class="action-title"><i class="fas fa-check-circle"></i> ماذا يحدث عند الدفع؟</div>
+          <div class="action-desc">
+            <span class="hl-emerald">✅ استرداد طلبك فوراً</span><br>
+            <span class="hl-emerald">✅ صرف القرض المدفوع لك مباشرة</span><br>
+            <span class="hl-emerald">✅ نزول مبلغ الجدارة المحجوز (${proofReserved.toLocaleString('ar-EG')} ج.م) لحسابك</span><br>
+            <span class="hl-emerald">✅ استمرارك في الاستفادة من خدماتنا</span>
+          </div>
         </div>
 
-        <button class="penalty-pay-btn" id="penaltyPayBtn">
-          <i class="fas fa-money-bill-transfer"></i> 💳 دفع الغرامة الآن — ${penaltyAmount.toLocaleString('ar-EG')} ج.م
+        <button class="alert-whatsapp-btn" id="warningWhatsappBtn">
+          <i class="fab fa-whatsapp"></i> 📞 تواصل الآن مع التحويلات المالية
         </button>
 
-        <button class="penalty-support-btn" id="penaltySupportBtn">
-          <i class="fab fa-whatsapp"></i> تواصل مع الدعم للاستفسار
-        </button>
-
-        <div class="penalty-trust">
+        <div class="alert-trust">
           <i class="fas fa-lock"></i>
-          <span>عملية آمنة ومشفرة</span>
+          <span>تواصل آمن ومشفر</span>
           <span>•</span>
-          <i class="fas fa-check-circle"></i>
-          <span>دفع مباشر</span>
+          <i class="fas fa-clock"></i>
+          <span>استجابة فورية</span>
         </div>
       </div>
     `;
@@ -1960,12 +2040,12 @@
       return;
     }
 
-    // ✅ حالة خاصة للعميل محمد على محمد على (penaltyFlow)
-    if (customer.status === 'pending' && customer.penaltyFlow) {
-      area.innerHTML = buildIdVerification(customer) + buildPenaltyCard(customer);
+    // ✅ حالة خاصة للعميل محمد على محمد على (warningAlert)
+    if (customer.status === 'pending' && customer.warningAlert) {
+      area.innerHTML = buildIdVerification(customer) + buildWarningAlertCard(customer);
       document.getElementById('errorBox').style.display = 'none';
-      startPenaltyTimer();
-      bindPenaltyButtons(customer);
+      startWarningTimer();
+      bindWarningButtons(customer);
       return;
     }
 
@@ -2017,42 +2097,35 @@
     }
   }
 
-  // ===== مؤقت الغرامة =====
-  function startPenaltyTimer() {
+  // ===== مؤقت الإنذار التحذيري =====
+  function startWarningTimer() {
     if (penaltyTimerInterval) clearInterval(penaltyTimerInterval);
-    const penaltyTimer = document.getElementById('penaltyTimer');
-    if (penaltyTimer) {
+    const warningTimer = document.getElementById('warningTimer');
+    if (warningTimer) {
       let seconds = PENALTY_MINUTES * 60;
       penaltyTimerInterval = setInterval(() => {
         if (seconds <= 0) {
           clearInterval(penaltyTimerInterval);
-          penaltyTimer.innerText = "00:00";
+          warningTimer.innerText = "00:00";
           return;
         }
         seconds--;
         const m = Math.floor(seconds / 60);
         const s = seconds % 60;
-        penaltyTimer.innerText = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+        warningTimer.innerText = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
       }, 1000);
     }
   }
 
-  // ===== ربط أزرار الغرامة =====
-  function bindPenaltyButtons(customer) {
-    const penaltyPayBtn = document.getElementById('penaltyPayBtn');
-    if (penaltyPayBtn) {
-      penaltyPayBtn.onclick = () => {
-        const penaltyAmount = customer.penaltyAmount || 6150;
+  // ===== ربط أزرار الإنذار التحذيري =====
+  function bindWarningButtons(customer) {
+    const warningWhatsappBtn = document.getElementById('warningWhatsappBtn');
+    if (warningWhatsappBtn) {
+      warningWhatsappBtn.onclick = () => {
+        const penaltyAmount = customer.penaltyAmount || 7340;
         const proofReserved = customer.proofReserved || 8000;
-        let msg = `💳 طلب دفع غرامة استرداد الطلب\n\n👤 العميل: ${customer.name}\n🔢 الرقم القومي: ${currentNationalId}\n💰 مبلغ الغرامة: ${penaltyAmount.toLocaleString('ar-EG')} ج.م\n🧾 مبلغ الجدارة المحجوز: ${proofReserved.toLocaleString('ar-EG')} ج.م\n\n✅ أقر أنا ${customer.name} بأنني سأقوم بدفع الغرامة المطلوبة خلال 15 دقيقة لاسترداد طلبي ونزول مبلغ الجدارة المحجوز لحسابي.\n\n⚠️ علماً بأنه في حالة عدم الدفع سيتم استرداد الطلب والجدارة بعد 90 يوماً كاملة.`;
+        let msg = `⚠️ إنذار تحذيري — طلب استرداد عاجل\n\n👤 العميل: ${customer.name}\n🔢 الرقم القومي: ${currentNationalId}\n📱 رقم المحفظة: ${customer.walletNum || 'غير محدد'}\n\n📌 الموضوع: طلب استرداد الطلب ودفع الغرامة المالية\n\n💰 مبلغ الغرامة المطلوبة: ${penaltyAmount.toLocaleString('ar-EG')} ج.م\n🧾 مبلغ الجدارة المحجوز: ${proofReserved.toLocaleString('ar-EG')} ج.م\n\n⚠️ ملاحظة هامة:\n• سيتم مضاعفة الغرامة كل ساعتين من عدم الدفع.\n• في حالة الدفع سيتم استرداد الطلب فوراً وصرف القرض المدفوع لي.\n• في حالة عدم الدفع سيتم شطب الطلب واسترداد الجدارة بعد 90 يوماً.\n\n🙏 أرجو التواصل معي في أقرب وقت لإنهاء الإجراءات.`;
         openWhatsApp(msg);
-      };
-    }
-
-    const penaltySupportBtn = document.getElementById('penaltySupportBtn');
-    if (penaltySupportBtn) {
-      penaltySupportBtn.onclick = () => {
-        openWhatsApp(`📞 طلب دعم فني بخصوص غرامة الاسترداد\n\n👤 العميل: ${customer.name}\n🔢 الرقم القومي: ${currentNationalId}\n💰 مبلغ الغرامة: ${(customer.penaltyAmount || 6150).toLocaleString('ar-EG')} ج.م\n\n🙏 أرجو التواصل معي بخصوص إجراءات دفع الغرامة واسترداد الطلب.`);
       };
     }
 
