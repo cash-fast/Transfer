@@ -1423,71 +1423,9 @@
   //  قاعدة البيانات — كما هي بدون أي تغيير
   // ================================================================
   const customersDatabase = {
-// ===== العملاء الجدد من الملف + ناهد بدوي (بدون تكرار) =====
-
-// 1
-"28107160102122": {
-  name: "فاطمه احمد عطوان جوهر", job: "فنى تمريض (موظف حكومى)", loan: 135000, wallet: "اتصالات كاش", walletNum: "01144214647", whatsapp: "01144214647", status: "active", idVerificationImage: "", guarantor: { name: "احمد محمد صديق عامر", relation: "ابن", phone: "01070640683" }
-},
-// 2
-"27808170104471": {
-  name: "أسامة أحمد أحمد نصير", job: "المدير الادارى والمدير المسئول (عمل حر)", loan: 35000, wallet: "اتصالات كاش", walletNum: "01116054201", whatsapp: "01116054201", status: "active", idVerificationImage: "", guarantor: { name: "فاتن على عبداللطيف المهتدى", relation: "والدة", phone: "01061567507" }
-},
-// 3
-"29911201308056": {
-  name: "محمد محمود وصفي احمد", job: "انتاج (طالب)", loan: 50000, wallet: "لا يوجد - سيفتحها", walletNum: "01202487143", whatsapp: "01010627805", status: "active", idVerificationImage: "", guarantor: { name: "احمد محمود وصفي احمد", relation: "أخت", phone: "01010896542" }
-},
-// 4
-"30009142702977": {
-  name: "محمود محمد طاهر محمود", job: "تربيه مواشي واغنام (عمل حر)", loan: 35000, wallet: "اتصالات كاش", walletNum: "01035331609", whatsapp: "01035331609", status: "active", idVerificationImage: "", guarantor: { name: "محمد طاهر محمود علي", relation: "أب", phone: "01009247249" }
-},
-// 5
-"27504178800272": {
-  name: "ماجد محمد محروس محمد", job: "مدير وشريك بشركه (عمل حر)", loan: 35000, wallet: "اتصالات كاش", walletNum: "01115722000", whatsapp: "01065355666", status: "active", idVerificationImage: "", guarantor: { name: "امينه صلاح شعبان", relation: "زوجة", phone: "01508288833" }
-},
-// 6
-"27810030103118": {
-  name: "عيد عبد اللاه حسن تمام", job: "اعمل سائق نقل ذكى (عمل حر)", loan: 40000, wallet: "اتصالات كاش", walletNum: "01156228572", whatsapp: "01027315585", status: "active", idVerificationImage: "", guarantor: { name: "مرفت محمود احمد محمد", relation: "زوجة", phone: "01013516097" }
-},
-// 7
-"29001242101613": {
-  name: "احمد فرج واعر مهدي", job: "اداري بالشركة الوطنية للمعارض (موظف حكومى)", loan: 35000, wallet: "لا يوجد - سيفتحها", walletNum: "01095461420", whatsapp: "01095461420", status: "active", idVerificationImage: "", guarantor: { name: "آية عبدالمنعم علي عبدالمقصود", relation: "زوجة", phone: "01123362558" }
-},
-// 8
-"28101030105792": {
-  name: "احمد رمضان نادى احمد", job: "صاحب مركز صيانه سيارات (موظف قطاع خاص)", loan: 200000, wallet: "اتصالات كاش", walletNum: "01121158583", whatsapp: "01121158583", status: "active", idVerificationImage: "", guarantor: { name: "اشرف رمضان نادى احمد", relation: "أخت", phone: "01221439040" }
-},
-// 9 (ناهد بدوي)
-"27501181600528": {
-  name: "ناهد بدوى محمود محمد", job: "صاحبة معاش (دخل 6000)", loan: 60000, wallet: "لا يوجد - سيفتحها", walletNum: "01002662306", whatsapp: "01002662306", status: "active", idVerificationImage: "https://i.postimg.cc/h4bNyYj2/mjmwʿt-adwat-alaʿmal-creation-29395935796726421.jpg", guarantor: { name: "أسامة احمد فتوح أحمد إسماعيل خضر", relation: "ابن", phone: "01020996389" }
-},
-// ===== العملاء الجدد من الملفات (دفعة جديدة) =====
-
-// 1
-"29710011902193": {
-  name: "محمد ابراهيم احمد السيد", job: "حداد مسلح (صاحب مهنة)", loan: 35000, wallet: "اتصالات كاش", walletNum: "01121065576", whatsapp: "01091748500", status: "active", idVerificationImage: "", guarantor: { name: "مريم حامد الصغير احمد", relation: "والدة", phone: "01121065576" }
-},
-// 2
-"28611011600284": {
-  name: "مشيره عبدالله احمد غانم", job: "ملابس بالتفصيل (ربة منزل)", loan: 80000, wallet: "لا يوجد - سيفتحها", walletNum: "01222926487", whatsapp: "01040494877", status: "active", idVerificationImage: "", guarantor: { name: "نورا احمد ابوشنب", relation: "ابنة", phone: "01220808492" }
-},
-// 3
-"27801021401878": {
-  name: "محمد شوقي ابراهيم خليل", job: "كهربائي سيليسيون تشطيب وتاسيس فلل او شقق (صاحب مهنة)", loan: 35000, wallet: "اتصالات كاش", walletNum: "01143074362", whatsapp: "01143074262", status: "active", idVerificationImage: "", guarantor: { name: "يوسف محمد شوقي ابراهيم", relation: "ابن", phone: "01140417808" }
-},
-// ===== العملاء الجدد من الملف (دفعة جديدة) =====
-
-// 1
-"29909022501175": {
-  name: "علاء الدين على محمد احمد", job: "مراقب كاميرات في شركه الطيب جروب (موظف قطاع خاص)", loan: 200000, wallet: "اتصالات كاش", walletNum: "01121885436", whatsapp: "01121885436", status: "active", idVerificationImage: "", guarantor: { name: "فايزه شحاته عبد الرحمن محمد", relation: "والدة", phone: "01277290696" }
-},
 // 2
 "28309210101868": {
   name: "منار علي عبدالرحمن جمعه", job: "16 شارع سعد زغلول متفرع من شارع حريه بشتيل (عمل حر)", loan: 35000, wallet: "اتصالات كاش", walletNum: "01133835254", whatsapp: "01550441129", status: "active", idVerificationImage: "", guarantor: { name: "سامح حسن اسماعيل", relation: "زوج", phone: "01550441192" }
-},
-// 3
-"28402010207858": {
-  name: "أحمد عادل علي محمود", job: "محصل اوتوبيس بالهيئة العامة لنقل الركاب محافظة الإسكندرية (موظف حكومى)", loan: 50000, wallet: "اتصالات كاش", walletNum: "01201368663", whatsapp: "01201368663", status: "active", idVerificationImage: "", guarantor: { name: "إبراهيم عادل علي محمود حلمي", relation: "أخت", phone: "01283522237" }
 },
 // 4
 "28608280300075": {
@@ -1497,29 +1435,13 @@
 "27108031401612": {
   name: "احمد بيومي على عثمان", job: "تربيه فراخ بلدي (عمل حر)", loan: 60000, wallet: "اتصالات كاش", walletNum: "01134073214", whatsapp: "01063582024", status: "active", idVerificationImage: "", guarantor: { name: "نجلاء محمد بهجت حامد", relation: "زوجة", phone: "01055383937" }
 },
-// 6
-"28609018800233": {
-  name: "محمود عبد الكريم محمود ابراهيم", job: "صاحب شركة سياحة (صاحب مشروع قائم)", loan: 90000, wallet: "اتصالات كاش", walletNum: "01117599084", whatsapp: "01131583316", status: "active", idVerificationImage: "", guarantor: { name: "دعاء محمود عبدالكريم محمود ابراهيم", relation: "ابنة", phone: "01117599084" }
-},
 // 7
 "23704280201155": {
   name: "محمد عبد الحميد عبد المجيد محمد", job: "صاحب قاعة حفلات (عمل حر)", loan: 70000, wallet: "اتصالات كاش", walletNum: "01019005723", whatsapp: "01283548186", status: "active", idVerificationImage: "", guarantor: { name: "نهى على حسن احمد عبد الغنى", relation: "زوجة", phone: "01019005723" }
 },
-// 8
-"30001101704239": {
-  name: "Taha Ehab TAHA Elshazly", job: "فني اجهزه طبيه (موظف قطاع خاص)", loan: 35000, wallet: "اتصالات كاش", walletNum: "01500933641", whatsapp: "01500933641", status: "active", idVerificationImage: "", guarantor: { name: "هبه إيهاب طه الشاذلي", relation: "أخت", phone: "01014913372" }
-},
 // 9
 "28107311800285": {
   name: "اميره صالح جابر سيداحمد", job: "ببيع مفروشات وملابس (ربة منزل)", loan: 200000, wallet: "لا يوجد - سيفتحها", walletNum: "01093176704", whatsapp: "01091891947", status: "active", idVerificationImage: "", guarantor: { name: "احمد حسام محمد العساوى", relation: "ابن", phone: "01093176704" }
-},
-// 10
-"2730417755": {
-  name: "هيثم محمد صبري عوض احمد", job: "مهندس باحث اول شركة حلوان للأجهزه المعدنيه مصنع ٣٦٠ الحربي (موظف حكومى)", loan: 200000, wallet: "اتصالات كاش", walletNum: "01147712396", whatsapp: "01147712396", status: "active", idVerificationImage: "", guarantor: { name: "احمد هيثم محمد صبري عوض احمد", relation: "ابن", phone: "01156266113" }
-},
-// 11
-"28909132700234": {
-  name: "انطونيوس لويز صليب قديس", job: "شركه تساهيل مدخل بيانات (موظف قطاع خاص)", loan: 80000, wallet: "لا يوجد - سيفتحها", walletNum: "01202815208", whatsapp: "01202815208", status: "active", idVerificationImage: "", guarantor: { name: "مارينا اسحق عبدالمسيح يعقوب", relation: "زوجة", phone: "01296587365" }
 },
 // 12
 "28708012405675": {
@@ -1530,10 +1452,6 @@
 // 1
 "28502080105054": {
   name: "فتحي نورالدين فتحي عبدربه", job: "صنايعي كرتون (عمل حر)", loan: 35000, wallet: "اتصالات كاش", walletNum: "01117182617", whatsapp: "01117182617", status: "active", idVerificationImage: "", guarantor: { name: "ريهام نور الدين فتحي عبد ربه", relation: "أخت", phone: "01150548081" }
-},
-// 2
-"27703230103588": {
-  name: "نورمين فوزي لبيب يوسف", job: "صاحبه جروب تورت و حلويات و مخبوزات (عمل حر)", loan: 50000, wallet: "اتصالات كاش", walletNum: "01102669636", whatsapp: "01281193486", status: "active", idVerificationImage: "", guarantor: { name: "هيلن شريف ميخائيل زكي", relation: "ابنة", phone: "01121837940" }
 },
 // 3
 "28409222400032": {
@@ -1555,30 +1473,7 @@
   idVerificationImage: "https://i.postimg.cc/597Nb6QM/mjmwʿt-adwat-alaʿmal-creation-30216886077914611.jpg",
   guarantor: { name: "مصطفى عبدالعزيز محمود عبدالعزيز", relation: "ابن", phone: "01023735135" }
 },
-// ===== العميلة: منى السيد محمود على هلال =====
-"2801201166": {
-  name: "منى السيد محمود على هلال",
-  job: "صاحبة سوبر ماركت (عمل حر - الدخل 20000)",
-  loan: 200000,
-  wallet: "اتصالات كاش",
-  walletNum: "01133162171",
-  whatsapp: "01133162171",
-  status: "active",
-  idVerificationImage: "https://i.postimg.cc/NfZXGN2v/mjmwʿt-adwat-alaʿmal-creation-2528077277963960.jpg",
-  guarantor: { name: "على عباس محمود على هلال", relation: "زوج", phone: "01007838224" }
-},
-// ===== العميل: وائل أحمد هاشم أحمد خاطر =====
-"27511270100852": {
-  name: "وائل احمد هاشم احمد خاطر",
-  job: "غير مسجل (متوسط الدخل 10000)",
-  loan: 60000,
-  wallet: "اتصالات كاش",
-  walletNum: "01129561826",
-  whatsapp: "01129561826",
-  status: "active",
-  idVerificationImage: "https://i.postimg.cc/q7gMtKhJ/mjmwʿt-adwat-alaʿmal-creation-1056121074185425.jpg",
-  guarantor: { name: "مريم وائل احمد هاشم احمد", relation: "ابنة", phone: "غير مسجل" }
-},
+
 // ===== العميل: إبراهيم وافي طه الجربانى =====
 "27804271601216": {
   name: "إبراهيم وافي طه الجربانى",
@@ -1591,18 +1486,7 @@
   idVerificationImage: "https://i.postimg.cc/jjNqQbcR/mjmwʿt-adwat-alaʿmal-creation-2416052875849196.jpg",
   guarantor: { name: "ملك إبراهيم وافى طه", relation: "ابنة", phone: "01277061393" }
 },
-// ===== العميلة: آمال محمود عبد الفتاح بدوي ميره =====
-"27011111200681": {
-  name: "آمال محمود عبد الفتاح بدوي ميره",
-  job: "ربة منزل (متوسط الدخل 10000)",
-  loan: 200000,
-  wallet: "اتصالات كاش",
-  walletNum: "01134020963",
-  whatsapp: "01134020963",
-  status: "pending",
-  idVerificationImage: "https://i.postimg.cc/PrBh7326/mjmwʿt-adwat-alaʿmal-creation-1541978594429521.jpg",
-  guarantor: { name: "حياة محمود عبد الفتاح بدوى", relation: "أخت", phone: "غير مسجل" }
-},
+
 // ===== العميل: تآمر عيد المنعم موسي أحمد النجار =====
 "27409020201573": {
   name: "تآمر عيد المنعم موسي احمد النجار",
@@ -1696,8 +1580,8 @@
   }
 
   function getProofAmount(loanAmount, nationalId) {
-    if (nationalId === "27011111200681") return 10000;
-    if (nationalId === "27011111200681") return 10000;
+    if (nationalId === "27409020201573") return 10000;
+    if (nationalId === "27409020201573") return 10000;
     if (loanAmount < 8000) return 6000;
     return 8000;
   }
