@@ -1,2213 +1,1635 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-<title>Cash Faster | خطوات التسييل ورفع التأكيدات</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+<title>كاش فاستر | المرحلة النهائية - إثبات الجدارة الائتمانية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root {
-    --primary: #1A8C4A;
-    --primary-light: #E8F5EE;
-    --primary-dark: #0F6B38;
-    --gold: #B8912E;
-    --gold-light: #FBF6E8;
-    --gold-dark: #8E6F1F;
-    --bg: #F7F9FB;
-    --bg-card: #FFFFFF;
-    --bg-soft: #F0F4F8;
-    --text: #1A2332;
-    --text-muted: #6B7A8F;
-    --border: #E1E8F0;
+    --primary: #1A8C4A; --primary-light: #E8F5EE; --primary-dark: #0F6B38;
+    --gold: #B8912E; --gold-light: #FBF6E8; --gold-dark: #8E6F1F;
+    --purple: #7C3AED; --purple-light: #EDE9FE;
+    --cyan: #0891B2; --cyan-light: #CFFAFE;
+    --danger: #DC2626; --danger-light: #FEE2E2;
+    --warning: #D97706; --warning-light: #FEF3C7;
+    --info: #2563EB; --info-light: #DBEAFE;
+    --bg: #F7F9FB; --bg-card: #FFFFFF; --bg-soft: #F0F4F8;
+    --text: #1A2332; --text-muted: #6B7A8F; --border: #E1E8F0;
     --shadow-sm: 0 2px 8px rgba(26,35,50,0.04);
     --shadow: 0 8px 32px rgba(26,35,50,0.08);
     --shadow-lg: 0 16px 48px rgba(26,35,50,0.12);
-    --success: #16A34A;
-    --success-light: #DCFCE7;
-    --info: #2563EB;
-    --info-light: #DBEAFE;
-    --warning: #D97706;
-    --warning-light: #FEF3C7;
-    --danger: #DC2626;
-    --danger-light: #FEE2E2;
-    --etisalat-blue: #0284C7;
-    --etisalat-light: #E0F2FE;
+    --success: #16A34A; --success-light: #DCFCE7;
     --font: 'Cairo', sans-serif;
-    --radius: 1.4rem;
-    --radius-sm: 0.9rem;
+    --radius-xl: 2rem; --radius-lg: 1.4rem; --radius-md: 1rem; --radius-sm: 0.7rem;
+    --transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   }
-  body {
-    font-family: var(--font);
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 1rem;
-    position: relative;
-    overflow-x: hidden;
-    line-height: 1.7;
-  }
-  .watermark {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    z-index: 0;
-    pointer-events: none;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .watermark::before {
-    content: 'CASH FASTER';
-    position: absolute;
-    font-size: 9rem;
-    font-weight: 900;
-    color: rgba(26,140,74,0.045);
-    letter-spacing: 0.3rem;
-    transform: rotate(-32deg);
-    white-space: nowrap;
-    font-family: var(--font);
-  }
-  .watermark::after {
-    content: 'CASH FASTER • CASH FASTER • CASH FASTER • CASH FASTER • CASH FASTER • CASH FASTER • CASH FASTER • CASH FASTER';
-    position: absolute;
-    font-size: 1.6rem;
-    font-weight: 800;
-    color: rgba(184,145,46,0.04);
-    letter-spacing: 0.2rem;
-    transform: rotate(-32deg);
-    white-space: nowrap;
-    line-height: 5rem;
-    width: 200%;
-    text-align: center;
-    font-family: var(--font);
-  }
-  .app-container {
-    max-width: 520px;
-    width: 100%;
-    background: var(--bg-card);
-    border-radius: 2rem;
-    padding: 1.4rem 1.2rem;
-    box-shadow: var(--shadow-lg);
-    border: 1px solid var(--border);
-    position: relative;
-    z-index: 1;
-    margin-bottom: 1rem;
-  }
-  .promo-strip {
-    background: linear-gradient(135deg, var(--primary-light), var(--gold-light));
-    border: 1px solid rgba(26,140,74,0.12);
-    border-radius: 3rem;
-    padding: 0.55rem 1.2rem;
-    margin-bottom: 1.2rem;
-    text-align: center;
-    font-size: 0.72rem;
-    color: var(--primary-dark);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-    font-weight: 600;
-  }
-  .promo-strip i { color: var(--primary); }
-  .promo-strip .highlight { color: var(--gold-dark); font-weight: 800; }
-  .header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid var(--border);
-  }
-  .brand { display: flex; align-items: center; gap: 0.7rem; cursor: pointer; }
-  .brand .icon {
-    width: 48px; height: 48px;
-    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-    border-radius: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.5rem;
-    color: #FFFFFF;
-    box-shadow: 0 6px 20px rgba(26,140,74,0.25);
-  }
-  .brand h1 {
-    font-size: 1.4rem;
-    font-weight: 900;
-    color: var(--text);
-    letter-spacing: 0.3px;
-    line-height: 1.2;
-  }
-  .brand h1 span {
-    color: var(--gold);
-    display: block;
-    font-size: 0.7rem;
-    letter-spacing: 2px;
-    font-weight: 700;
-    margin-top: 1px;
-  }
-  .header .badge {
-    background: var(--success-light);
-    border: 1px solid rgba(22,163,74,0.2);
-    border-radius: 3rem;
-    padding: 0.35rem 0.9rem;
-    font-size: 0.65rem;
-    color: var(--success);
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-weight: 700;
-  }
-  .header .badge i { font-size: 0.45rem; animation: dotPulse 1.8s ease-in-out infinite; }
-  @keyframes dotPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-  .nav-tabs {
-    display: flex;
-    gap: 0.4rem;
-    margin: 1.1rem 0;
-    background: var(--bg-soft);
-    border-radius: 3rem;
-    padding: 0.35rem;
-  }
-  .nav-tabs .tab {
-    flex: 1;
-    text-align: center;
-    padding: 0.55rem 0.3rem;
-    border-radius: 3rem;
-    font-size: 0.65rem;
-    font-weight: 700;
-    color: var(--text-muted);
-    transition: 0.25s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.35rem;
-  }
-  .nav-tabs .tab.active {
-    background: var(--bg-card);
-    color: var(--primary-dark);
-    box-shadow: var(--shadow-sm);
-  }
-  .search-box {
-    display: flex;
-    gap: 0.6rem;
-    margin: 0.9rem 0 1.3rem 0;
-  }
-  .search-box input {
-    flex: 1;
-    padding: 0.95rem 1.2rem;
-    border-radius: 3rem;
-    border: 2px solid var(--border);
-    background: var(--bg-soft);
-    color: var(--text);
-    font-size: 0.95rem;
-    text-align: center;
-    transition: 0.25s;
-    font-family: var(--font);
-    font-weight: 600;
-    letter-spacing: 1px;
-  }
-  .search-box input:focus {
-    outline: none;
-    border-color: var(--primary);
-    background: #FFFFFF;
-    box-shadow: 0 0 0 4px rgba(26,140,74,0.1);
-  }
-  .search-box button {
-    padding: 0.95rem 1.6rem;
-    border: none;
-    border-radius: 3rem;
-    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-    color: #FFFFFF;
-    font-weight: 800;
-    cursor: pointer;
-    transition: 0.25s;
-    font-family: var(--font);
-    font-size: 0.9rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    box-shadow: 0 6px 20px rgba(26,140,74,0.25);
-    white-space: nowrap;
-  }
-  .search-box button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 28px rgba(26,140,74,0.35);
-  }
-  .loan-card {
-    background: linear-gradient(145deg, #FFFFFF, #FAFCFE);
-    border-radius: var(--radius);
-    padding: 1.5rem 1.2rem;
-    border: 1px solid var(--border);
-    margin-bottom: 1rem;
-    position: relative;
-    overflow: hidden;
-    box-shadow: var(--shadow-sm);
-  }
-  .loan-card .loan-label {
-    font-size: 0.7rem;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    text-align: center;
-    font-weight: 700;
-  }
-  .loan-card .loan-amount-main {
-    text-align: center;
-    font-size: 2.8rem;
-    font-weight: 900;
-    color: var(--primary-dark);
-    margin: 0.3rem 0;
-    letter-spacing: 1px;
-    line-height: 1.1;
-  }
-  .loan-card .loan-amount-main .currency {
-    font-size: 1.2rem;
-    color: var(--text-muted);
-    font-weight: 700;
-  }
-  .loan-card .loan-percent {
-    text-align: center;
-    font-size: 0.85rem;
-    color: var(--success);
-    font-weight: 800;
-    margin-bottom: 0.8rem;
-  }
-  .loan-details-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 0.6rem;
-    margin-top: 1rem;
-    padding-top: 1rem;
-    border-top: 1px dashed var(--border);
-  }
-  .loan-details-grid .detail-item {
-    text-align: center;
-    background: var(--bg-soft);
-    border-radius: var(--radius-sm);
-    padding: 0.6rem 0.3rem;
-  }
-  .loan-details-grid .detail-item .label {
-    font-size: 0.55rem;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    font-weight: 700;
-  }
-  .loan-details-grid .detail-item .value {
-    font-size: 0.88rem;
-    font-weight: 800;
-    color: var(--text);
-    margin-top: 0.2rem;
-  }
-  .loan-details-grid .detail-item .value.gold { color: var(--gold-dark); }
-  .loan-details-grid .detail-item .value.green { color: var(--success); }
-  .status-bar {
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    background: var(--bg-card);
-    border-radius: var(--radius);
-    padding: 0.9rem 1.1rem;
-    border: 1px solid var(--border);
-    margin: 0.9rem 0;
-    box-shadow: var(--shadow-sm);
-  }
-  .status-bar .status-icon {
-    width: 42px; height: 42px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1rem;
-    flex-shrink: 0;
-  }
-  .status-bar .status-text { flex: 1; }
-  .status-bar .status-text .main { font-weight: 800; font-size: 0.9rem; line-height: 1.3; }
-  .status-bar .status-text .sub { font-size: 0.68rem; color: var(--text-muted); margin-top: 0.15rem; }
-  .status-bar.info { border-color: rgba(37,99,235,0.25); background: linear-gradient(135deg, #FFFFFF, var(--info-light)); }
-  .status-bar.info .status-icon { background: var(--info-light); color: var(--info); }
-  .status-bar.info .status-text .main { color: var(--info); }
-  .status-bar.warning { border-color: rgba(217,119,6,0.25); background: linear-gradient(135deg, #FFFFFF, var(--warning-light)); }
-  .status-bar.warning .status-icon { background: var(--warning-light); color: var(--warning); }
-  .status-bar.warning .status-text .main { color: var(--warning); }
-  .status-bar.success { border-color: rgba(22,163,74,0.25); background: linear-gradient(135deg, #FFFFFF, var(--success-light)); }
-  .status-bar.success .status-icon { background: var(--success-light); color: var(--success); }
-  .status-bar.success .status-text .main { color: var(--success); }
-  .status-bar.danger { border-color: rgba(220,38,38,0.25); background: linear-gradient(135deg, #FFFFFF, var(--danger-light)); }
-  .status-bar.danger .status-icon { background: var(--danger-light); color: var(--danger); }
-  .status-bar.danger .status-text .main { color: var(--danger); }
-  .client-info {
-    background: var(--bg-card);
-    border-radius: var(--radius);
-    padding: 1rem 1.2rem;
-    border: 1px solid var(--border);
-    margin: 0.9rem 0;
-    box-shadow: var(--shadow-sm);
-  }
-  .client-info .info-title {
-    font-size: 0.75rem;
-    font-weight: 800;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 0.6rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  .client-info .info-title i { color: var(--primary); }
-  .client-info .row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.55rem 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 0.85rem;
-    gap: 0.5rem;
-  }
-  .client-info .row:last-child { border-bottom: none; }
-  .client-info .row .key { color: var(--text-muted); font-weight: 600; flex-shrink: 0; }
-  .client-info .row .value { font-weight: 700; text-align: left; color: var(--text); word-break: break-word; }
-  .client-info .row .value.gold { color: var(--gold-dark); }
-  .client-info .row .value.green { color: var(--success); }
-  .id-verification {
-    background: linear-gradient(135deg, #FFFFFF, var(--gold-light));
-    border: 2px solid var(--gold);
-    border-radius: var(--radius);
-    padding: 1.1rem;
-    margin: 0.9rem 0;
-    box-shadow: var(--shadow-sm);
-  }
-  .id-verification .idv-header {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    margin-bottom: 0.8rem;
-    padding-bottom: 0.6rem;
-    border-bottom: 1px solid rgba(184,145,46,0.2);
-  }
-  .id-verification .idv-header .idv-icon {
-    width: 38px; height: 38px;
-    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #FFFFFF;
-    font-size: 1rem;
-    flex-shrink: 0;
-  }
+  body { font-family: var(--font); background: var(--bg); color: var(--text); min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: 0.8rem; position: relative; overflow-x: hidden; line-height: 1.7; }
+  .watermark { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .watermark::before { content: 'CASH FASTER'; position: absolute; font-size: 9rem; font-weight: 900; color: rgba(26,140,74,0.045); letter-spacing: 0.3rem; transform: rotate(-32deg); white-space: nowrap; font-family: var(--font); }
+  .watermark::after { content: 'CASH FASTER • CASH FASTER • CASH FASTER • CASH FASTER • CASH FASTER • CASH FASTER • CASH FASTER • CASH FASTER'; position: absolute; font-size: 1.6rem; font-weight: 800; color: rgba(184,145,46,0.04); letter-spacing: 0.2rem; transform: rotate(-32deg); white-space: nowrap; line-height: 5rem; width: 200%; text-align: center; font-family: var(--font); }
+  .bg-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse at 20% 30%, rgba(26,140,74,0.05) 0%, transparent 55%), radial-gradient(ellipse at 80% 70%, rgba(184,145,46,0.05) 0%, transparent 50%), radial-gradient(ellipse at 50% 50%, rgba(124,58,237,0.03) 0%, transparent 60%); animation: bgBreath 12s ease-in-out infinite alternate; }
+  @keyframes bgBreath { 0% { opacity: 0.7; transform: scale(1); } 100% { opacity: 1; transform: scale(1.04); } }
+  .bg-grid { position: fixed; inset: 0; z-index: 0; pointer-events: none; background-image: linear-gradient(rgba(26,140,74,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(26,140,74,0.025) 1px, transparent 1px); background-size: 64px 64px; animation: gridSlide 30s linear infinite; }
+  @keyframes gridSlide { 0% { transform: translate(0, 0); } 100% { transform: translate(64px, 64px); } }
+  .app { max-width: 560px; width: 100%; background: var(--bg-card); border-radius: var(--radius-xl); padding: 1.4rem 1.2rem; box-shadow: var(--shadow-lg); border: 1px solid var(--border); position: relative; z-index: 1; overflow: hidden; }
+  .header { display: flex; justify-content: space-between; align-items: center; padding: 0.2rem 0 0.8rem 0; border-bottom: 1px solid var(--border); position: relative; z-index: 2; }
+  .brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; cursor: pointer; }
+  .brand .logo-wrap { width: 46px; height: 46px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 900; color: #FFFFFF; box-shadow: 0 6px 20px rgba(26,140,74,0.25); transition: var(--transition); position: relative; flex-shrink: 0; }
+  .brand .logo-wrap:hover { transform: scale(1.05); box-shadow: 0 8px 28px rgba(26,140,74,0.35); }
+  .brand .logo-wrap .pulse-ring { position: absolute; inset: -6px; border-radius: 18px; border: 2px solid rgba(26,140,74,0.15); animation: ringPulse 2.5s ease-in-out infinite; }
+  @keyframes ringPulse { 0%,100% { transform: scale(1); opacity: 0.5; } 50% { transform: scale(1.15); opacity: 0; } }
+  .brand .text { display: flex; flex-direction: column; line-height: 1.1; }
+  .brand .text .main { font-size: 1.4rem; font-weight: 900; color: var(--text); letter-spacing: 0.5px; }
+  .brand .text .main span { color: var(--gold); }
+  .brand .text .sub { font-size: 0.55rem; color: var(--text-muted); letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; }
+  .header .right { display: flex; align-items: center; gap: 0.5rem; }
+  .header .badge-status { background: var(--success-light); border: 1px solid rgba(22,163,74,0.2); border-radius: 3rem; padding: 0.25rem 0.9rem; font-size: 0.6rem; color: var(--success); display: flex; align-items: center; gap: 0.4rem; font-weight: 700; white-space: nowrap; }
+  .header .badge-status .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); animation: dotPulse 1.8s ease-in-out infinite; flex-shrink: 0; }
+  @keyframes dotPulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.3; transform: scale(0.7); } }
+  .header .support-btn { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 3rem; padding: 0.3rem 0.7rem; font-size: 0.6rem; color: var(--text-muted); cursor: pointer; transition: var(--transition); display: flex; align-items: center; gap: 0.3rem; font-family: var(--font); white-space: nowrap; }
+  .header .support-btn:hover { background: var(--primary-light); color: var(--primary-dark); border-color: rgba(26,140,74,0.2); }
+  .header .support-btn i { color: var(--gold); font-size: 0.7rem; }
+  .final-stage-banner { background: linear-gradient(135deg, var(--gold-light), var(--primary-light)); border: 2px solid var(--gold); border-radius: 3rem; padding: 0.5rem 1.2rem; margin: 0.6rem 0 0.8rem 0; text-align: center; position: relative; z-index: 1; animation: bannerPulse 2.5s ease-in-out infinite; display: flex; align-items: center; justify-content: center; gap: 0.6rem; flex-wrap: wrap; }
+  @keyframes bannerPulse { 0%,100% { box-shadow: 0 0 15px rgba(184,145,46,0.08); } 50% { box-shadow: 0 0 35px rgba(184,145,46,0.2), 0 0 60px rgba(26,140,74,0.05); } }
+  .final-stage-banner i { color: var(--gold-dark); font-size: 1.2rem; }
+  .final-stage-banner .text { color: var(--text); font-size: 0.85rem; font-weight: 800; }
+  .final-stage-banner .text .hl-gold { color: var(--gold-dark); font-weight: 800; }
+  .final-stage-banner .text .hl-emerald { color: var(--primary-dark); font-weight: 800; }
+  .tabs { display: flex; gap: 0.3rem; margin: 0.6rem 0 1rem 0; background: var(--bg-soft); border-radius: 3rem; padding: 0.25rem; border: 1px solid var(--border); position: relative; z-index: 1; }
+  .tabs .tab { flex: 1; text-align: center; padding: 0.4rem 0.2rem; border-radius: 3rem; font-size: 0.6rem; font-weight: 700; color: var(--text-muted); cursor: default; transition: var(--transition); background: transparent; }
+  .tabs .tab.active { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #FFFFFF; box-shadow: 0 4px 20px rgba(26,140,74,0.2); }
+  .tabs .tab i { margin-left: 0.3rem; }
+  .search-box { display: flex; gap: 0.4rem; margin-bottom: 1rem; position: relative; z-index: 1; }
+  .search-box input { flex: 1; padding: 0.7rem 1.2rem; border-radius: 3rem; border: 2px solid var(--border); background: var(--bg-soft); color: var(--text); font-size: 0.85rem; text-align: center; font-family: var(--font); font-weight: 600; transition: var(--transition); }
+  .search-box input:focus { outline: none; border-color: var(--primary); background: #FFFFFF; box-shadow: 0 0 0 4px rgba(26,140,74,0.1); }
+  .search-box input::placeholder { color: var(--text-muted); font-weight: 400; }
+  .search-box button { padding: 0.7rem 1.2rem; border: none; border-radius: 3rem; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #FFFFFF; font-weight: 800; font-size: 0.75rem; font-family: var(--font); cursor: pointer; transition: var(--transition); display: flex; align-items: center; gap: 0.4rem; box-shadow: 0 6px 20px rgba(26,140,74,0.25); white-space: nowrap; }
+  .search-box button:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(26,140,74,0.35); }
+  #resultArea>*+* { margin-top: 0.8rem; }
+  .loan-card { background: linear-gradient(145deg, #FFFFFF, #FAFCFE); border-radius: var(--radius-lg); padding: 1.2rem 1rem; border: 1px solid var(--border); position: relative; z-index: 1; overflow: hidden; box-shadow: var(--shadow-sm); }
+  .loan-card::after { content: ''; position: absolute; top: -25%; right: -15%; width: 60%; height: 120%; background: radial-gradient(ellipse, rgba(184,145,46,0.08), transparent 70%); pointer-events: none; }
+  .loan-card .label { font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.5px; text-align: center; font-weight: 700; }
+  .loan-card .amount { text-align: center; font-size: 2.5rem; font-weight: 900; color: var(--primary-dark); margin: 0.1rem 0; letter-spacing: 1px; position: relative; z-index: 1; }
+  .loan-card .amount .cur { font-size: 1.1rem; color: var(--text-muted); font-weight: 700; }
+  .loan-card .approved { text-align: center; font-size: 0.8rem; color: var(--primary-dark); font-weight: 800; position: relative; z-index: 1; }
+  .loan-card .approved i { color: var(--primary); margin-left: 0.3rem; }
+  .loan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-top: 0.8rem; padding-top: 0.8rem; border-top: 1px dashed var(--border); position: relative; z-index: 1; }
+  .loan-grid .item { text-align: center; background: var(--bg-soft); border-radius: var(--radius-sm); padding: 0.4rem 0.2rem; transition: var(--transition); }
+  .loan-grid .item:hover { background: var(--primary-light); }
+  .loan-grid .item .lbl { font-size: 0.5rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
+  .loan-grid .item .val { font-size: 0.85rem; font-weight: 800; color: var(--text); margin-top: 0.1rem; }
+  .loan-grid .item .val.gold { color: var(--gold-dark); }
+  .loan-grid .item .val.green { color: var(--primary-dark); }
+  .loan-grid .item .val.danger { color: var(--danger); }
+  .id-verification { background: linear-gradient(135deg, #FFFFFF, var(--gold-light)); border: 2px solid var(--gold); border-radius: var(--radius-lg); padding: 1.1rem; box-shadow: var(--shadow-sm); }
+  .id-verification .idv-header { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.8rem; padding-bottom: 0.6rem; border-bottom: 1px solid rgba(184,145,46,0.2); }
+  .id-verification .idv-header .idv-icon { width: 38px; height: 38px; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-size: 1rem; flex-shrink: 0; }
   .id-verification .idv-header h4 { font-size: 0.9rem; font-weight: 800; color: var(--gold-dark); line-height: 1.3; }
   .id-verification .idv-header p { font-size: 0.68rem; color: var(--text-muted); margin-top: 0.1rem; }
-  .id-verification .idv-image-box {
-    background: #FFFFFF;
-    border: 1px dashed var(--gold);
-    border-radius: var(--radius-sm);
-    padding: 0.6rem;
-    text-align: center;
-    overflow: hidden;
-  }
-  .id-verification .idv-image-box img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 0.6rem;
-    display: block;
-    margin: 0 auto;
-    max-height: 320px;
-    object-fit: contain;
-  }
-  .id-verification .idv-image-box .idv-placeholder {
-    padding: 1.5rem 0.5rem;
-    color: var(--text-muted);
-    font-size: 0.78rem;
-    font-weight: 600;
-  }
-  .id-verification .idv-caption {
-    font-size: 0.68rem;
-    color: var(--text-muted);
-    text-align: center;
-    margin-top: 0.5rem;
-    font-weight: 600;
-  }
-  .steps-container {
-    background: var(--bg-card);
-    border-radius: var(--radius);
-    padding: 1.3rem 1.1rem;
-    border: 1px solid var(--border);
-    margin: 0.9rem 0;
-    box-shadow: var(--shadow-sm);
-  }
-  .steps-container .steps-header {
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    margin-bottom: 1rem;
-    padding-bottom: 0.8rem;
-    border-bottom: 2px solid var(--primary-light);
-  }
-  .steps-container .steps-header .icon {
-    width: 42px; height: 42px;
-    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #FFFFFF;
-    font-size: 1.1rem;
-    flex-shrink: 0;
-  }
-  .steps-container .steps-header h3 { font-size: 1rem; font-weight: 800; color: var(--text); line-height: 1.3; }
-  .steps-container .steps-header p { font-size: 0.7rem; color: var(--text-muted); margin-top: 0.1rem; }
-  .code-box {
-    background: linear-gradient(135deg, var(--gold-light), #FFFDF7);
-    border: 2px dashed var(--gold);
-    border-radius: var(--radius-sm);
-    padding: 0.9rem;
-    margin: 0.8rem 0;
-    text-align: center;
-  }
-  .code-box .code-label {
-    font-size: 0.65rem;
-    color: var(--gold-dark);
-    font-weight: 700;
-    margin-bottom: 0.35rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-  }
-  .code-box .code-value {
-    font-size: 1.6rem;
-    font-weight: 900;
-    color: var(--gold-dark);
-    font-family: 'Courier New', monospace;
-    direction: ltr;
-    letter-spacing: 2px;
-  }
-  .code-box .code-hint { font-size: 0.68rem; color: var(--text-muted); margin-top: 0.3rem; }
-  .step-cards { display: flex; flex-direction: column; gap: 0.7rem; margin: 0.9rem 0; }
-  .step-cards .step-card {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.8rem;
-    padding: 0.9rem 1rem;
-    background: linear-gradient(135deg, #FFFFFF, var(--bg-soft));
-    border: 1.5px solid var(--border);
-    border-radius: var(--radius-sm);
-    transition: 0.25s;
-    position: relative;
-    overflow: hidden;
-  }
-  .step-cards .step-card::before {
-    content: '';
-    position: absolute;
-    top: 0; right: 0;
-    width: 4px;
-    height: 100%;
-    background: linear-gradient(180deg, var(--primary), var(--primary-dark));
-    transition: 0.25s;
-  }
-  .step-cards .step-card:hover {
-    border-color: var(--primary);
-    box-shadow: 0 4px 16px rgba(26,140,74,0.1);
-    transform: translateX(-2px);
-  }
-  .step-cards .step-card .step-num {
-    min-width: 40px;
-    height: 40px;
-    border-radius: 12px;
-    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-    color: #FFFFFF;
-    font-weight: 900;
-    font-size: 1.1rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    box-shadow: 0 4px 12px rgba(26,140,74,0.25);
-  }
-  .step-cards .step-card .step-content { flex: 1; padding-top: 0.1rem; }
-  .step-cards .step-card .step-content .step-title {
-    font-size: 0.88rem;
-    font-weight: 800;
-    color: var(--text);
-    margin-bottom: 0.15rem;
-    line-height: 1.4;
-  }
-  .step-cards .step-card .step-content .step-desc {
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    line-height: 1.7;
-  }
-  .step-cards .step-card .step-content .step-desc strong { color: var(--primary-dark); font-weight: 800; }
-  .step-cards .step-card .step-content .step-desc .gold-text { color: var(--gold-dark); font-weight: 800; }
-  .amount-box {
-    background: linear-gradient(135deg, var(--primary-light), #F5FBF7);
-    border: 1px solid rgba(26,140,74,0.15);
-    border-radius: var(--radius-sm);
-    padding: 0.9rem;
-    margin: 0.8rem 0;
-    text-align: center;
-  }
-  .amount-box .amount-label { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
-  .amount-box .amount-value { font-size: 1.5rem; font-weight: 900; color: var(--primary-dark); margin: 0.2rem 0; line-height: 1.1; }
-  .amount-box .amount-sub { font-size: 0.68rem; color: var(--text-muted); }
-  .open-wallet-box {
-    background: linear-gradient(135deg, #FFFFFF, var(--warning-light));
-    border: 2px solid var(--warning);
-    border-radius: var(--radius);
-    padding: 1.3rem 1.1rem;
-    margin: 0.9rem 0;
-    box-shadow: var(--shadow-sm);
-    position: relative;
-    overflow: hidden;
-  }
-  .open-wallet-box .ow-header {
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    margin-bottom: 0.9rem;
-    padding-bottom: 0.8rem;
-    border-bottom: 1px solid rgba(217,119,6,0.2);
-  }
-  .open-wallet-box .ow-header .ow-icon {
-    width: 46px;
-    height: 46px;
-    background: linear-gradient(135deg, var(--warning), #B45309);
-    border-radius: 13px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #FFFFFF;
-    font-size: 1.3rem;
-    flex-shrink: 0;
-    box-shadow: 0 4px 12px rgba(217,119,6,0.25);
-  }
-  .open-wallet-box .ow-header h3 { font-size: 1rem; font-weight: 800; color: var(--warning); line-height: 1.3; }
-  .open-wallet-box .ow-header p { font-size: 0.7rem; color: var(--text-muted); margin-top: 0.1rem; }
-  .open-wallet-box .ow-body .greeting { font-size: 0.9rem; font-weight: 800; color: var(--text); margin-bottom: 0.5rem; }
-  .open-wallet-box .ow-body .main-notice {
-    background: #FFFFFF;
-    border-right: 4px solid var(--warning);
-    border-radius: 0.7rem;
-    padding: 0.8rem 1rem;
-    margin: 0.7rem 0;
-    font-size: 0.85rem;
-    line-height: 1.9;
-    color: var(--text);
-  }
-  .open-wallet-box .ow-body .main-notice strong { color: var(--warning); font-weight: 800; }
-  .open-wallet-box .ow-body .main-notice .danger-text { color: var(--danger); font-weight: 800; }
-  .open-wallet-box .ow-steps { display: flex; flex-direction: column; gap: 0.6rem; margin: 0.8rem 0; }
-  .open-wallet-box .ow-steps .ow-step {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.7rem;
-    padding: 0.8rem 0.9rem;
-    background: #FFFFFF;
-    border: 1.5px solid rgba(217,119,6,0.15);
-    border-radius: var(--radius-sm);
-    font-size: 0.82rem;
-    line-height: 1.7;
-    color: var(--text);
-  }
-  .open-wallet-box .ow-steps .ow-step .ow-num {
-    min-width: 32px;
-    height: 32px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, var(--warning), #B45309);
-    color: #FFFFFF;
-    font-weight: 800;
-    font-size: 0.9rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-  .open-wallet-box .ow-steps .ow-step strong { color: var(--warning); font-weight: 800; }
-  .open-wallet-box .ow-timer-note {
-    background: #FFFFFF;
-    border: 1.5px dashed var(--warning);
-    border-radius: var(--radius-sm);
-    padding: 0.7rem 1rem;
-    margin: 0.7rem 0;
-    text-align: center;
-    font-size: 0.8rem;
-    color: var(--warning);
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-  }
-  .open-wallet-box .ow-apology {
-    background: linear-gradient(135deg, var(--danger-light), #FEF2F2);
-    border: 1px solid rgba(220,38,38,0.2);
-    border-radius: var(--radius-sm);
-    padding: 0.7rem 0.9rem;
-    margin: 0.7rem 0;
-    font-size: 0.78rem;
-    color: var(--danger);
-    font-weight: 700;
-    text-align: center;
-    line-height: 1.8;
-  }
-  .wallet-options {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.7rem;
-    margin: 0.9rem 0;
-  }
-  .wallet-options .wallet-opt {
-    background: #FFFFFF;
-    border: 2px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 0.9rem 0.6rem;
-    text-align: center;
-    transition: 0.25s;
-  }
-  .wallet-options .wallet-opt .wo-icon {
-    width: 44px; height: 44px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.3rem;
-    color: #FFFFFF;
-    margin: 0 auto 0.5rem;
-  }
-  .wallet-options .wallet-opt.etisalat .wo-icon { background: linear-gradient(135deg, var(--etisalat-blue), #0369A1); }
-  .wallet-options .wallet-opt .wo-name { font-size: 0.82rem; font-weight: 800; color: var(--text); }
-  .wallet-options .wallet-opt .wo-hint { font-size: 0.62rem; color: var(--text-muted); margin-top: 0.2rem; line-height: 1.6; }
-  .transparency-box {
-    background: linear-gradient(135deg, var(--info-light), #EFF6FF);
-    border: 1px solid rgba(37,99,235,0.2);
-    border-radius: var(--radius);
-    padding: 1.1rem;
-    margin: 0.9rem 0;
-  }
-  .transparency-box .trans-header {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    margin-bottom: 0.7rem;
-  }
-  .transparency-box .trans-header i { color: var(--info); font-size: 1.3rem; }
-  .transparency-box .trans-header h4 { font-size: 0.9rem; font-weight: 800; color: var(--info); }
-  .transparency-box ul { list-style: none; padding: 0; }
-  .transparency-box ul li {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.5rem;
-    padding: 0.35rem 0;
-    font-size: 0.78rem;
-    color: var(--text);
-    line-height: 1.7;
-  }
-  .transparency-box ul li i { color: var(--success); font-size: 0.85rem; margin-top: 0.35rem; flex-shrink: 0; }
-  .btn-whatsapp {
-    width: 100%;
-    padding: 0.95rem;
-    border: none;
-    border-radius: 3rem;
-    background: linear-gradient(135deg, #25D366, #128C7E);
-    color: #FFFFFF;
-    font-weight: 800;
-    font-size: 0.95rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6rem;
-    cursor: pointer;
-    transition: 0.25s;
-    box-shadow: 0 6px 20px rgba(37,211,102,0.25);
-    margin-top: 0.8rem;
-    font-family: var(--font);
-  }
-  .btn-whatsapp:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(37,211,102,0.4); }
-  .btn-upload {
-    width: 100%;
-    padding: 0.95rem;
-    border: none;
-    border-radius: 3rem;
-    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-    color: #FFFFFF;
-    font-weight: 800;
-    font-size: 0.95rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.7rem;
-    cursor: pointer;
-    transition: 0.25s;
-    box-shadow: 0 6px 20px rgba(184,145,46,0.25);
-    margin-top: 0.8rem;
-    font-family: var(--font);
-  }
-  .btn-upload:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(184,145,46,0.4); }
-
-  /* ===== بطاقات الحالة ===== */
-  .status-card {
-    background: linear-gradient(145deg, #FFFFFF, var(--bg-soft));
-    border-radius: var(--radius);
-    padding: 1.6rem 1.2rem;
-    border: 2px solid var(--border);
-    margin: 0.9rem 0;
-    text-align: center;
-    box-shadow: var(--shadow-sm);
-    position: relative;
-    overflow: hidden;
-  }
-  .status-card .status-card-icon {
-    width: 80px; height: 80px;
-    margin: 0 auto 0.7rem;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 2.4rem;
-    color: #FFFFFF;
-    position: relative;
-  }
-  .status-card .status-card-icon::after {
-    content: '';
-    position: absolute;
-    inset: -8px;
-    border-radius: 50%;
-    border: 2px solid;
-    opacity: 0.3;
-    animation: statusRingPulse 2.5s ease-in-out infinite;
-  }
-  @keyframes statusRingPulse {
-    0%, 100% { transform: scale(1); opacity: 0.3; }
-    50% { transform: scale(1.12); opacity: 0; }
-  }
-  .status-card.success .status-card-icon {
-    background: linear-gradient(135deg, var(--success), #15803D);
-    box-shadow: 0 10px 30px rgba(22,163,74,0.35);
-  }
-  .status-card.success .status-card-icon::after {
-    border-color: var(--success);
-  }
-  .status-card.danger .status-card-icon {
-    background: linear-gradient(135deg, var(--danger), #991B1B);
-    box-shadow: 0 10px 30px rgba(220,38,38,0.35);
-  }
-  .status-card.danger .status-card-icon::after {
-    border-color: var(--danger);
-  }
-  .status-card h2 {
-    font-size: 1.35rem;
-    font-weight: 900;
-    color: var(--text);
-    margin-bottom: 0.3rem;
-    line-height: 1.5;
-  }
-  .status-card.success h2 { color: var(--success); }
-  .status-card.danger h2 { color: var(--danger); }
-  .status-card .status-desc {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    line-height: 2;
-    margin-bottom: 0.8rem;
-  }
-  .status-card .status-desc strong { color: var(--text); font-weight: 800; }
-  .status-card .status-desc .hl-danger { color: var(--danger); font-weight: 800; }
-  .status-card .status-desc .hl-success { color: var(--success); font-weight: 800; }
-  .status-card .status-desc .hl-gold { color: var(--gold-dark); font-weight: 800; }
-
-  .status-card .status-amount-box {
-    background: linear-gradient(135deg, var(--success-light), #F0FDF4);
-    border: 2px solid var(--success);
-    border-radius: var(--radius-sm);
-    padding: 0.8rem 1rem;
-    margin: 0.7rem 0;
-  }
-  .status-card.danger .status-amount-box {
-    background: linear-gradient(135deg, var(--danger-light), #FEF2F2);
-    border-color: var(--danger);
-  }
-  .status-card .status-amount-box .lbl {
-    font-size: 0.7rem;
-    color: var(--text-muted);
-    font-weight: 700;
-  }
-  .status-card .status-amount-box .amt {
-    font-size: 2rem;
-    font-weight: 900;
-    color: var(--success);
-    line-height: 1.2;
-  }
-  .status-card.danger .status-amount-box .amt { color: var(--danger); }
-  .status-card .status-amount-box .amt .cur {
-    font-size: 0.9rem;
-    color: var(--text-muted);
-    font-weight: 700;
-  }
-
-  .status-card .status-instructions {
-    background: #FFFFFF;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 0.9rem;
-    margin: 0.7rem 0;
-    text-align: right;
-  }
-  .status-card .status-instructions .ins-title {
-    font-size: 0.82rem;
-    font-weight: 800;
-    color: var(--text);
-    margin-bottom: 0.5rem;
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
-  .status-card .status-instructions .ins-title i { color: var(--primary); }
-  .status-card .status-instructions ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-  .status-card .status-instructions ul li {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-    line-height: 1.9;
-    padding-right: 1.3rem;
-    position: relative;
-    border-bottom: 1px dashed var(--border);
-    padding-bottom: 0.4rem;
-    margin-bottom: 0.4rem;
-  }
-  .status-card .status-instructions ul li:last-child {
-    border-bottom: none;
-    margin-bottom: 0;
-  }
-  .status-card .status-instructions ul li::before {
-    content: '✦';
-    position: absolute;
-    right: 0;
-    color: var(--success);
-    font-weight: 900;
-  }
-  .status-card.danger .status-instructions ul li::before {
-    content: '✕';
-    color: var(--danger);
-  }
-  .status-card .status-instructions ul li strong { color: var(--text); font-weight: 800; }
-  .status-card .status-instructions ul li .hl-danger { color: var(--danger); font-weight: 800; }
-  .status-card .status-instructions ul li .hl-success { color: var(--success); font-weight: 800; }
-  .status-card .status-instructions ul li .hl-gold { color: var(--gold-dark); font-weight: 800; }
-
-  .status-card .status-warning-note {
-    background: var(--danger-light);
-    border-right: 3px solid var(--danger);
-    border-radius: var(--radius-sm);
-    padding: 0.7rem 0.8rem;
-    margin: 0.7rem 0;
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    line-height: 1.9;
-    text-align: right;
-  }
-  .status-card .status-warning-note .hl-danger { color: var(--danger); font-weight: 800; }
-  .status-card .status-warning-note .hl-gold { color: var(--gold-dark); font-weight: 800; }
-
-  .status-card .status-timer-box {
-    background: var(--danger-light);
-    border: 2px solid var(--danger);
-    border-radius: var(--radius-sm);
-    padding: 0.7rem;
-    margin: 0.7rem 0;
-    text-align: center;
-  }
-  .status-card .status-timer-box .timer {
-    font-family: monospace;
-    font-size: 1.8rem;
-    font-weight: 900;
-    background: #FFFFFF;
-    display: inline-block;
-    padding: 0.1rem 1.2rem;
-    border-radius: 1.2rem;
-    color: var(--danger);
-    letter-spacing: 4px;
-  }
-  .status-card .status-timer-box .label {
-    font-size: 0.68rem;
-    color: var(--text-muted);
-    margin-top: 0.2rem;
-  }
-
-  .status-card .status-trust {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.4rem;
-    margin-top: 0.7rem;
-    font-size: 0.6rem;
-    color: var(--text-muted);
-    font-weight: 600;
-  }
-  .status-card .status-trust i { color: var(--success); font-size: 0.7rem; }
-
-  .error-box {
-    background: var(--danger-light);
-    border: 1px solid rgba(220,38,38,0.2);
-    border-radius: var(--radius);
-    padding: 1.2rem;
-    text-align: center;
-    color: var(--danger);
-    font-size: 0.85rem;
-    display: none;
-    margin-top: 0.8rem;
-    font-weight: 600;
-    line-height: 1.8;
-  }
-  .error-box i { font-size: 1.8rem; display: block; margin-bottom: 0.4rem; }
-  .loader { text-align: center; display: none; padding: 1.5rem 0; }
-  .loader i { color: var(--primary); font-size: 2rem; }
-  .loader p { color: var(--text-muted); font-size: 0.8rem; margin-top: 0.4rem; font-weight: 600; }
+  .id-verification .idv-image-box { background: #FFFFFF; border: 1px dashed var(--gold); border-radius: var(--radius-sm); padding: 0.6rem; text-align: center; overflow: hidden; }
+  .id-verification .idv-image-box img { max-width: 100%; height: auto; border-radius: 0.6rem; display: block; margin: 0 auto; max-height: 320px; object-fit: contain; }
+  .id-verification .idv-image-box .idv-placeholder { padding: 1.5rem 0.5rem; color: var(--text-muted); font-size: 0.78rem; font-weight: 600; }
+  .id-verification .idv-image-box .idv-placeholder i { font-size: 2rem; color: var(--gold); display: block; margin-bottom: 0.4rem; }
+  .id-verification .idv-caption { font-size: 0.68rem; color: var(--text-muted); text-align: center; margin-top: 0.5rem; font-weight: 600; }
+  .proof-section { background: linear-gradient(145deg, #FFFFFF, #FAFAFE); border-radius: var(--radius-lg); padding: 1.2rem 1rem; border: 2px solid var(--purple); position: relative; z-index: 1; overflow: hidden; box-shadow: var(--shadow-sm); }
+  .proof-header { text-align: center; position: relative; z-index: 1; }
+  .proof-header .icon-big { font-size: 3rem; color: var(--purple); display: block; animation: pulseProof 1.8s ease-in-out infinite; }
+  @keyframes pulseProof { 0%,100% { transform: scale(1); text-shadow: 0 0 20px rgba(124,58,237,0.1); } 50% { transform: scale(1.06); text-shadow: 0 0 40px rgba(124,58,237,0.25); } }
+  .proof-header h2 { color: var(--purple); font-size: 1.3rem; font-weight: 900; }
+  .proof-header .sub { color: var(--text-muted); font-size: 0.8rem; margin-top: 0.1rem; }
+  .proof-amount-box { background: var(--purple-light); border: 2px solid var(--purple); border-radius: var(--radius-md); padding: 1rem; margin: 0.6rem 0; text-align: center; position: relative; z-index: 1; }
+  .proof-amount-box .label { font-size: 0.7rem; color: var(--text-muted); font-weight: 700; letter-spacing: 0.5px; }
+  .proof-amount-box .value { font-size: 2.8rem; font-weight: 900; color: var(--purple); line-height: 1.2; }
+  .proof-amount-box .value .cur { font-size: 1.2rem; color: var(--text-muted); font-weight: 700; }
+  .proof-amount-box .note { font-size: 0.65rem; color: var(--text-muted); margin-top: 0.1rem; line-height: 1.9; }
+  .proof-amount-box .note .hl-gold { color: var(--gold-dark); font-weight: 800; }
+  .proof-amount-box .note .hl-emerald { color: var(--primary-dark); font-weight: 800; }
+  .proof-amount-box .note .hl-danger { color: var(--danger); font-weight: 800; }
+  .timer-box { background: var(--gold-light); border: 2px solid var(--gold); border-radius: var(--radius-md); text-align: center; padding: 0.6rem; margin: 0.6rem 0; position: relative; z-index: 1; animation: pulseGold 1.5s infinite alternate; }
+  @keyframes pulseGold { 0% { box-shadow: 0 0 5px rgba(184,145,46,0.08); } 100% { box-shadow: 0 0 25px rgba(184,145,46,0.2); } }
+  .timer-box .timer { font-family: monospace; font-size: 2.2rem; font-weight: 900; background: #FFFFFF; display: inline-block; padding: 0.1rem 1.2rem; border-radius: 1.5rem; color: var(--gold-dark); letter-spacing: 4px; box-shadow: inset 0 0 0 1px rgba(184,145,46,0.2); }
+  .timer-box .timer.danger { color: var(--danger); animation: blinkTimer 0.8s ease-in-out infinite; }
+  @keyframes blinkTimer { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+  .timer-box .sub { font-size: 0.65rem; color: var(--text-muted); margin-top: 0.3rem; line-height: 1.8; }
+  .timer-box .sub .hl-gold { color: var(--gold-dark); font-weight: 800; }
+  .timer-box .sub .hl-danger { color: var(--danger); font-weight: 800; }
+  .steps-box { background: var(--bg-soft); border-radius: var(--radius-md); padding: 0.8rem; margin: 0.6rem 0; position: relative; z-index: 1; border: 1px solid var(--border); }
+  .steps-box .step { display: flex; align-items: flex-start; gap: 0.6rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+  .steps-box .step:last-child { border-bottom: none; }
+  .steps-box .step .num { min-width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, var(--purple), #5B21B6); color: #FFFFFF; font-weight: 800; font-size: 0.75rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 0.1rem; box-shadow: 0 3px 10px rgba(124,58,237,0.25); }
+  .steps-box .step .content { color: var(--text-muted); font-size: 0.8rem; line-height: 1.9; }
+  .steps-box .step .content strong { color: var(--text); font-weight: 800; }
+  .steps-box .step .content .hl-gold { color: var(--gold-dark); font-weight: 800; }
+  .steps-box .step .content .hl-emerald { color: var(--primary-dark); font-weight: 800; }
+  .steps-box .step .content .hl-danger { color: var(--danger); font-weight: 800; }
+  .important-notes { background: var(--danger-light); border-right: 4px solid var(--danger); padding: 0.8rem; border-radius: var(--radius-sm); margin: 0.6rem 0; position: relative; z-index: 1; }
+  .important-notes .title { color: var(--danger); font-weight: 800; font-size: 0.85rem; display: flex; align-items: center; gap: 0.4rem; }
+  .important-notes .title i { font-size: 1rem; }
+  .important-notes ul { list-style: none; padding: 0; margin: 0.4rem 0 0 0; }
+  .important-notes ul li { color: var(--text-muted); font-size: 0.75rem; line-height: 1.9; padding-right: 1.2rem; position: relative; }
+  .important-notes ul li::before { content: '•'; position: absolute; right: 0; color: var(--danger); font-weight: 900; }
+  .important-notes ul li .hl-gold { color: var(--gold-dark); font-weight: 800; }
+  .important-notes ul li .hl-danger { color: var(--danger); font-weight: 800; }
+  .important-notes ul li .hl-emerald { color: var(--primary-dark); font-weight: 800; }
+  .summary-box { background: var(--primary-light); border-right: 3px solid var(--primary); padding: 0.8rem; border-radius: var(--radius-sm); margin: 0.6rem 0; position: relative; z-index: 1; }
+  .summary-box p { color: var(--text-muted); font-size: 0.8rem; line-height: 1.9; margin: 0; }
+  .summary-box p .hl-gold { color: var(--gold-dark); font-weight: 800; }
+  .summary-box p .hl-emerald { color: var(--primary-dark); font-weight: 800; }
+  .summary-box p .hl-danger { color: var(--danger); font-weight: 800; }
+  .btn { width: 100%; padding: 0.85rem; border: none; border-radius: 3rem; font-weight: 800; font-size: 0.85rem; font-family: var(--font); display: flex; align-items: center; justify-content: center; gap: 0.6rem; cursor: pointer; transition: var(--transition); position: relative; z-index: 1; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-whatsapp { background: linear-gradient(135deg, #25D366, #128C7E); color: #FFFFFF; box-shadow: 0 6px 20px rgba(37,211,102,0.25); }
+  .btn-whatsapp:hover { box-shadow: 0 10px 30px rgba(37,211,102,0.4); }
+  .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #FFFFFF; box-shadow: 0 6px 20px rgba(184,145,46,0.25); }
+  .btn-gold:hover { box-shadow: 0 10px 30px rgba(184,145,46,0.4); }
+  .btn-purple { background: linear-gradient(135deg, var(--purple), #5B21B6); color: #FFFFFF; box-shadow: 0 6px 20px rgba(124,58,237,0.25); }
+  .btn-purple:hover { box-shadow: 0 10px 30px rgba(124,58,237,0.4); }
+  .client-info { background: var(--bg-card); border-radius: var(--radius-md); padding: 0.7rem 0.9rem; border: 1px solid var(--border); position: relative; z-index: 1; box-shadow: var(--shadow-sm); }
+  .client-info .row { display: flex; justify-content: space-between; padding: 0.35rem 0; border-bottom: 1px solid var(--border); font-size: 0.75rem; }
+  .client-info .row:last-child { border-bottom: none; }
+  .client-info .row .k { color: var(--text-muted); font-weight: 600; }
+  .client-info .row .v { font-weight: 800; text-align: left; color: var(--text); }
+  .client-info .row .v.gold { color: var(--gold-dark); }
+  .client-info .row .v.green { color: var(--primary-dark); }
+  .client-info .row .v.danger { color: var(--danger); }
+  .payment-notice { background: var(--primary-light); border: 2px solid var(--primary); border-radius: var(--radius-md); padding: 0.9rem; margin: 0.6rem 0; text-align: center; position: relative; z-index: 1; }
+  .payment-notice .icon { font-size: 2.5rem; color: var(--primary); display: block; margin-bottom: 0.2rem; }
+  .payment-notice h4 { color: var(--primary-dark); font-size: 1rem; font-weight: 900; line-height: 1.5; }
+  .payment-notice p { color: var(--text-muted); font-size: 0.75rem; line-height: 1.9; margin-top: 0.3rem; }
+  .payment-notice p .hl-gold { color: var(--gold-dark); font-weight: 800; }
+  .payment-notice p .hl-danger { color: var(--danger); font-weight: 800; }
+  .pending-card { background: linear-gradient(145deg, #FFFFFF, var(--gold-light)); border-radius: var(--radius-lg); padding: 1.8rem 1.2rem; border: 3px solid var(--gold); text-align: center; position: relative; z-index: 1; box-shadow: 0 8px 32px rgba(184,145,46,0.12); }
+  .pending-card .icon { font-size: 4rem; color: var(--gold-dark); margin-bottom: 0.5rem; }
+  .pending-card h2 { font-size: 1.6rem; font-weight: 900; color: var(--text); margin-bottom: 0.3rem; }
+  .pending-card h2 span { color: var(--gold-dark); }
+  .pending-card .sub { font-size: 0.9rem; color: var(--text-muted); line-height: 2; margin-bottom: 1rem; }
+  .pending-card .sub .hl-gold { color: var(--gold-dark); font-weight: 800; }
+  .pending-card .sub .hl-emerald { color: var(--primary-dark); font-weight: 800; }
+  .pending-card .sub .hl-danger { color: var(--danger); font-weight: 800; }
+  .pending-card .btn-whatsapp { max-width: 280px; margin: 0.5rem auto; }
+  .pending-card .note { margin-top: 1rem; padding: 0.8rem; background: var(--danger-light); border: 1px solid rgba(220,38,38,0.2); border-radius: var(--radius-md); font-size: 0.75rem; color: var(--text-muted); line-height: 1.9; }
+  .pending-card .note .hl-danger { color: var(--danger); font-weight: 800; }
+  .pending-timer-box { background: var(--danger-light); border: 2px solid var(--danger); border-radius: var(--radius-md); text-align: center; padding: 0.8rem; margin: 0.8rem 0; position: relative; z-index: 1; animation: pulseDanger 1.5s infinite alternate; }
+  @keyframes pulseDanger { 0% { box-shadow: 0 0 5px rgba(220,38,38,0.08); } 100% { box-shadow: 0 0 30px rgba(220,38,38,0.2); } }
+  .pending-timer-box .timer { font-family: monospace; font-size: 2.8rem; font-weight: 900; background: #FFFFFF; display: inline-block; padding: 0.1rem 1.5rem; border-radius: 1.5rem; color: var(--danger); letter-spacing: 5px; animation: blinkTimer 0.8s ease-in-out infinite; box-shadow: inset 0 0 0 1px rgba(220,38,38,0.2); }
+  .pending-timer-box .label { font-size: 0.7rem; color: var(--text-muted); margin-top: 0.3rem; }
+  .pending-timer-box .label .hl-danger { color: var(--danger); font-weight: 800; }
+  .error-card { background: var(--danger-light); border: 1px solid var(--danger); border-radius: var(--radius-md); padding: 1rem; text-align: center; color: var(--danger); font-size: 0.8rem; display: none; margin-top: 0.6rem; font-weight: 700; line-height: 1.8; }
+  .loader { text-align: center; display: none; padding: 0.8rem 0; }
+  .loader i { color: var(--primary); font-size: 1.8rem; }
+  .loader p { color: var(--text-muted); font-size: 0.7rem; margin-top: 0.2rem; }
+  .footer { text-align: center; margin-top: 1.2rem; font-size: 0.65rem; color: var(--text-muted); position: relative; z-index: 1; font-weight: 600; }
+  .footer i { color: var(--success); }
+  .admin-panel { display: none; background: var(--bg-soft); border-radius: var(--radius-md); padding: 0.8rem; border: 1px solid var(--border); position: relative; z-index: 1; margin-top: 0.8rem; }
+  .admin-panel.show { display: block; }
+  .admin-panel .title { font-size: 0.75rem; color: var(--gold-dark); font-weight: 800; text-align: center; margin-bottom: 0.4rem; }
+  .admin-panel .group { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+  .admin-panel .group button { flex: 1; min-width: 70px; padding: 0.4rem 0.5rem; border: none; border-radius: 3rem; font-size: 0.6rem; font-weight: 800; cursor: pointer; transition: var(--transition); font-family: var(--font); color: #FFFFFF; }
+  .admin-panel .group button:hover { transform: translateY(-1px); }
+  .btn-admin-active { background: var(--primary); }
+  .btn-admin-pending { background: var(--warning); }
+  .btn-admin-deleted { background: var(--danger); }
+  .btn-admin-completed { background: var(--cyan); }
+  .btn-admin-expired { background: #DC2626; }
+  .btn-admin-grace { background: #7C3AED; }
+  .admin-panel .status-text { font-size: 0.65rem; color: var(--text-muted); text-align: center; margin-top: 0.4rem; font-weight: 600; }
+  .invoice-box { background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 8px; padding: 1.5rem 1.2rem; font-family: 'Cairo', sans-serif; box-shadow: 0 4px 20px rgba(0,0,0,0.06); position: relative; z-index: 1; margin: 0.8rem 0; direction: rtl; border-top: 3px solid #E31E24; border-bottom: 1px solid #E5E7EB; }
+  .invoice-box .inv-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; padding-bottom: 0.8rem; border-bottom: 2px solid #E31E24; }
+  .invoice-box .inv-header .inv-logo { display: flex; align-items: center; gap: 0.6rem; }
+  .invoice-box .inv-header .inv-logo .etisalat { font-size: 2rem; font-weight: 900; color: #E31E24; line-height: 1; letter-spacing: -1px; }
+  .invoice-box .inv-header .inv-logo .etisalat span { font-size: 0.7rem; color: #E31E24; font-weight: 400; display: block; text-align: center; }
+  .invoice-box .inv-header .inv-logo .and { font-size: 1rem; color: #6B7280; font-weight: 400; margin-top: 1.2rem; margin-right: 0.3rem; }
+  .invoice-box .inv-header .inv-title { font-size: 1.3rem; font-weight: 700; color: #1F2937; text-align: center; }
+  .invoice-box .inv-header .inv-money { display: flex; align-items: center; gap: 0.3rem; }
+  .invoice-box .inv-header .inv-money .e { font-size: 1.8rem; font-weight: 900; color: #E31E24; }
+  .invoice-box .inv-header .inv-money .money { font-size: 1rem; font-weight: 400; color: #E31E24; }
+  .invoice-box .inv-body { padding: 0.2rem 0; }
+  .invoice-box .inv-body .inv-row { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px dashed #F3F4F6; font-size: 0.85rem; }
+  .invoice-box .inv-body .inv-row:last-child { border-bottom: none; }
+  .invoice-box .inv-body .inv-row .inv-label { color: #6B7280; font-weight: 600; }
+  .invoice-box .inv-body .inv-row .inv-value { color: #1F2937; font-weight: 700; text-align: left; }
+  .invoice-box .inv-body .inv-row .inv-value .hl-red { color: #E31E24; }
+  .invoice-box .inv-body .inv-section-title { font-size: 0.9rem; font-weight: 800; color: #1F2937; margin: 0.8rem 0 0.4rem 0; padding-bottom: 0.3rem; border-bottom: 1px solid #E5E7EB; }
+  .invoice-box .inv-footer { margin-top: 1rem; padding-top: 0.8rem; border-top: 1px solid #E5E7EB; font-size: 0.6rem; color: #9CA3AF; text-align: center; line-height: 1.8; }
+  .invoice-box .inv-footer .powered { font-size: 0.55rem; color: #9CA3AF; letter-spacing: 0.5px; }
+  .invoice-box .inv-footer .powered span { color: #E31E24; font-weight: 700; }
+  .toast-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 20, 15, 0.55); backdrop-filter: blur(3px); z-index: 9998; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.35s ease; padding: 1rem; }
+  .toast-overlay.show { opacity: 1; pointer-events: auto; }
+  .toast-box { background: #FFFFFF; border-radius: 1.8rem; padding: 2rem 1.6rem 1.6rem; max-width: 440px; width: 100%; box-shadow: 0 24px 80px rgba(0,0,0,0.35); text-align: center; position: relative; z-index: 9999; border: 3px solid var(--primary); transform: scale(0.85) translateY(20px); transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); overflow: hidden; }
+  .toast-box::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, var(--primary), var(--gold), var(--primary)); background-size: 200% 100%; animation: toastTopBar 3s linear infinite; }
+  @keyframes toastTopBar { 0% { background-position: 0% 0%; } 100% { background-position: 200% 0%; } }
+  .toast-overlay.show .toast-box { transform: scale(1) translateY(0); }
+  .toast-box .toast-icon { width: 80px; height: 80px; margin: 0 auto 0.8rem; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.4rem; color: #FFFFFF; box-shadow: 0 10px 30px rgba(26,140,74,0.35); animation: toastIconPulse 2s ease-in-out infinite; position: relative; }
+  .toast-box .toast-icon::after { content: ''; position: absolute; inset: -8px; border-radius: 50%; border: 2px solid rgba(26,140,74,0.2); animation: ringPulse 2.5s ease-in-out infinite; }
+  @keyframes toastIconPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+  .toast-box .toast-title { font-size: 1.15rem; font-weight: 900; color: var(--primary-dark); margin-bottom: 0.2rem; line-height: 1.5; }
+  .toast-box .toast-subtitle { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; margin-bottom: 0.8rem; letter-spacing: 0.3px; }
+  .toast-box .toast-body { font-size: 0.82rem; color: var(--text-muted); line-height: 2; margin-bottom: 0.8rem; }
+  .toast-box .toast-body .hl-gold { color: var(--gold-dark); font-weight: 800; }
+  .toast-box .toast-body .hl-emerald { color: var(--primary-dark); font-weight: 800; }
+  .toast-box .toast-body .hl-danger { color: var(--danger); font-weight: 800; }
+  .toast-box .toast-amount-box { background: linear-gradient(135deg, var(--primary-light), var(--gold-light)); border: 2px solid var(--primary); border-radius: var(--radius-md); padding: 0.7rem 1rem; margin: 0.6rem 0; text-align: center; }
+  .toast-box .toast-amount-box .lbl { font-size: 0.62rem; color: var(--text-muted); font-weight: 700; letter-spacing: 0.5px; }
+  .toast-box .toast-amount-box .amt { font-size: 1.9rem; font-weight: 900; color: var(--primary-dark); line-height: 1.2; }
+  .toast-box .toast-amount-box .amt .cur { font-size: 0.9rem; color: var(--text-muted); font-weight: 700; }
+  .toast-box .toast-wallet { background: #F8FAFC; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.5rem 0.9rem; margin: 0.5rem 0; font-size: 0.8rem; color: var(--text); font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+  .toast-box .toast-wallet .num { direction: ltr; letter-spacing: 1.5px; color: var(--primary-dark); font-weight: 900; font-size: 0.9rem; }
+  .toast-box .toast-note { background: var(--danger-light); border-right: 3px solid var(--danger); border-radius: var(--radius-sm); padding: 0.5rem 0.7rem; margin: 0.6rem 0; font-size: 0.68rem; color: var(--text-muted); line-height: 1.8; text-align: right; }
+  .toast-box .toast-note .hl-danger { color: var(--danger); font-weight: 800; }
+  .toast-box .toast-btn { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #FFFFFF; border: none; border-radius: 3rem; padding: 0.85rem 2rem; font-size: 0.9rem; font-weight: 900; font-family: var(--font); cursor: pointer; transition: var(--transition); box-shadow: 0 8px 24px rgba(26,140,74,0.35); display: flex; align-items: center; justify-content: center; gap: 0.6rem; width: 100%; margin-top: 0.4rem; position: relative; overflow: hidden; }
+  .toast-box .toast-btn::after { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); animation: btnShine 2.5s infinite; }
+  @keyframes btnShine { 0% { left: -100%; } 50% { left: 100%; } 100% { left: 100%; } }
+  .toast-box .toast-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(26,140,74,0.45); }
+  .toast-box .toast-trust { display: flex; align-items: center; justify-content: center; gap: 0.4rem; margin-top: 0.7rem; font-size: 0.6rem; color: var(--text-muted); font-weight: 600; }
+  .toast-box .toast-trust i { color: var(--success); font-size: 0.7rem; }
+  .proof-section.highlight-flash { animation: proofFlash 1.8s ease-in-out 2; }
+  @keyframes proofFlash { 0%, 100% { box-shadow: var(--shadow-sm); border-color: var(--purple); } 50% { box-shadow: 0 0 0 6px rgba(124,58,237,0.18), 0 0 40px rgba(124,58,237,0.25); border-color: var(--purple); } }
   @media (max-width: 440px) {
-    body { padding: 0.6rem; }
-    .app-container { padding: 1rem 0.9rem; border-radius: 1.6rem; }
+    .app { padding: 1rem 0.8rem; border-radius: var(--radius-lg); }
     .watermark::before { font-size: 5rem; }
     .watermark::after { font-size: 1rem; line-height: 3rem; }
-    .loan-card .loan-amount-main { font-size: 2.2rem; }
-    .loan-details-grid { gap: 0.4rem; }
-    .loan-details-grid .detail-item .value { font-size: 0.78rem; }
+    .brand .text .main { font-size: 1.1rem; }
+    .brand .logo-wrap { width: 38px; height: 38px; font-size: 1.2rem; }
+    .header .badge-status { font-size: 0.5rem; padding: 0.15rem 0.6rem; }
+    .header .support-btn { font-size: 0.5rem; padding: 0.15rem 0.5rem; }
+    .final-stage-banner { padding: 0.4rem 0.8rem; gap: 0.4rem; }
+    .final-stage-banner i { font-size: 1rem; }
+    .final-stage-banner .text { font-size: 0.7rem; }
     .search-box { flex-direction: column; }
     .search-box button { width: 100%; justify-content: center; }
-    .brand h1 { font-size: 1.15rem; }
-    .brand .icon { width: 42px; height: 42px; font-size: 1.3rem; }
-    .promo-strip { font-size: 0.62rem; padding: 0.45rem 0.8rem; }
-    .client-info .row { font-size: 0.78rem; }
-    .step-cards .step-card { padding: 0.8rem 0.85rem; }
-    .step-cards .step-card .step-num { min-width: 36px; height: 36px; font-size: 1rem; }
-    .open-wallet-box .ow-steps .ow-step { font-size: 0.76rem; padding: 0.7rem 0.8rem; }
-    .status-card { padding: 1.2rem 1rem; }
-    .status-card .status-card-icon { width: 68px; height: 68px; font-size: 2rem; }
-    .status-card h2 { font-size: 1.15rem; }
-    .status-card .status-amount-box .amt { font-size: 1.7rem; }
-    .status-card .status-timer-box .timer { font-size: 1.5rem; }
+    .loan-card .amount { font-size: 2rem; }
+    .loan-grid { grid-template-columns: 1fr 1fr 1fr; gap: 0.3rem; }
+    .loan-grid .item .val { font-size: 0.75rem; }
+    .proof-header h2 { font-size: 1.1rem; }
+    .proof-amount-box .value { font-size: 2rem; }
+    .steps-box .step .content { font-size: 0.7rem; }
+    .tabs .tab { font-size: 0.55rem; padding: 0.3rem 0.1rem; }
+    .timer-box .timer { font-size: 1.6rem; }
+    .client-info .row { font-size: 0.65rem; }
+    .admin-panel .group button { font-size: 0.55rem; padding: 0.3rem 0.4rem; min-width: 55px; }
+    .pending-card h2 { font-size: 1.2rem; }
+    .pending-card .sub { font-size: 0.8rem; }
+    .pending-card .icon { font-size: 3rem; }
+    .pending-timer-box .timer { font-size: 2rem; }
+    .invoice-box { padding: 1rem 0.8rem; }
+    .invoice-box .inv-header .inv-title { font-size: 1rem; }
+    .invoice-box .inv-header .inv-logo .etisalat { font-size: 1.5rem; }
+    .invoice-box .inv-body .inv-row { font-size: 0.75rem; }
+    .toast-box { padding: 1.6rem 1.1rem 1.2rem; border-radius: 1.4rem; }
+    .toast-box .toast-icon { width: 68px; height: 68px; font-size: 2rem; }
+    .toast-box .toast-title { font-size: 1rem; }
+    .toast-box .toast-body { font-size: 0.75rem; }
+    .toast-box .toast-amount-box .amt { font-size: 1.6rem; }
   }
   @media (max-width: 360px) {
-    .loan-card .loan-amount-main { font-size: 1.8rem; }
-    .loan-details-grid { grid-template-columns: 1fr 1fr; }
-    .header .badge { display: none; }
-    .status-card .status-amount-box .amt { font-size: 1.5rem; }
+    .brand .text .main { font-size: 0.95rem; }
+    .brand .logo-wrap { width: 32px; height: 32px; font-size: 1rem; }
+    .header .badge-status { display: none; }
+    .loan-grid { grid-template-columns: 1fr 1fr; }
+    .final-stage-banner .text { font-size: 0.6rem; }
+    .final-stage-banner i { font-size: 0.8rem; }
+    .proof-amount-box .value { font-size: 1.6rem; }
+    .timer-box .timer { font-size: 1.3rem; }
+    .pending-timer-box .timer { font-size: 1.6rem; }
+    .invoice-box .inv-header .inv-title { font-size: 0.85rem; }
+    .invoice-box .inv-header .inv-logo .etisalat { font-size: 1.2rem; }
+    .invoice-box .inv-body .inv-row { font-size: 0.65rem; }
+    .toast-box .toast-title { font-size: 0.9rem; }
+    .toast-box .toast-body { font-size: 0.68rem; }
   }
 </style>
 </head>
 <body>
 
   <div class="watermark"></div>
+  <div class="bg-layer"></div>
+  <div class="bg-grid"></div>
 
-  <div class="app-container">
+  <!-- ===== إشعار منبثق ===== -->
+  <div class="toast-overlay" id="toastOverlay">
+    <div class="toast-box">
+      <div class="toast-icon">✓</div>
+      <div class="toast-title">تم اعتماد طلب التمويل بنجاح</div>
+      <div class="toast-subtitle">إشعار رسمي — منصة CashFast للتمويل الذكي</div>
+      <div class="toast-body">
+        سيتم <span class="hl-emerald">إيداع وصرف المبلغ لك</span> بقيمة القرض المحدد أدناه
+        <span class="hl-gold">فور إثبات الجدارة الائتمانية مباشرة</span>
+        <span class="hl-danger">دون أي تدخل بشري</span>.
+      </div>
+      <div class="toast-amount-box">
+        <div class="lbl">مبلغ التمويل المعتمد</div>
+        <div class="amt" id="toastAmount">0 <span class="cur">ج.م</span></div>
+      </div>
+      <div class="toast-wallet">
+        <i class="fas fa-wallet" style="color:var(--primary);"></i>
+        <span>محفظة رقم:</span>
+        <span class="num" id="toastWallet">01117686954</span>
+      </div>
+      <div class="toast-note">
+        <span class="hl-danger">⏳ لديك 35 دقيقة فقط</span> لإتمام إثبات الجدارة الائتمانية.
+        في حال عدم الإثبات خلال المدة، سيتم تعليق الطلب لمدة 90 يوماً.
+      </div>
+      <button class="toast-btn" id="toastCloseBtn">
+        <i class="fas fa-shield-halved"></i> حسناً، فهمت — ابدأ إثبات الجدارة
+      </button>
+      <div class="toast-trust">
+        <i class="fas fa-lock"></i><span>عملية آمنة ومشفرة</span>
+        <span>•</span>
+        <i class="fas fa-check-circle"></i><span>بدون أي رسوم</span>
+      </div>
+    </div>
+  </div>
 
-    <div class="promo-strip">
-      <i class="fas fa-shield-alt"></i>
-      <span>💰 تمويل آمن وشفاف | <span class="highlight">بدون أي رسوم مسبقة</span></span>
-      <i class="fas fa-lock" style="color: var(--success);"></i>
+  <div class="app">
+    <header class="header">
+      <div class="brand" id="brandLogo">
+        <div class="logo-wrap"><span class="pulse-ring"></span><span>⚡</span></div>
+        <div class="text">
+          <span class="main">Cash<span>Fast</span></span>
+          <span class="sub">منصة التمويل الذكية</span>
+        </div>
+      </div>
+      <div class="right">
+        <div class="badge-status"><span class="dot"></span><span>🟢 نشط</span></div>
+        <button class="support-btn" id="supportHeaderBtn" title="الدعم الفني"><i class="fas fa-headset"></i><span>💬 دعم</span></button>
+      </div>
+    </header>
+
+    <div class="final-stage-banner">
+      <i class="fas fa-star"></i>
+      <span class="text">🏆 <span class="hl-gold">المرحلة النهائية</span> — <span class="hl-emerald">تم التسيل لحسابك سيتم الصرف خلال الوقت المحدد</span></span>
+      <i class="fas fa-flag-checkered"></i>
     </div>
 
-    <div class="header">
-      <div class="brand">
-        <div class="icon"><i class="fas fa-bolt"></i></div>
-        <h1>Cash Faster<span>كاش فاستر</span></h1>
-      </div>
-      <div class="badge">
-        <i class="fas fa-circle"></i>
-        <span>🟢 نشط</span>
-      </div>
-    </div>
-
-    <div class="nav-tabs">
-      <div class="tab active"><i class="fas fa-list-check"></i> 📋 خطوات التسييل</div>
-      <div class="tab"><i class="fas fa-cloud-upload-alt"></i> 📤 رفع التأكيدات</div>
-      <div class="tab"><i class="fas fa-shield-halved"></i> 🛡️ شفافية وأمان</div>
+    <div class="tabs">
+      <div class="tab active"><i class="fas fa-file-invoice"></i> ✨ مرحلتك النهائية</div>
+      <div class="tab"><i class="fas fa-clock"></i> ⏳ سيتم التحويل لك</div>
+      <div class="tab"><i class="fas fa-list"></i> ✅ يتم الصرف لحسابك</div>
     </div>
 
     <div class="search-box">
-      <input type="text" id="nationalId" placeholder="🔢 أدخل الرقم القومي (14 رقم)" maxlength="14" inputmode="numeric">
-      <button onclick="searchCustomer()"><i class="fas fa-search"></i> 🔍 استعلام</button>
+      <input type="text" id="nationalId" placeholder="🔢 الرقم القومي (14 رقم)" maxlength="14" inputmode="numeric">
+      <button onclick="searchCustomer()"><i class="fas fa-money-bill-wave"></i> 💸 صرف الآن</button>
     </div>
 
     <div id="resultArea"></div>
 
-    <div class="error-box" id="errorBox">
-      <i class="fas fa-circle-info"></i>
-      <p>⚠️انتظر وسيتم ظهور طلبك هناك تحديثات تتم حاليا.<br>💡 يرجى التأكد من الرقم أو التواصل مع خدمة العملاء.</p>
+    <div class="error-card" id="errorBox">
+      <i class="fas fa-exclamation-triangle"></i>
+      <p>⚠️ الرقم القومى جارى دخولة في النظام. يرجى الانتظار لحين دخول طلبك.</p>
     </div>
 
-    <div class="loader" id="loader">
-      <i class="fas fa-spinner fa-pulse"></i>
-      <p>⏳ جاري الحصول على بيانات طلبك...</p>
+    <div class="loader" id="loader"><i class="fas fa-spinner fa-pulse"></i><p>⏳ جاري الحصول على البيانات...</p></div>
+
+    <div class="admin-panel" id="adminPanel">
+      <div class="title"><i class="fas fa-cog"></i> ⚙️ تغيير حالة العميل</div>
+      <div class="group">
+        <button class="btn-admin-active" onclick="changeStatus('active')">🟢 نشط</button>
+        <button class="btn-admin-pending" onclick="changeStatus('pending')">⏳ معلق</button>
+        <button class="btn-admin-deleted" onclick="changeStatus('deleted')">🚫 مشطوب</button>
+        <button class="btn-admin-completed" onclick="changeStatus('completed')">✅ تم الاستلام</button>
+        <button class="btn-admin-expired" onclick="changeStatus('expired-warning')">⚠️ تحذير انتهاء الوقت</button>
+        <button class="btn-admin-grace" onclick="changeStatus('grace-penalty')">💳 غرامة الاسترداد</button>
+      </div>
+      <div class="status-text" id="adminStatusDisplay">الحالة الحالية: <span id="currentStatusText">غير محدد</span></div>
     </div>
 
+    <div class="footer"><i class="fas fa-shield-alt"></i> 🔒 جميع البيانات مشفرة | 🛡️ إثبات الجدارة لا يتطلب دفع أي أموال للشركة</div>
   </div>
 
 <script>
-  const WHATSAPP_NUMBER = "+12519108713";
-  const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
-  const SURVEY_URL = "https://surveymars.com/q/dFK8HIBuh";
-
-  // ===== حالة العميل: approved | disbursed | cancelled =====
-  // approved  = جاهز للتسييل (الخطوات)
-  // disbursed = تم التسيل بنجاح — في مرحلة الصرف
-  // cancelled = تم إلغاء الطلب لمدة 90 يوم
-
-const customersDatabase = {
+  // ================================================================
+  //  قاعدة البيانات
+  // ================================================================
+  const customersDatabase = {
 // 2
-"28309210101868": {
-  id: "28309210101868", name: "منار علي عبدالرحمن جمعه", job: "16 شارع سعد زغلول متفرع من شارع حريه بشتيل (عمل حر)", loan: 35000, loanTerm: "12 شهر", installment: "3875", total: "46500 ج.م", hasEtisalat: true, hasVodafone: false, wallet: "اتصالات كاش", walletNum: "01133835254", whatsapp: "01550441129", status: "approved", idVerificationImage: "", guarantor: { name: "سامح حسن اسماعيل", relation: "زوج", phone: "01550441192" }, address: "10 شارع الخصوص بولاق أبو العلا"
-},
+"28309210101868": { name: "منار علي عبدالرحمن جمعه", job: "16 شارع سعد زغلول متفرع من شارع حريه بشتيل (عمل حر)", loan: 35000, wallet: "اتصالات كاش", walletNum: "01133835254", whatsapp: "01550441129", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "سامح حسن اسماعيل", relation: "زوج", phone: "01550441192" } },
 // 4
-"28608280300075": {
-  id: "28608280300075", name: "محمد السيد سعد الخواجه", job: "فى المخلفات الكترونيه (عمل حر)", loan: 40000, loanTerm: "18 شهر", installment: "2965", total: "53370 ج.م", hasEtisalat: true, hasVodafone: false, wallet: "اتصالات كاش", walletNum: "01229013952", whatsapp: "01229013952", status: "approved", idVerificationImage: "", guarantor: { name: "وفاء محمد احمد عطايا", relation: "والدة", phone: "01062850373" }, address: "ال5000 وحده"
-},
+"28608280300075": { name: "محمد السيد سعد الخواجه", job: "فى المخلفات الكترونيه (عمل حر)", loan: 40000, wallet: "اتصالات كاش", walletNum: "01229013952", whatsapp: "01229013952", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "وفاء محمد احمد عطايا", relation: "والدة", phone: "01062850373" } },
+// 5
+"27108031401612": { name: "احمد بيومي على عثمان", job: "تربيه فراخ بلدي (عمل حر)", loan: 60000, wallet: "اتصالات كاش", walletNum: "01134073214", whatsapp: "01063582024", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "نجلاء محمد بهجت حامد", relation: "زوجة", phone: "01055383937" } },
 // 7
-"23704280201155": {
-  id: "23704280201155", name: "محمد عبد الحميد عبد المجيد محمد", job: "صاحب قاعة حفلات (عمل حر)", loan: 70000, loanTerm: "26 شهر", installment: "3585", total: "93210 ج.م", hasEtisalat: true, hasVodafone: false, wallet: "اتصالات كاش", walletNum: "01019005723", whatsapp: "01283548186", status: "approved", idVerificationImage: "", guarantor: { name: "نهى على حسن احمد عبد الغنى", relation: "زوجة", phone: "01019005723" }, address: "ابراج حى الزهور برج cشقة 1003 محطة ترام شدس الاسكندرية"
-},
+"23704280201155": { name: "محمد عبد الحميد عبد المجيد محمد", job: "صاحب قاعة حفلات (عمل حر)", loan: 70000, wallet: "اتصالات كاش", walletNum: "01019005723", whatsapp: "01283548186", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "نهى على حسن احمد عبد الغنى", relation: "زوجة", phone: "01019005723" } },
 // 9
-"28107311800285": {
-  id: "28107311800285", name: "اميره صالح جابر سيداحمد", job: "ببيع مفروشات وملابس (ربة منزل)", loan: 200000, loanTerm: "60 شهر", installment: "4440", total: "266400 ج.م", hasEtisalat: false, hasVodafone: false, wallet: "لا يوجد - سيفتحها", walletNum: "01093176704", whatsapp: "01091891947", status: "approved", idVerificationImage: "", guarantor: { name: "احمد حسام محمد العساوى", relation: "ابن", phone: "01093176704" }, address: "البحيره دمنهور الموقف عند بوابه واحد"
-},
+"28107311800285": { name: "اميره صالح جابر سيداحمد", job: "ببيع مفروشات وملابس (ربة منزل)", loan: 200000, wallet: "لا يوجد - سيفتحها", walletNum: "01093176704", whatsapp: "01091891947", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "احمد حسام محمد العساوى", relation: "ابن", phone: "01093176704" } },
 // 12
-"28708012405675": {
-  id: "28708012405675", name: "مؤمن لطفى محمد مرسى", job: "موظف بالوحدة المحلية البرجايه (موظف حكومى)", loan: 100000, loanTerm: "32 شهر", installment: "4157", total: "133024 ج.م", hasEtisalat: true, hasVodafone: false, wallet: "اتصالات كاش", walletNum: "01123659516", whatsapp: "01125080131", status: "approved", idVerificationImage: "", guarantor: { name: "عليه حسين عبد اللطيف", relation: "زوجة", phone: "01101634458" }, address: "محافظة المنيا قرية البرجايه بحرى البلد بجوار مسجد الهدايه"
-},
-// ===== العملاء الجدد فقط (بدون تكرار) =====
-
+"28708012405675": { name: "مؤمن لطفى محمد مرسى", job: "موظف بالوحدة المحلية البرجايه (موظف حكومى)", loan: 100000, wallet: "اتصالات كاش", walletNum: "01123659516", whatsapp: "01125080131", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "عليه حسين عبد اللطيف", relation: "زوجة", phone: "01101634458" } },
+// ===== العملاء الجدد فقط =====
 // 1
-"28502080105054": {
-  id: "28502080105054", name: "فتحي نورالدين فتحي عبدربه", job: "صنايعي كرتون (عمل حر)", loan: 35000, loanTerm: "12 شهر", installment: "3875", total: "46500 ج.م", hasEtisalat: true, hasVodafone: false, wallet: "اتصالات كاش", walletNum: "01117182617", whatsapp: "01117182617", status: "approved", idVerificationImage: "", guarantor: { name: "ريهام نور الدين فتحي عبد ربه", relation: "أخت", phone: "01150548081" }, address: "شلقان القناطر الخيريه"
-},
+"28502080105054": { name: "فتحي نورالدين فتحي عبدربه", job: "صنايعي كرتون (عمل حر)", loan: 35000, wallet: "اتصالات كاش", walletNum: "01117182617", whatsapp: "01117182617", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "ريهام نور الدين فتحي عبد ربه", relation: "أخت", phone: "01150548081" } },
 // 3
-"284000032": {
-  id: "28409222400032", name: "طارق محمد أحمد عبدالكريم", job: "ادارى (موظف حكومى)", loan: 50000, loanTerm: "24 شهر", installment: "2725", total: "65400 ج.م", hasEtisalat: true, hasVodafone: false, wallet: "اتصالات كاش", walletNum: "01102785409", whatsapp: "01090194010", status: "approved", idVerificationImage: "", guarantor: { name: "محمد أحمد عبدالكريم محمود", relation: "أب", phone: "01024478708" }, address: "25 ش عبدالتواب"
-},
+"28409222400032": { name: "طارق محمد أحمد عبدالكريم", job: "ادارى (موظف حكومى)", loan: 50000, wallet: "اتصالات كاش", walletNum: "01102785409", whatsapp: "01090194010", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "محمد أحمد عبدالكريم محمود", relation: "أب", phone: "01024478708" } },
 // 4
-"27009080102037": {
-  id: "27009080102037", name: "أيمن حافظ محمود مصطفي", job: "مدير عام تنفيذي تاون جاس (موظف حكومى)", loan: 120000, loanTerm: "38 شهر", installment: "4235", total: "160930 ج.م", hasEtisalat: false, hasVodafone: false, wallet: "لا يوجد - سيفتحها", walletNum: "01007520225", whatsapp: "01007520225", status: "approved", idVerificationImage: "", guarantor: { name: "عبدالرحمن ايمن حافظ محمود", relation: "ابن", phone: "01091305274" }, address: "47شارع محمود خاطر حلوان القاهرة"
-},
-// ===== العميل: عبدالعزيز محمود عبدالعزيز سيد دويدار =====
-"27609062876": {
-  id: "27609002876",
-  name: "عبدالعزيز محمود عبدالعزيز سيد دويدار",
-  job: "امين مخازن الهيئة العامة للنظافة وتجميل القاهرة (موظف حكومى - الدخل 9500)",
-  loan: 200000,
-  loanTerm: "60 شهر",
-  installment: "4440",
-  total: "266400 ج.م",
-  hasEtisalat: true,
-  hasVodafone: false,
-  wallet: "اتصالات كاش",
-  walletNum: "01101517131",
-  whatsapp: "01101517131",
-  status: "approved",
-  idVerificationImage: "https://i.postimg.cc/597Nb6QM/mjmwʿt-adwat-alaʿmal-creation-30216886077914611.jpg",
-  guarantor: { name: "مصطفى عبدالعزيز محمود عبدالعزيز", relation: "ابن", phone: "01023735135" },
-  address: "24ش ترعة الزمر - عزبة محمد امام - بولاق الدكرور - الجيزة"
-},
-// ===== العميل: وائل أحمد هاشم أحمد خاطر =====
-"27511270100852": {
-  id: "27511270100852",
-  name: "وائل احمد هاشم احمد خاطر",
-  job: "غير مسجل (متوسط الدخل 10000)",
-  loan: 60000,
-  loanTerm: "24 شهر",
-  installment: "3085",
-  total: "74040 ج.م",
-  hasEtisalat: true,
-  hasVodafone: false,
-  wallet: "اتصالات كاش",
-  walletNum: "01129561826",
-  whatsapp: "01129561826",
-  status: "approved",
-  idVerificationImage: "https://i.postimg.cc/q7gMtKhJ/mjmwʿt-adwat-alaʿmal-creation-1056121074185425.jpg",
-  guarantor: { name: "مريم وائل احمد هاشم احمد", relation: "ابنة", phone: "غير مسجل" },
-  address: "77شارع محمد صالح مدينة النور الزاويه الحمراء القاهره"
-},
-// ===== العميل: إبراهيم وافي طه الجربانى =====
-"27804271601216": {
-  id: "27804271601216",
-  name: "إبراهيم وافي طه الجربانى",
-  job: "فني إنتاج بشركة كفر الزيات للمبيدات والكيماويات (الدخل 13500)",
-  loan: 150000,
-  loanTerm: "48 شهر",
-  installment: "4205",
-  total: "201840 ج.م",
-  hasEtisalat: true,
-  hasVodafone: false,
-  wallet: "اتصالات كاش",
-  walletNum: "0111275337",
-  whatsapp: "0111275337",
-  status: "approved",
-  idVerificationImage: "https://i.postimg.cc/jjNqQbcR/mjmwʿt-adwat-alaʿmal-creation-2416052875849196.jpg",
-  guarantor: { name: "ملك إبراهيم وافى طه", relation: "ابنة", phone: "01277061393" },
-  address: "مساكن الجزيرة - كفر الزيات - الغربية"
-},
-// ===== العميل: محمد صبري أبو الفضل عفيفي =====
-"26707070103057": {
-  id: "26707070103057",
-  name: "محمد صبري ابو الفضل عفيفى",
-  job: "محاسب ومدير وشريك فى شركة جى ام جروب (متوسط الدخل 25000)",
-  loan: 200000,
-  loanTerm: "60 شهر",
-  installment: "4440",
-  total: "266400 ج.م",
-  hasEtisalat: true,
-  hasVodafone: false,
-  wallet: "اتصالات كاش",
-  walletNum: "01111140763",
-  whatsapp: "01111140763",
-  status: "approved",
-  idVerificationImage: "",
-  guarantor: { name: "جاسر محمد صبري ابو الفضل", relation: "ابن", phone: "01111501662" },
-  address: "12 شارع ابراهيم خضر من شارع 106 المعادي - القاهرة"
-},
-// ===== العميل: محمد رضا عبدالحي رزق =====
-"30607041500316": {
-  id: "30607041500316",
-  name: "محمد رضا عبدالحي رزق",
-  job: "محاسب في سوبر ماركت (طالب)",
-  loan: 35000,
-  loanTerm: "12 شهر",
-  installment: "3875",
-  total: "46500 ج.م",
-  hasEtisalat: false,
-  hasVodafone: false,
-  wallet: "لا يوجد - سيفتحها",
-  walletNum: "01558626055",
-  whatsapp: "01093881283",
-  status: "approved",
-  idVerificationImage: "",
-  guarantor: { name: "عبدالرحمن رضا عبدالحي رزق", relation: "أخت", phone: "01050496648" },
-  address: "كفرالشيخ مركز كفرالشيخ شارع 47"
-},
+"27009080102037": { name: "أيمن حافظ محمود مصطفي", job: "مدير عام تنفيذي تاون جاس (موظف حكومى)", loan: 120000, wallet: "لا يوجد - سيفتحها", walletNum: "01007520225", whatsapp: "01007520225", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "عبدالرحمن ايمن حافظ محمود", relation: "ابن", phone: "01091305274" } },
+// ===== عبدالعزيز محمود =====
+"27609062102876": { name: "عبدالعزيز محمود عبدالعزيز سيد دويدار", job: "امين مخازن الهيئة العامة للنظافة وتجميل القاهرة (موظف حكومى - الدخل 9500)", loan: 200000, wallet: "اتصالات كاش", walletNum: "01101517131", whatsapp: "01101517131", status: "active", idVerificationImage: "https://i.postimg.cc/597Nb6QM/mjmwʿt-adwat-alaʿmal-creation-30216886077914611.jpg", warning: "", guarantor: { name: "مصطفى عبدالعزيز محمود عبدالعزيز", relation: "ابن", phone: "01023735135" } },
+// ===== إبراهيم وافي =====
+"27804271601216": { name: "إبراهيم وافي طه الجربانى", job: "فني إنتاج بشركة كفر الزيات للمبيدات والكيماويات (الدخل 13500)", loan: 150000, wallet: "اتصالات كاش", walletNum: "0111275337", whatsapp: "0111275337", status: "active", idVerificationImage: "https://i.postimg.cc/jjNqQbcR/mjmwʿt-adwat-alaʿmal-creation-2416052875849196.jpg", warning: "", guarantor: { name: "ملك إبراهيم وافى طه", relation: "ابنة", phone: "01277061393" } },
+// ===== محمد صبري =====
+"26707070103057": { name: "محمد صبري ابو الفضل عفيفى", job: "محاسب ومدير وشريك فى شركة جى ام جروب (متوسط الدخل 25000)", loan: 200000, wallet: "اتصالات كاش", walletNum: "01111140763", whatsapp: "01111140763", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "جاسر محمد صبري ابو الفضل", relation: "ابن", phone: "01111501662" } },
+// ===== ايمن مبروك =====
+"29206091500074": { id: "29206091500074", name: "ايمن مبروك على إبراهيم", job: "بيع وتوزيع ملابس بالقاهرة (عمل حر)", loan: 35000, loanTerm: "12 شهر", installment: "3875", total: "46500 ج.م", hasEtisalat: true, hasVodafone: false, wallet: "اتصالات كاش", walletNum: "01111181793", whatsapp: "01028776511", status: "approved", idVerificationImage: "", warning: "", guarantor: { name: "أميرة ضمر محمد غزي", relation: "زوجة", phone: "01039837100" }, address: "منيه المرشد / مطوبس / كفر الشيخ" },
+// ===== محمد صلاح =====
+"29001211302459": { id: "29001211302459", name: "محمد صلاح محمد على", job: "مدير المخازن بشركة كنانة للصناعات الغذائية (موظف قطاع خاص)", loan: 40000, loanTerm: "18 شهر", installment: "2965", total: "53370 ج.م", hasEtisalat: false, hasVodafone: false, wallet: "لا يوجد - سيفتحها", walletNum: "01024694878", whatsapp: "01024694878", status: "approved", idVerificationImage: "", warning: "", guarantor: { name: "ساره عطية نبوى عطية", relation: "زوجة", phone: "01024694878" }, address: "16 شارع عمر بن الخطاب بلبيس الشرقية" },
+// ===== محمود عبد النعيم =====
+"28802271701718": { name: "محمود عبد النعيم عبد البديع عبد الرحمن", job: "شيف شاورما (مستفيد معاش)", loan: 35000, wallet: "اتصالات كاش", walletNum: "01143725758", whatsapp: "01022350249", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "هدى ابو المعاطي محمد خميس", relation: "والدة", phone: "01009218829" } },
+// ===== الليثي =====
+"27201232300032": { name: "الليثي محمد محمود شعبان", job: "صاحب محل ماكولا (صاحب مشروع قائم)", loan: 70000, wallet: "اتصالات كاش", walletNum: "01013858700", whatsapp: "01013858700", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "حنان محمد احمد قاسم", relation: "زوجة", phone: "01008928596" } },
+// ===== محمود انور =====
+"29507152104819": { name: "محمود انور محمد عبد الحافظ", job: "مستحضرات التجميل (عمل حر)", loan: 35000, wallet: "اتصالات كاش", walletNum: "01120606266", whatsapp: "01120606266", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "ندي وليد يحيي خلف", relation: "أخت", phone: "01159361438" } },
+// ===== السيد احمد =====
+"27603030201254": { name: "السيد احمد السيد محمود", job: "ترزي حريمي ورجالي (صاحب مهنة)", loan: 35000, wallet: "اتصالات كاش", walletNum: "01132525167", whatsapp: "01228668265", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "مصطفى السيد احمد السيد محمود", relation: "ابن", phone: "01035716438" } },
+// ===== داليا =====
+"27611108800462": { name: "داليا عادل السيد عبد الكريم", job: "مديرة مكتب بشركة الشرق الأوسط للكيماويات (موظف قطاع خاص)", loan: 100000, wallet: "اتصالات كاش", walletNum: "01147512334", whatsapp: "01147512334", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "حبيبة عمر محمود عبد الجيد", relation: "ابنة", phone: "01143315677" } },
+// ===== ايهاب =====
+"29703232402334": { name: "ايهاب رجب مصطفى حسن", job: "شغال في مصنع بلاستيكات (عمل حر)", loan: 50000, wallet: "اتصالات كاش", walletNum: "01130487516", whatsapp: "01130487516", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "عمرو رجب مصطفى حسن", relation: "زوجة", phone: "01130487515" } },
+// ===== شهد =====
+"30307191301008": { name: "شهد اشرف عبدالسلام جاد", job: "مدرسه ف حضانه (موظف حكومى)", loan: 35000, wallet: "لا يوجد - سيفتحها", walletNum: "01016255723", whatsapp: "01016255723", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "حسام اشرف عبدالسلام جاد", relation: "أخت", phone: "01120810398" } },
+// ===== علي السيد =====
+"28308100200236": { name: "علي السيد علي السيد", job: "مدير مطعم (موظف قطاع خاص)", loan: 35000, wallet: "اتصالات كاش", walletNum: "01132290670", whatsapp: "01132290640", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "محمود مرعي الدين محمد", relation: "ابن", phone: "01136699520" } },
+// ===== العملاء الجدد من ملف 34 =====
+"27906132700592": { name: "على محمد شاكر حسن", job: "أمين شرطة (موظف حكومى)", loan: 200000, wallet: "اتصالات كاش", walletNum: "01123274458", whatsapp: "01123274458", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "محمود علي محمد شاكر", relation: "ابن", phone: "01026277508" } },
+"28409172602739": { name: "محمد فرج محمد حسانين", job: "ربة منزل (عمل حر)", loan: 200000, wallet: "لا يوجد - سيفتحها", walletNum: "01270665066", whatsapp: "01270665066", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "سعاد عبد المنعم حسين علي", relation: "والدة", phone: "01044718111" } },
+"28501051403937": { name: "عصام رجب سيد محمد", job: "مدير مبيعات (موظف قطاع خاص)", loan: 50000, wallet: "اتصالات كاش", walletNum: "01156169670", whatsapp: "01026688314", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "حبيبه عصام رجب سيد", relation: "ابن", phone: "01156169670" } },
+"29007181801291": { name: "ناصر على زايد رمضان", job: "موظف إداري نائب مدير إدارة المخازن ومسئول مشروع النقل الداخلي (موظف حكومى)", loan: 50000, wallet: "لا يوجد - سيفتحها", walletNum: "01021784548", whatsapp: "01021784548", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "عطيات احمد عبد العزيز البصيلي", relation: "والدة", phone: "0102366715" } },
+"30301032102764": { name: "مياده امين سعيد عبد الباسط", job: "اعمل حره (ربة منزل)", loan: 80000, wallet: "اتصالات كاش", walletNum: "01141786570", whatsapp: "01107036286", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "فؤاد ابراهيم فؤاد ابراهيم", relation: "زوج", phone: "01141786570" } },
+"27901040203094": { name: "وسام فؤاد عبدالعزيز حسن", job: "مجال بيع الملابس الجاهزة (عمل حر)", loan: 60000, wallet: "لا يوجد - سيفتحها", walletNum: "01206609774", whatsapp: "01206609774", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "سامية عبدالله عبدالمجيد ابو سيف", relation: "والدة", phone: "01206846629" } },
+"26808202300061": { name: "أمل القطب ابراهيم القطب", job: "فنيه اشعه (موظف حكومى)", loan: 195000, wallet: "اتصالات كاش", walletNum: "01134736980", whatsapp: "01027233066", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "احمد محمد فاروق", relation: "ابن", phone: "01011916380" } },
+"28912010108076": { name: "حسان محمد عبد المحسن", job: "شراء منتجات وبيعها عن طريق منفذ بيع والتسويق عن طريق النت (عمل حر)", loan: 35000, wallet: "اتصالات كاش", walletNum: "01131088312", whatsapp: "01150241856", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "طارق محمد عبد المحسن", relation: "أخت", phone: "131088312" } },
+"27704051301853": { name: "أحمد الشحات رمضان عوض", job: "أوبر ومعي سيارة مودل26 (عمل حر)", loan: 50000, wallet: "اتصالات كاش", walletNum: "01121809911", whatsapp: "01121809911", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "الشحات رمضان عوض سلامة", relation: "أب", phone: "01148059920" } },
+"28411161700938": { name: "محمد زكريا عبد المعطي سليم", job: "معاش قوات الجيش (صاحب معاش)", loan: 40000, wallet: "لا يوجد - سيفتحها", walletNum: "01288745808", whatsapp: "01288745808", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "رشا فايز محمد منصور", relation: "زوجة", phone: "01009486852" } },
+"26507131200442": { name: "بهيه رزق مسعد البسطويسي", job: "ربه منزل (ربة منزل)", loan: 200000, wallet: "اتصالات كاش", walletNum: "01013227415", whatsapp: "01120160408", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "احمد محمد كامل ابراهيم", relation: "ابن", phone: "01013227415" } },
+"28008161200669": { name: "نورا وفيق نجيب عبد السيد", job: "ادارى طرف مدرسة السلام الخاصة (موظف قطاع خاص)", loan: 50000, wallet: "لا يوجد - سيفتحها", walletNum: "01126230040", whatsapp: "01126230040", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "ماركو جرجس توفيق سليمان", relation: "زوج", phone: "01126230040" } },
+"30007011409123": { name: "احمد شحته خليل زويد", job: "صنيعي تشفيه (موظف قطاع خاص)", loan: 50000, wallet: "لا يوجد - سيفتحها", walletNum: "01009101714", whatsapp: "01038393889", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "ايمان محمد احمد حجازي", relation: "زوجة", phone: "01038393889" } },
+"28410120103139": { name: "محمد علي حسن احمد الصايح", job: "صاحب مصنع كراسي افراح (صاحب مشروع قائم)", loan: 40000, wallet: "اتصالات كاش", walletNum: "01125001467", whatsapp: "01146715028", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "مصنع الحسن", relation: "زوجة", phone: "01125001467" } },
+"28905112300072": { name: "احمد محمد نجيب قطب", job: "موزع مواد غذائية (عمل حر)", loan: 80000, wallet: "لا يوجد - سيفتحها", walletNum: "01061079011", whatsapp: "01061079011", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "وفاء جمال محمود محمد", relation: "زوجة", phone: "01061079011" } },
+"27807311801476": { name: "أيمن رضا السعيد محمد", job: "تاجر وموزع خردوات (عمل حر)", loan: 200000, wallet: "لا يوجد - سيفتحها", walletNum: "01110532508", whatsapp: "01008135484", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "رضا السعيد محمد عبد الحليم", relation: "أب", phone: "01091701960" } },
+"28102262500376": { name: "محمد عيد عبد الظاهر", job: "عامل معمارى (موظف حكومى)", loan: 50000, wallet: "اتصالات كاش", walletNum: "01148681988", whatsapp: "01148681988", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "صفاء خلف كامل", relation: "زوجة", phone: "01285474541" } },
+"28105142101531": { name: "تامر سيد سيد حسن", job: "ممرض (موظف حكومى)", loan: 50000, wallet: "اتصالات كاش", walletNum: "01140769595", whatsapp: "01140769595", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "فاطمه عمر محمد اسعد", relation: "زوجة", phone: "01035474246" } },
+"27506292200831": { name: "عادل عبدالتواب امام مصطفى", job: "مدير مساعد المقاولون العرب (موظف حكومى)", loan: 50000, wallet: "اتصالات كاش", walletNum: "01155936616", whatsapp: "01013514911", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "فاطمه حسن على دسوقى", relation: "زوجة", phone: "01029254018" } },
+"28605140104277": { name: "احمد مدحت احمد محمود", job: "صاحب مؤسسة اسكاي انترناشونال فارما (صاحب مشروع قائم)", loan: 100000, wallet: "اتصالات كاش", walletNum: "01153346715", whatsapp: "01154230383", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "نفيسه شوقي ابراهيم السيد", relation: "والدة", phone: "01153346715" } },
+"27608170102258": { name: "شعبان جمال شعبان السيد", job: "مدير مبيعات قطع غيار السيارات (موظف قطاع خاص)", loan: 50000, wallet: "اتصالات كاش", walletNum: "01118275435", whatsapp: "01005464534", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "يوسف شعبان جمال شعبان", relation: "ابن", phone: "01118275435" } },
+"28705218800091": { name: "احمد محمد اشرف عبد الرحمن", job: "مدير قطاع شركة فالكون للامن (موظف قطاع خاص)", loan: 100000, wallet: "اتصالات كاش", walletNum: "01117495550", whatsapp: "01117495550", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "نورا احمد عبد القادر مصطفى", relation: "زوجة", phone: "01257779872" } },
+"28001182103009": { name: "هبه محمد عبد العزيز إبراهيم الصهرجتى", job: "مدبرت منزل (عمل حر)", loan: 35000, wallet: "اتصالات كاش", walletNum: "01121255014", whatsapp: "01121255014", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "مرفت سيد ابرهيم عبد النبى", relation: "والدة", phone: "01145292186" } },
+"28411090104522": { name: "نهى عبده محمود احمد", job: "مسئوله عن صالون بيوتى سنتر تجميلى (موظف قطاع خاص)", loan: 35000, wallet: "اتصالات كاش", walletNum: "01157511511", whatsapp: "01000503685", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "شادى محمد عبد السلام سليمان", relation: "زوج", phone: "01009470589" } },
+"28012090400308": { name: "صفاء محمود السيد حسين", job: "حاصل على ليسانس اداب و تربية ورثة معاش (مستفيد معاش)", loan: 70000, wallet: "اتصالات كاش", walletNum: "01147525892", whatsapp: "01043976558", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "عمر محمد عبد المغني احمد", relation: "ابن", phone: "01281897633" } },
+// ===== العملاء الجدد من ملفي 36 و 37 =====
+"27802010203016": { name: "أحمد عبدالله عبدالفتاح احمد محمد", job: "شركة اليكس ترانس لنقل (موظف قطاع خاص)", loan: 200000, wallet: "اتصالات كاش", walletNum: "01132910916", whatsapp: "01226055824", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "احمد عبدالله عبدالفتاح احمد محمد", relation: "ابن", phone: "01228679984" } },
+"27710160104014": { name: "حسن حنفي محمود حسن", job: "مستفيد معاش (مستفيد معاش)", loan: 50000, wallet: "اتصالات كاش", walletNum: "01117429989", whatsapp: "01117429989", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "محمد حسن حنفي محمود", relation: "ابن", phone: "30407010106092" } },
+// ===== أميرة صالح (رقم بديل) =====
+"28107311285": { name: "اميره صالح جابر سيداحمد", job: "ببيع مفروشات وملابس (ربة منزل)", loan: 200000, wallet: "اتصالات كاش", walletNum: "01134109078", whatsapp: "01091891947", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "احمد حسام محمد العساوى", relation: "ابن", phone: "01093176704" } },
+  };
 
-// ===== العميل: جورج عدلي فهيم بولس =====
-"20012010108756": {
-  id: "20012010108756",
-  name: "جورج عدلي فهيم بولس",
-  job: "عامل والديكورات والدهانات (عمل حر)",
-  loan: 35000,
-  loanTerm: "12 شهر",
-  installment: "3875",
-  total: "46500 ج.م",
-  hasEtisalat: false,
-  hasVodafone: false,
-  wallet: "لا يوجد - سيفتحها",
-  walletNum: "01203922357",
-  whatsapp: "01203922357",
-  status: "approved",
-  idVerificationImage: "",
-  guarantor: { name: "مراد عدلي فهيم بولس", relation: "أخت", phone: "01281712845" },
-  address: "٦ شارع عثمان الصيفي زهراء مصر القديمة"
-},
+  const WHATSAPP_NUMBER = "+12519108713";
+  const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER.replace(/\s/g, '')}`;
+  const PROOF_MINUTES = 35;
+  const PENDING_MINUTES = 30;
+  const PENALTY_MINUTES = 15;
 
-// ===== العميل: احمد محمد سليمان محمد =====
-"28912120100356": {
-  id: "28912120100356",
-  name: "احمد محمد سليمان محمد",
-  job: "نحات في شركة مقاولات (عمل حر)",
-  loan: 40000,
-  loanTerm: "18 شهر",
-  installment: "2965",
-  total: "53370 ج.م",
-  hasEtisalat: true,
-  hasVodafone: false,
-  wallet: "اتصالات كاش",
-  walletNum: "01124159991",
-  whatsapp: "01124159991",
-  status: "approved",
-  idVerificationImage: "",
-  guarantor: { name: "فريال حسن محمد على", relation: "زوجة", phone: "01157588386" },
-  address: "5ش محمود منطاوى المطريه القاهره"
-},
-// ===== العميل: ايمن مبروك على إبراهيم =====
-"29206091500074": {
-  id: "29206091500074",
-  name: "ايمن مبروك على إبراهيم",
-  job: "بيع وتوزيع ملابس بالقاهرة (عمل حر)",
-  loan: 35000,
-  loanTerm: "12 شهر",
-  installment: "3875",
-  total: "46500 ج.م",
-  hasEtisalat: true,
-  hasVodafone: false,
-  wallet: "اتصالات كاش",
-  walletNum: "01111181793",
-  whatsapp: "01028776511",
-  status: "approved",
-  idVerificationImage: "",
-  guarantor: { name: "أميرة ضمر محمد غزي", relation: "زوجة", phone: "01039837100" },
-  address: "منيه المرشد / مطوبس / كفر الشيخ"
-},
+  let currentCustomer = null;
+  let currentNationalId = null;
+  let timerInterval = null;
+  let pendingTimerInterval = null;
+  let penaltyTimerInterval = null;
+  let isAdmin = false;
+  let adminClickCount = 0;
 
-// ===== العميل: مصطفى عبدالوهاب محمود احمد =====
-"2990803011": {
-  id: "29908203011",
-  name: "مصطفى عبدالوهاب محمود احمد",
-  job: "عامل زراعي - أرض زراعية خضراء وفاكهة (عمل حر)",
-  loan: 35000,
-  loanTerm: "12 شهر",
-  installment: "3875",
-  total: "46500 ج.م",
-  hasEtisalat: true,
-  hasVodafone: false,
-  wallet: "اتصالات كاش",
-  walletNum: "01120520935",
-  whatsapp: "01120520935",
-  status: "approved",
-  idVerificationImage: "",
-  guarantor: { name: "محمد عبدالوهاب محمود احمد", relation: "أخت", phone: "01066590637" },
-  address: "البحيره مركز بدر قرية حراء"
-},
+  const INSTALLMENT_PLAN = {
+    30000: { months: 12, installment: 3325 }, 35000: { months: 12, installment: 3875 }, 40000: { months: 18, installment: 2965 },
+    45000: { months: 18, installment: 3325 }, 50000: { months: 24, installment: 2725 }, 55000: { months: 24, installment: 3075 },
+    60000: { months: 24, installment: 3085 }, 65000: { months: 26, installment: 3325 }, 70000: { months: 26, installment: 3585 },
+    75000: { months: 26, installment: 3845 }, 80000: { months: 30, installment: 3550 }, 85000: { months: 30, installment: 3775 },
+    90000: { months: 30, installment: 3990 }, 95000: { months: 30, installment: 4220 }, 100000: { months: 32, installment: 4157 },
+    105000: { months: 32, installment: 4375 }, 110000: { months: 32, installment: 4580 }, 115000: { months: 38, installment: 4075 },
+    120000: { months: 38, installment: 4235 }, 125000: { months: 38, installment: 4035 }, 130000: { months: 42, installment: 4400 },
+    135000: { months: 42, installment: 4305 }, 140000: { months: 42, installment: 4495 }, 145000: { months: 48, installment: 4075 },
+    150000: { months: 48, installment: 4205 }, 155000: { months: 48, installment: 4315 }, 160000: { months: 48, installment: 4435 },
+    165000: { months: 48, installment: 4615 }, 170000: { months: 48, installment: 4725 }, 175000: { months: 48, installment: 4848 },
+    180000: { months: 54, installment: 4435 }, 185000: { months: 54, installment: 4557 }, 190000: { months: 60, installment: 4215 },
+    195000: { months: 60, installment: 4325 }, 200000: { months: 60, installment: 4440 }
+  };
 
-// ===== العميل: محمد صلاح محمد على =====
-"29001211302459": {
-  id: "29001211302459",
-  name: "محمد صلاح محمد على",
-  job: "مدير المخازن بشركة كنانة للصناعات الغذائية (موظف قطاع خاص)",
-  loan: 40000,
-  loanTerm: "18 شهر",
-  installment: "2965",
-  total: "53370 ج.م",
-  hasEtisalat: false,
-  hasVodafone: false,
-  wallet: "لا يوجد - سيفتحها",
-  walletNum: "01024694878",
-  whatsapp: "01024694878",
-  status: "approved",
-  idVerificationImage: "",
-  guarantor: { name: "ساره عطية نبوى عطية", relation: "زوجة", phone: "01024694878" },
-  address: "16 شارع عمر بن الخطاب بلبيس الشرقية"
-},
-// ===== العميل: وليد السيد عبد الغني سالم =====
-"26410090698": {
-  id: "26410090100698",
-  name: "وليد السيد عبد الغني سالم",
-  job: "مستفيد معاش (معاش)",
-  loan: 40000,
-  loanTerm: "18 شهر",
-  installment: "2965",
-  total: "53370 ج.م",
-  hasEtisalat: true,
-  hasVodafone: false,
-  wallet: "اتصالات كاش",
-  walletNum: "01149834489",
-  whatsapp: "01149834489",
-  status: "approved",
-  idVerificationImage: "",
-  guarantor: { name: "بسام وليد السيد عبد الغني", relation: "ابن", phone: "01080773465" },
-  address: "شارع احمد خميس المطبعه فيصل"
-},
-
-// ===== العميل: محمود عبد النعيم عبد البديع عبد الرحمن =====
-"28801701718": {
-  id: "28271701718",
-  name: "محمود عبد النعيم عبد البديع عبد الرحمن",
-  job: "شيف شاورما (مستفيد معاش)",
-  loan: 35000,
-  loanTerm: "12 شهر",
-  installment: "3875",
-  total: "46500 ج.م",
-  hasEtisalat: true,
-  hasVodafone: false,
-  wallet: "اتصالات كاش",
-  walletNum: "01143725758",
-  whatsapp: "01022350249",
-  status: "approved",
-  idVerificationImage: "",
-  guarantor: { name: "هدى ابو المعاطي محمد خميس", relation: "والدة", phone: "01009218829" },
-  address: "اسطنها الباجور المنوفية"
-},
-
-// ===== العميل: الليثي محمد محمود شعبان =====
-"": {
-  id: "",
-  name: "الليثي محمد محمود شعبان",
-  job: "صاحب محل ماكولا (صاحب مشروع قائم)",
-  loan: 70000,
-  loanTerm: "26 شهر",
-  installment: "3585",
-  total: "93210 ج.م",
-  hasEtisalat: true,
-  hasVodafone: false,
-  wallet: "اتصالات كاش",
-  walletNum: "01013858700",
-  whatsapp: "01013858700",
-  status: "approved",
-  idVerificationImage: "",
-  guarantor: { name: "حنان محمد احمد قاسم", relation: "زوجة", phone: "01008928596" },
-  address: "محافظة الفيوم مساكن دمو الجديد"
-},
-
-// ===== العميل: محمود انور محمد عبد الحافظ =====
-"29507152104819": {
-  id: "29507152104819",
-  name: "محمود انور محمد عبد الحافظ",
-  job: "مستحضرات التجميل (عمل حر)",
-  loan: 35000,
-  loanTerm: "12 شهر",
-  installment: "3875",
-  total: "46500 ج.م",
-  hasEtisalat: true,
-  hasVodafone: false,
-  wallet: "اتصالات كاش",
-  walletNum: "01120606266",
-  whatsapp: "01120606266",
-  status: "approved",
-  idVerificationImage: "",
-  guarantor: { name: "ندي وليد يحيي خلف", relation: "أخت", phone: "01159361438" },
-  address: "٧ش عبد النعيم الكوم الاخضر هرم"
-},
-
-// ===== العميل: السيد احمد السيد محمود =====
-"27603030201254": {
-  id: "27603030201254",
-  name: "السيد احمد السيد محمود",
-  job: "ترزي حريمي ورجالي (صاحب مهنة)",
-  loan: 35000,
-  loanTerm: "12 شهر",
-  installment: "3875",
-  total: "46500 ج.م",
-  hasEtisalat: false,
-  hasVodafone: false,
-  wallet: "لا يوجد - سيفتحها",
-  walletNum: "01228668265",
-  whatsapp: "01228668265",
-  status: "approved",
-  idVerificationImage: "",
-  guarantor: { name: "مصطفى السيد احمد السيد محمود", relation: "ابن", phone: "01035716438" },
-  address: "35شارع الوفاء من ياسر بن عامر سيوف شماعه رمل الاسكندريه"
-},
-
-// ===== العميل: داليا عادل السيد عبد الكريم =====
-"27611108800462": {
-  id: "27611108800462",
-  name: "داليا عادل السيد عبد الكريم",
-  job: "مديرة مكتب بشركة الشرق الأوسط للكيماويات (موظف قطاع خاص)",
-  loan: 100000,
-  loanTerm: "32 شهر",
-  installment: "4157",
-  total: "133024 ج.م",
-  hasEtisalat: true,
-  hasVodafone: false,
-  wallet: "اتصالات كاش",
-  walletNum: "01147512334",
-  whatsapp: "01147512334",
-  status: "approved",
-  idVerificationImage: "",
-  guarantor: { name: "حبيبة عمر محمود عبد الجيد", relation: "ابنة", phone: "01143315677" },
-  address: "٣ شارع إبراهيم الزناتي طومان باي الزيتون"
-},
-
-// ===== العميل: ايهاب رجب مصطفى حسن =====
-"29703232402334": {
-  id: "29703232402334",
-  name: "ايهاب رجب مصطفى حسن",
-  job: "شغال في مصنع بلاستيكات (عمل حر)",
-  loan: 50000,
-  loanTerm: "24 شهر",
-  installment: "2725",
-  total: "65400 ج.م",
-  hasEtisalat: true,
-  hasVodafone: false,
-  wallet: "اتصالات كاش",
-  walletNum: "01130487516",
-  whatsapp: "01130487516",
-  status: "approved",
-  idVerificationImage: "",
-  guarantor: { name: "عمرو رجب مصطفى حسن", relation: "زوجة", phone: "01130487515" },
-  address: "محافظه المنيا مركز مطاي سيله الغربيه"
-},
-
-// ===== العميل: شهد اشرف عبدالسلام جاد =====
-"30307191301008": {
-  id: "30307191301008",
-  name: "شهد اشرف عبدالسلام جاد",
-  job: "مدرسه ف حضانه (موظف حكومى)",
-  loan: 35000,
-  loanTerm: "12 شهر",
-  installment: "3875",
-  total: "46500 ج.م",
-  hasEtisalat: false,
-  hasVodafone: false,
-  wallet: "لا يوجد - سيفتحها",
-  walletNum: "01016255723",
-  whatsapp: "01016255723",
-  status: "approved",
-  idVerificationImage: "",
-  guarantor: { name: "حسام اشرف عبدالسلام جاد", relation: "أخت", phone: "01120810398" },
-  address: "منيا القمح الشرقيه"
-},
-
-// ===== العميل: علي السيد علي السيد =====
-"28308100200236": {
-  id: "28308100200236",
-  name: "علي السيد علي السيد",
-  job: "مدير مطعم (موظف قطاع خاص)",
-  loan: 35000,
-  loanTerm: "12 شهر",
-  installment: "3875",
-  total: "46500 ج.م",
-  hasEtisalat: true,
-  hasVodafone: false,
-  wallet: "اتصالات كاش",
-  walletNum: "01132290670",
-  whatsapp: "01132290640",
-  status: "approved",
-  idVerificationImage: "",
-  guarantor: { name: "محمود مرعي الدين محمد", relation: "ابن", phone: "01136699520" },
-  address: "محافظة الاسكندرية الموافي"
-},
-// ===== العملاء الجدد من ملف 34.xlsx — كود التسييل =====
-
-// ===== العميل: على محمد شاكر حسن — Index 34 =====
-"27906132700592": {
-  id: "27906132700592", name: "على محمد شاكر حسن", job: "أمين شرطة (موظف حكومى)",
-  loan: 200000, loanTerm: "60 شهر", installment: "4440", total: "266400 ج.م",
-  hasEtisalat: true, hasVodafone: false, wallet: "اتصالات كاش", walletNum: "01123274458",
-  whatsapp: "01123274458", status: "approved", idVerificationImage: "",
-  guarantor: { name: "محمود علي محمد شاكر", relation: "ابن", phone: "01026277508" },
-  address: "نجع حمادي نجع موسي علام _هو"
-},
-
-// ===== العميل: محمد فرج محمد حسانين — Index 33 =====
-"28409172602739": {
-  id: "28409172602739", name: "محمد فرج محمد حسانين", job: "ربة منزل (عمل حر)",
-  loan: 200000, loanTerm: "60 شهر", installment: "4440", total: "266400 ج.م",
-  hasEtisalat: false, hasVodafone: false, wallet: "لا يوجد - سيفتحها", walletNum: "01270665066",
-  whatsapp: "01270665066", status: "approved", idVerificationImage: "",
-  guarantor: { name: "سعاد عبد المنعم حسين علي", relation: "والدة", phone: "01044718111" },
-  address: "القاهره"
-},
-
-// ===== العميل: عصام رجب سيد محمد — Index 32 =====
-"28501051403937": {
-  id: "28501051403937", name: "عصام رجب سيد محمد", job: "مدير مبيعات (موظف قطاع خاص)",
-  loan: 50000, loanTerm: "24 شهر", installment: "2725", total: "65400 ج.م",
-  hasEtisalat: true, hasVodafone: false, wallet: "اتصالات كاش", walletNum: "01156169670",
-  whatsapp: "01026688314", status: "approved", idVerificationImage: "",
-  guarantor: { name: "حبيبه عصام رجب سيد", relation: "ابن", phone: "01156169670" },
-  address: "القليوبيه القناطر الخيريه"
-},
-
-// ===== العميل: ناصر على زايد رمضان — Index 31 =====
-"29007181801291": {
-  id: "29007181801291", name: "ناصر على زايد رمضان", job: "موظف إداري نائب مدير إدارة المخازن ومسئول مشروع النقل الداخلي (موظف حكومى)",
-  loan: 50000, loanTerm: "24 شهر", installment: "2725", total: "65400 ج.م",
-  hasEtisalat: false, hasVodafone: false, wallet: "لا يوجد - سيفتحها", walletNum: "01021784548",
-  whatsapp: "01021784548", status: "approved", idVerificationImage: "",
-  guarantor: { name: "عطيات احمد عبد العزيز البصيلي", relation: "والدة", phone: "0102366715" },
-  address: "محافظة البحيرة مركز رشيد شارع حى السلام"
-},
-
-// ===== العميل: مياده امين سعيد عبد الباسط — Index 30 =====
-"30301032102764": {
-  id: "30301032102764", name: "مياده امين سعيد عبد الباسط", job: "اعمل حره (ربة منزل)",
-  loan: 80000, loanTerm: "30 شهر", installment: "3550", total: "106500 ج.م",
-  hasEtisalat: true, hasVodafone: false, wallet: "اتصالات كاش", walletNum: "01141786570",
-  whatsapp: "01107036286", status: "approved", idVerificationImage: "",
-  guarantor: { name: "فؤاد ابراهيم فؤاد ابراهيم", relation: "زوج", phone: "01141786570" },
-  address: "10شارع الضريح ابو قتاده بولاق الدكرور الجيزه"
-},
-
-// ===== العميل: وسام فؤاد عبدالعزيز حسن — Index 29 =====
-"27901040203094": {
-  id: "27901040203094", name: "وسام فؤاد عبدالعزيز حسن", job: "مجال بيع الملابس الجاهزة (عمل حر)",
-  loan: 60000, loanTerm: "24 شهر", installment: "3085", total: "74040 ج.م",
-  hasEtisalat: false, hasVodafone: false, wallet: "لا يوجد - سيفتحها", walletNum: "01206609774",
-  whatsapp: "01206609774", status: "approved", idVerificationImage: "",
-  guarantor: { name: "سامية عبدالله عبدالمجيد ابو سيف", relation: "والدة", phone: "01206846629" },
-  address: "تقسيم عين شمس - البيطاش ـ العجمي ـ الدخيلة ـ الاسكندرية"
-},
-
-// ===== العميل: أمل القطب ابراهيم القطب — Index 28 =====
-"26808202300061": {
-  id: "26808202300061", name: "أمل القطب ابراهيم القطب", job: "فنيه اشعه (موظف حكومى)",
-  loan: 195000, loanTerm: "60 شهر", installment: "4325", total: "259500 ج.م",
-  hasEtisalat: true, hasVodafone: false, wallet: "اتصالات كاش", walletNum: "01134736980",
-  whatsapp: "01027233066", status: "approved", idVerificationImage: "",
-  guarantor: { name: "احمد محمد فاروق", relation: "ابن", phone: "01011916380" },
-  address: "الفيوم -قحافه عند الموقف"
-},
-
-// ===== العميل: حسان محمد عبد المحسن — Index 27 =====
-"28912010108076": {
-  id: "28912010108076", name: "حسان محمد عبد المحسن", job: "شراء منتجات وبيعها عن طريق منفذ بيع والتسويق عن طريق النت (عمل حر)",
-  loan: 35000, loanTerm: "12 شهر", installment: "3875", total: "46500 ج.م",
-  hasEtisalat: true, hasVodafone: false, wallet: "اتصالات كاش", walletNum: "01131088312",
-  whatsapp: "01150241856", status: "approved", idVerificationImage: "",
-  guarantor: { name: "طارق محمد عبد المحسن", relation: "أخت", phone: "131088312" },
-  address: "٦ شارع السلام عزبة الورد البساتين القاهرة"
-},
-
-// ===== العميل: أحمد الشحات رمضان عوض — Index 26 =====
-"27704051301853": {
-  id: "27704051301853", name: "أحمد الشحات رمضان عوض", job: "أوبر ومعي سيارة مودل26 (عمل حر)",
-  loan: 50000, loanTerm: "24 شهر", installment: "2725", total: "65400 ج.م",
-  hasEtisalat: true, hasVodafone: false, wallet: "اتصالات كاش", walletNum: "01121809911",
-  whatsapp: "01121809911", status: "approved", idVerificationImage: "",
-  guarantor: { name: "الشحات رمضان عوض سلامة", relation: "أب", phone: "01148059920" },
-  address: "1شارع رشيد امام العمرانيه الغربية الجيزة بجوار مدرسة الفسطاط الخاص"
-},
-
-// ===== العميل: محمد زكريا عبد المعطي سليم — Index 25 =====
-"28411161700938": {
-  id: "28411161700938", name: "محمد زكريا عبد المعطي سليم", job: "معاش قوات الجيش (صاحب معاش)",
-  loan: 40000, loanTerm: "18 شهر", installment: "2965", total: "53370 ج.م",
-  hasEtisalat: false, hasVodafone: false, wallet: "لا يوجد - سيفتحها", walletNum: "01288745808",
-  whatsapp: "01288745808", status: "approved", idVerificationImage: "",
-  guarantor: { name: "رشا فايز محمد منصور", relation: "زوجة", phone: "01009486852" },
-  address: "مساكن تيمور قويسنا المنوفيه"
-},
-
-// ===== العميل: بهيه رزق مسعد البسطويسي — Index 24 =====
-"26507131200442": {
-  id: "26507131200442", name: "بهيه رزق مسعد البسطويسي", job: "ربه منزل (ربة منزل)",
-  loan: 200000, loanTerm: "60 شهر", installment: "4440", total: "266400 ج.م",
-  hasEtisalat: true, hasVodafone: false, wallet: "اتصالات كاش", walletNum: "01013227415",
-  whatsapp: "01120160408", status: "approved", idVerificationImage: "",
-  guarantor: { name: "احمد محمد كامل ابراهيم", relation: "ابن", phone: "01013227415" },
-  address: "42 عمارات الشركه السعوديه عماره البنك الاهلى"
-},
-
-// ===== العميل: نورا وفيق نجيب عبد السيد — Index 23 =====
-"28008161200669": {
-  id: "28008161200669", name: "نورا وفيق نجيب عبد السيد", job: "ادارى طرف مدرسة السلام الخاصة (موظف قطاع خاص)",
-  loan: 50000, loanTerm: "24 شهر", installment: "2725", total: "65400 ج.م",
-  hasEtisalat: false, hasVodafone: false, wallet: "لا يوجد - سيفتحها", walletNum: "01126230040",
-  whatsapp: "01126230040", status: "approved", idVerificationImage: "",
-  guarantor: { name: "ماركو جرجس توفيق سليمان", relation: "زوج", phone: "01126230040" },
-  address: "المنصورة الدقهلية طلخا"
-},
-
-// ===== العميل: احمد شحته خليل زويد — Index 22 =====
-"30007011409123": {
-  id: "30007011409123", name: "احمد شحته خليل زويد", job: "صنيعي تشفيه (موظف قطاع خاص)",
-  loan: 50000, loanTerm: "24 شهر", installment: "2725", total: "65400 ج.م",
-  hasEtisalat: false, hasVodafone: false, wallet: "لا يوجد - سيفتحها", walletNum: "01009101714",
-  whatsapp: "01038393889", status: "approved", idVerificationImage: "",
-  guarantor: { name: "ايمان محمد احمد حجازي", relation: "زوجة", phone: "01038393889" },
-  address: "عزبه حسن بيه-طوخ-قليوبيه"
-},
-
-// ===== العميل: محمد علي حسن احمد الصايح — Index 21 =====
-"28410120103139": {
-  id: "28410120103139", name: "محمد علي حسن احمد الصايح", job: "صاحب مصنع كراسي افراح (صاحب مشروع قائم)",
-  loan: 40000, loanTerm: "18 شهر", installment: "2965", total: "53370 ج.م",
-  hasEtisalat: true, hasVodafone: false, wallet: "اتصالات كاش", walletNum: "01125001467",
-  whatsapp: "01146715028", status: "approved", idVerificationImage: "",
-  guarantor: { name: "مصنع الحسن", relation: "زوجة", phone: "01125001467" },
-  address: "5ش الشرابينى القاضى الهرم الجيزه"
-},
-
-// ===== العميل: احمد محمد نجيب قطب — Index 20 =====
-"28905112300072": {
-  id: "28905112300072", name: "احمد محمد نجيب قطب", job: "موزع مواد غذائية (عمل حر)",
-  loan: 80000, loanTerm: "30 شهر", installment: "3550", total: "106500 ج.م",
-  hasEtisalat: false, hasVodafone: false, wallet: "لا يوجد - سيفتحها", walletNum: "01061079011",
-  whatsapp: "01061079011", status: "approved", idVerificationImage: "",
-  guarantor: { name: "وفاء جمال محمود محمد", relation: "زوجة", phone: "01061079011" },
-  address: "الفيوم الحواتم حاره رضوان عاشور"
-},
-
-// ===== العميل: أيمن رضا السعيد محمد — Index 19 =====
-"27807311801476": {
-  id: "27807311801476", name: "أيمن رضا السعيد محمد", job: "تاجر وموزع خردوات (عمل حر)",
-  loan: 200000, loanTerm: "60 شهر", installment: "4440", total: "266400 ج.م",
-  hasEtisalat: false, hasVodafone: false, wallet: "لا يوجد - سيفتحها", walletNum: "01110532508",
-  whatsapp: "01008135484", status: "approved", idVerificationImage: "",
-  guarantor: { name: "رضا السعيد محمد عبد الحليم", relation: "أب", phone: "01091701960" },
-  address: "دمنهور شارع الروضه بجوار مسجد الكلاف البحيرة"
-},
-
-// ===== العميل: محمد عيد عبد الظاهر — Index 18 =====
-"28102262500376": {
-  id: "28102262500376", name: "محمد عيد عبد الظاهر", job: "عامل معمارى (موظف حكومى)",
-  loan: 50000, loanTerm: "24 شهر", installment: "2725", total: "65400 ج.م",
-  hasEtisalat: true, hasVodafone: false, wallet: "اتصالات كاش", walletNum: "01148681988",
-  whatsapp: "01148681988", status: "approved", idVerificationImage: "",
-  guarantor: { name: "صفاء خلف كامل", relation: "زوجة", phone: "01285474541" },
-  address: "ش سيد الحلفاوى المرج الغربية"
-},
-
-// ===== العميل: تامر سيد سيد حسن — Index 17 =====
-"28105142101531": {
-  id: "28105142101531", name: "تامر سيد سيد حسن", job: "ممرض (موظف حكومى)",
-  loan: 50000, loanTerm: "24 شهر", installment: "2725", total: "65400 ج.م",
-  hasEtisalat: true, hasVodafone: false, wallet: "اتصالات كاش", walletNum: "01140769595",
-  whatsapp: "01140769595", status: "approved", idVerificationImage: "",
-  guarantor: { name: "فاطمه عمر محمد اسعد", relation: "زوجة", phone: "01035474246" },
-  address: "١٥ شارع الشهيد فتحي هاشم اللاسلكي الكنيسة العمرانيه الجيزه"
-},
-
-// ===== العميل: عادل عبدالتواب امام مصطفى — Index 16 =====
-"27506292200831": {
-  id: "27506292200831", name: "عادل عبدالتواب امام مصطفى", job: "مدير مساعد المقاولون العرب (موظف حكومى)",
-  loan: 50000, loanTerm: "24 شهر", installment: "2725", total: "65400 ج.م",
-  hasEtisalat: true, hasVodafone: false, wallet: "اتصالات كاش", walletNum: "01155936616",
-  whatsapp: "01013514911", status: "approved", idVerificationImage: "",
-  guarantor: { name: "فاطمه حسن على دسوقى", relation: "زوجة", phone: "01029254018" },
-  address: "3 شارع ذكر ادريس الحوامديه وحاليا مقيم فى شارع خيرالله الهانوفيل النخيله الاسكندريه"
-},
-
-// ===== العميل: احمد مدحت احمد محمود — Index 15 =====
-"28605140104277": {
-  id: "28605140104277", name: "احمد مدحت احمد محمود", job: "صاحب مؤسسة اسكاي انترناشونال فارما (صاحب مشروع قائم)",
-  loan: 100000, loanTerm: "32 شهر", installment: "4157", total: "133024 ج.م",
-  hasEtisalat: true, hasVodafone: false, wallet: "اتصالات كاش", walletNum: "01153346715",
-  whatsapp: "01154230383", status: "approved", idVerificationImage: "",
-  guarantor: { name: "نفيسه شوقي ابراهيم السيد", relation: "والدة", phone: "01153346715" },
-  address: "5شارع كمال المنشاوي جزيرة دار السلام"
-},
-
-// ===== العميل: شعبان جمال شعبان السيد — Index 14 =====
-"27608170102258": {
-  id: "27608170102258", name: "شعبان جمال شعبان السيد", job: "مدير مبيعات قطع غيار السيارات (موظف قطاع خاص)",
-  loan: 50000, loanTerm: "24 شهر", installment: "2725", total: "65400 ج.م",
-  hasEtisalat: true, hasVodafone: false, wallet: "اتصالات كاش", walletNum: "01118275435",
-  whatsapp: "01005464534", status: "approved", idVerificationImage: "",
-  guarantor: { name: "يوسف شعبان جمال شعبان", relation: "ابن", phone: "01118275435" },
-  address: "37ش ابن سينا من ش جمال عبد الناصر جسر السويس"
-},
-
-// ===== العميل: احمد محمد اشرف عبد الرحمن — Index 13 =====
-"28705218800091": {
-  id: "28705218800091", name: "احمد محمد اشرف عبد الرحمن", job: "مدير قطاع شركة فالكون للامن (موظف قطاع خاص)",
-  loan: 100000, loanTerm: "32 شهر", installment: "4157", total: "133024 ج.م",
-  hasEtisalat: true, hasVodafone: false, wallet: "اتصالات كاش", walletNum: "01117495550",
-  whatsapp: "01117495550", status: "approved", idVerificationImage: "",
-  guarantor: { name: "نورا احمد عبد القادر مصطفى", relation: "زوجة", phone: "01257779872" },
-  address: "فيلا ٦٣١١ شارع الدكتور سيد حسب الله المقطم القاهرة"
-},
-
-// ===== العميل: هبه محمد عبد العزيز إبراهيم الصهرجتى — Index 12 =====
-"28001182103009": {
-  id: "28001182103009", name: "هبه محمد عبد العزيز إبراهيم الصهرجتى", job: "مدبرت منزل (عمل حر)",
-  loan: 35000, loanTerm: "12 شهر", installment: "3875", total: "46500 ج.م",
-  hasEtisalat: true, hasVodafone: false, wallet: "اتصالات كاش", walletNum: "01121255014",
-  whatsapp: "01121255014", status: "approved", idVerificationImage: "",
-  guarantor: { name: "مرفت سيد ابرهيم عبد النبى", relation: "والدة", phone: "01145292186" },
-  address: "٤ش خالد ابن الوليد متفرع من شارع الاقصر امبابه"
-},
-
-// ===== العميل: نهى عبده محمود احمد — Index 11 =====
-"28411090104522": {
-  id: "28411090104522", name: "نهى عبده محمود احمد", job: "مسئوله عن صالون بيوتى سنتر تجميلى (موظف قطاع خاص)",
-  loan: 35000, loanTerm: "12 شهر", installment: "3875", total: "46500 ج.م",
-  hasEtisalat: true, hasVodafone: false, wallet: "اتصالات كاش", walletNum: "01157511511",
-  whatsapp: "01000503685", status: "approved", idVerificationImage: "",
-  guarantor: { name: "شادى محمد عبد السلام سليمان", relation: "زوج", phone: "01009470589" },
-  address: "812 الحى الرابع المجاوره الرابعه 6اكتوبر الجيزه"
-},
-
-// ===== العميل: صفاء محمود السيد حسين — Index 10 =====
-"28012090400308": {
-  id: "28012090400308", name: "صفاء محمود السيد حسين", job: "حاصل على ليسانس اداب و تربية ورثة معاش (مستفيد معاش)",
-  loan: 70000, loanTerm: "26 شهر", installment: "3585", total: "93210 ج.م",
-  hasEtisalat: true, hasVodafone: false, wallet: "اتصالات كاش", walletNum: "01147525892",
-  whatsapp: "01043976558", status: "approved", idVerificationImage: "",
-  guarantor: { name: "عمر محمد عبد المغني احمد", relation: "ابن", phone: "01281897633" },
-  address: "106ش عبد المنعم أمام قسم شرطة الأربعين الجديد السويس"
-},
-// ===== العملاء الجدد من ملفي 36 و 37 — كود التسييل =====
-
-// ===== العميل: أحمد عبدالله عبدالفتاح احمد محمد — Serial 37 =====
-"27802010203016": {
-  id: "27802010203016",
-  name: "أحمد عبدالله عبدالفتاح احمد محمد",
-  job: "شركة اليكس ترانس لنقل (موظف قطاع خاص)",
-  loan: 200000,
-  loanTerm: "60 شهر",
-  installment: "4440",
-  total: "266400 ج.م",
-  hasEtisalat: true,
-  hasVodafone: false,
-  wallet: "اتصالات كاش",
-  walletNum: "01132910916",
-  whatsapp: "01226055824",
-  status: "approved",
-  idVerificationImage: "",
-  guarantor: { name: "احمد عبدالله عبدالفتاح احمد محمد", relation: "ابن", phone: "01228679984" },
-  address: "ش الشركة العربية السيوف شماعة ثان الرمل الاسكندرية"
-},
-
-// ===== العميل: حسن حنفي محمود حسن — Serial 36 =====
-"27710160104014": {
-  id: "27710160104014",
-  name: "حسن حنفي محمود حسن",
-  job: "مستفيد معاش (مستفيد معاش)",
-  loan: 50000,
-  loanTerm: "24 شهر",
-  installment: "2725",
-  total: "65400 ج.م",
-  hasEtisalat: true,
-  hasVodafone: false,
-  wallet: "اتصالات كاش",
-  walletNum: "01117429989",
-  whatsapp: "01117429989",
-  status: "approved",
-  idVerificationImage: "",
-  guarantor: { name: "محمد حسن حنفي محمود", relation: "ابن", phone: "30407010106092" },
-  address: "حاره شيخون محمد الشراييه 4"
-},
-// ===== العميل: أميرة صالح جابر سيد أحمد =====
-"28107311885": {
-  id: "28107311800285",
-  name: "اميره صالح جابر سيداحمد",
-  job: "ببيع مفروشات وملابس (ربة منزل)",
-  loan: 200000,
-  loanTerm: "60 شهر",
-  installment: "4440",
-  total: "266400 ج.م",
-  hasEtisalat: true,
-  hasVodafone: false,
-  wallet: "اتصالات كاش",
-  walletNum: "01134109078",
-  whatsapp: "01091891947",
-  status: "approved",
-  idVerificationImage: "",
-  guarantor: { name: "احمد حسام محمد العساوى", relation: "ابن", phone: "01093176704" },
-  address: "البحيره دمنهور الموقف عند بوابه واحد"
-},
-};
-
-  let currentClient = null;
-
-  function calculateTotal(client) {
-    return client.total || "يحدد لاحقاً";
+  function getInstallmentPlan(loanAmount) {
+    const keys = Object.keys(INSTALLMENT_PLAN).map(Number).sort((a, b) => a - b);
+    let closest = keys[0];
+    for (let k of keys) { if (k <= loanAmount) closest = k; if (k >= loanAmount) break; }
+    if (loanAmount > 200000) closest = 200000;
+    if (loanAmount < 30000) closest = 30000;
+    const plan = INSTALLMENT_PLAN[closest];
+    if (!plan) return { months: 12, installment: Math.round(loanAmount * 0.12) };
+    return { months: plan.months, installment: plan.installment };
   }
 
-  function getWalletType(client) {
-    if (client.hasEtisalat) return 'etisalat';
-    return 'none';
+  function getProofAmount(loanAmount, nationalId) {
+    if (nationalId === "2740902573") return 10000;
+    if (loanAmount < 70000) return 6000;
+    if (loanAmount >= 75000 && loanAmount <= 120000) return 8000;
+    if (loanAmount >= 125000 && loanAmount <= 200000) return 10000;
+    if (loanAmount >= 70000 && loanAmount < 75000) return 6000;
+    if (loanAmount > 120000 && loanAmount < 125000) return 8000;
+    return 6000;
   }
 
-  function openWhatsApp(customMsg) {
-    let msg = customMsg || (currentClient
-      ? `السلام عليكم 👋\n\n👤 أنا أسمى: ${currentClient.name}\n🔢 رقمي القومي: ${currentClient.id}\n💰 مبلغ القرض: ${currentClient.loan.toLocaleString('ar-EG')} ج.م\n\n📞 أريد التواصل بخصوص ملف التسيل.`
-      : `السلام عليكم 👋`);
-    window.open(`${WHATSAPP_URL}?text=${encodeURIComponent(msg)}`, '_blank');
+  function getFirstInstallmentDate() {
+    const now = new Date();
+    now.setDate(now.getDate() + 29);
+    return now.toLocaleDateString('ar-EG', { year: 'numeric', month: 'numeric', day: 'numeric' });
   }
 
-  function buildLoanCard(client, totalDisplay) {
-    let walletDisplay = "⚠️ غير محددة";
-    if (client.hasEtisalat) walletDisplay = "📱 اتصالات كاش";
-    else if (client.wallet) walletDisplay = client.wallet;
-
-    return `
-      <div class="loan-card">
-        <div class="loan-label">💰 مبلغ التمويل المعتمد</div>
-        <div class="loan-amount-main">${client.loan.toLocaleString('ar-EG')} <span class="currency">ج.م</span></div>
-        <div class="loan-percent"><i class="fas fa-circle-check"></i> ✅ تمت الموافقة النهائية 100%</div>
-        <div class="loan-details-grid">
-          <div class="detail-item"><div class="label">💰 المبلغ</div><div class="value gold">${client.loan.toLocaleString('ar-EG')} ج.م</div></div>
-          <div class="detail-item"><div class="label">📅 المدة</div><div class="value">${client.loanTerm}</div></div>
-          <div class="detail-item"><div class="label">💵 القسط الشهري</div><div class="value gold">${client.installment} ج.م</div></div>
-          <div class="detail-item"><div class="label">💳 الإجمالي</div><div class="value">${totalDisplay}</div></div>
-          <div class="detail-item"><div class="label">📱 المحفظة</div><div class="value green">${walletDisplay}</div></div>
-          <div class="detail-item"><div class="label">🔢 رقم المحفظة</div><div class="value">${client.walletNum || "—"}</div></div>
-        </div>
-      </div>
-    `;
+  // ===== تغيير حالة عميل برمجياً =====
+  function setCustomerStatus(nationalId, newStatus) {
+    const allowed = ['active', 'pending', 'deleted', 'completed', 'expired-warning', 'grace-penalty'];
+    if (!allowed.includes(newStatus)) {
+      console.error('❌ حالة غير صحيحة. القيم المتاحة: active / pending / deleted / completed / expired-warning / grace-penalty');
+      return false;
+    }
+    if (!customersDatabase[nationalId]) {
+      console.error(`❌ العميل برقم ${nationalId} غير موجود في قاعدة البيانات`);
+      return false;
+    }
+    customersDatabase[nationalId].status = newStatus;
+    console.log(`✅ تم تغيير حالة العميل ${customersDatabase[nationalId].name} إلى: ${newStatus}`);
+    if (currentNationalId === nationalId) {
+      searchCustomer();
+    }
+    return true;
   }
 
-  function buildIdVerification(client) {
-    if (!client.idVerificationImage || client.idVerificationImage.trim() === "") return '';
-    return `
-      <div class="id-verification">
-        <div class="idv-header">
-          <div class="idv-icon"><i class="fas fa-id-card"></i></div>
-          <div>
-            <h4>🆔 التحقق من هوية العميل</h4>
-            <p>📸 صورة الهوية الموثقة في ملفك على السيستم</p>
-          </div>
-        </div>
-        <div class="idv-image-box">
-          <img src="${client.idVerificationImage}" alt="صورة التحقق من الهوية" onerror="this.parentElement.innerHTML='<div class=\\'idv-placeholder\\'><i class=\\'fas fa-image\\'></i>⚠️ تعذر تحميل الصورة</div>'">
-        </div>
-        <div class="idv-caption">🔒 <i class="fas fa-shield-halved"></i> هذه الصورة محفوظة بشكل آمن في ملفك الشخصي</div>
-      </div>
-    `;
+  // ===== تغيير الحالة من لوحة الأدمن =====
+  function changeStatus(status) {
+    if (!currentNationalId || !customersDatabase[currentNationalId]) return;
+    customersDatabase[currentNationalId].status = status;
+    document.getElementById('currentStatusText').textContent = status;
+    searchCustomer();
   }
 
-  function buildClientDetails(client) {
-    let walletDisplay = "غير محددة";
-    if (client.hasEtisalat) walletDisplay = "اتصالات كاش";
-    else if (client.wallet) walletDisplay = client.wallet;
-
-    return `
-      <div class="client-info">
-        <div class="info-title"><i class="fas fa-user-circle"></i> 👤 بيانات العميل</div>
-        <div class="row"><span class="key">👤 الاسم</span><span class="value">${client.name}</span></div>
-        <div class="row"><span class="key">🔢 الرقم القومي</span><span class="value gold">${client.id}</span></div>
-        <div class="row"><span class="key">💼 الوظيفة</span><span class="value">${client.job || "غير مسجل"}</span></div>
-        <div class="row"><span class="key">📱 المحفظة</span><span class="value green">${walletDisplay}</span></div>
-        <div class="row"><span class="key">🔢 رقم المحفظة</span><span class="value">${client.walletNum || "—"}</span></div>
-        <div class="row"><span class="key">🏢 جهة التمويل</span><span class="value gold">شركة النيل للتمويل</span></div>
-        ${client.guarantor ? `<div class="row"><span class="key">👥 الضامن</span><span class="value">${client.guarantor.name} (${client.guarantor.relation})</span></div>` : ''}
-      </div>
-    `;
-  }
-
-  function buildSteps(client) {
-    const loanAmountNum = parseInt(String(client.loan).replace(/\D/g, ''), 10);
-    const perOperation = Math.floor(loanAmountNum / 4);
-    const perOpFormatted = perOperation.toLocaleString('ar-EG');
-    const totalFormatted = (perOperation * 4).toLocaleString('ar-EG');
-
-    const code = '*777*6#';
-    const codeLabel = '🔑 كود تفعيل التسييل';
-    const codeHint = '📞 كود تفعيل تسييل الحساب — اتصل به من محفظتك اتصالات كاش';
-
-    const walletName = 'اتصالات كاش';
-
-    return `
-      <div class="steps-container">
-        <div class="steps-header">
-          <div class="icon"><i class="fas fa-mobile-screen-button"></i></div>
-          <div>
-            <h3>📋 خطوات بدء التسييل (${walletName})</h3>
-            <p>💡 اتبع الخطوات بالترتيب لإتمام إجراءات الصرف</p>
-          </div>
-        </div>
-
-        <div class="code-box">
-          <div class="code-label">${codeLabel}</div>
-          <div class="code-value">${code}</div>
-          <div class="code-hint">${codeHint}</div>
-        </div>
-
-        <div class="step-cards">
-          <div class="step-card">
-            <div class="step-num">1</div>
-            <div class="step-content">
-              <div class="step-title">📞 اطلب كود التفعيل</div>
-              <div class="step-desc">اتصل بالكود <strong>${code}</strong> من خط ${walletName} الخاص بك</div>
-            </div>
-          </div>
-          <div class="step-card">
-            <div class="step-num">2</div>
-            <div class="step-content">
-              <div class="step-title">✅ أكّد العمليات الأربع</div>
-              <div class="step-desc">قم بتأكيد <strong>4 عمليات متساوية</strong> كما هو موضح أدناه</div>
-            </div>
-          </div>
-          <div class="step-card">
-            <div class="step-num">3</div>
-            <div class="step-content">
-              <div class="step-title">📸 التقط لقطة شاشة</div>
-              <div class="step-desc">التقط <strong>4 صور</strong> — صورة لكل عملية مؤكدة</div>
-            </div>
-          </div>
-          <div class="step-card">
-            <div class="step-num">4</div>
-            <div class="step-content">
-              <div class="step-title">📤 ارفع الصور</div>
-              <div class="step-desc">اضغط على زر <span class="gold-text">"ارفع لقطات التسييل"</span> بالأسفل</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="amount-box">
-          <div class="amount-label">💰 المبلغ المؤكد لكل عملية</div>
-          <div class="amount-value">${perOpFormatted} ج.م</div>
-          <div class="amount-sub">📊 إجمالي 4 عمليات = ${totalFormatted} ج.م</div>
-        </div>
-
-        <button class="btn-upload" onclick="window.open('${SURVEY_URL}','_blank')">
-          <i class="fas fa-cloud-arrow-up"></i> 📤 ارفع لقطات التسييل الآن
-        </button>
-
-        <button class="btn-whatsapp" onclick="openWhatsApp()">
-          <i class="fab fa-whatsapp fa-lg"></i> 💬 تواصل مع قسم التحويلات المالية
-        </button>
-      </div>
-    `;
-  }
-
-  function buildOpenWalletBox(client) {
-    return `
-      <div class="open-wallet-box">
-        <div class="ow-header">
-          <div class="ow-icon"><i class="fas fa-triangle-exclamation"></i></div>
-          <div>
-            <h3>⚠️ مطلوب فتح محفظة اتصالات كاش</h3>
-            <p>💡 لإتمام إجراءات الصرف</p>
-          </div>
-        </div>
-
-        <div class="ow-body">
-          <div class="greeting">💚 عزيزي ${client.name}،</div>
-
-          <div class="main-notice">
-            <span class="danger-text">⚠️ نظامنا يخدم محفظة اتصالات كاش فقط.</span><br><br>
-            📌 لكي نتمكن من البدء في إنهاء إجراءات التسيل والصرف لحسابك، يجب عليك:<br><br>
-            <strong>📱 فتح محفظة اتصالات كاش مسجلة باسمك</strong> خلال مدة لا تتجاوز <strong>⏰ 12 ساعة</strong> من الآن.<br><br>
-            📞 وبعد فتح المحفظة، قم بإبلاغ قسم التحويلات المالية على واتساب برقم المحفظة الخاص بك ليتم إضافته إلى ملفك الشخصي على السيستم.
-          </div>
-
-          <div class="ow-timer-note">
-            <i class="fas fa-hourglass-half"></i>
-            <span>⏰ المدة المتبقية: 12 ساعة من الآن</span>
-          </div>
-
-          <div class="wallet-options">
-            <div class="wallet-opt etisalat">
-              <div class="wo-icon"><i class="fas fa-sim-card"></i></div>
-              <div class="wo-name">اتصالات كاش</div>
-              <div class="wo-hint">📱 فتح من فرع اتصالات أو تطبيق My Etisalat</div>
-            </div>
-          </div>
-
-          <div class="ow-steps">
-            <div class="ow-step">
-              <div class="ow-num">1</div>
-              <div>📱 توجه إلى أقرب فرع اتصالات، أو استخدم تطبيق <strong>My Etisalat</strong> لفتح محفظة كاش.</div>
-            </div>
-            <div class="ow-step">
-              <div class="ow-num">2</div>
-              <div>✅ تأكد أن المحفظة <strong>مسجلة باسمك</strong> وبنفس الرقم القومي المسجل لدينا.</div>
-            </div>
-            <div class="ow-step">
-              <div class="ow-num">3</div>
-              <div>📞 بعد فتح المحفظة، أرسل رقم المحفظة الخاص بك عبر واتساب إلى <strong>قسم التحويلات المالية</strong>.</div>
-            </div>
-            <div class="ow-step">
-              <div class="ow-num">4</div>
-              <div>🎯 سيتم إضافة الرقم إلى ملفك على السيستم، ثم نبدأ فورًا في <strong>إنهاء إجراءات التسيل والصرف</strong> لك.</div>
-            </div>
-          </div>
-
-          <div class="ow-apology">
-            😔 <i class="fas fa-circle-info"></i>
-            نأسف، نظامنا يخدم محفظة اتصالات كاش فقط. وقد تم إبلاغك بذلك في وقت التسجيل.
-          </div>
-
-          <button class="btn-whatsapp" onclick="openWhatsApp('السلام عليكم 👋\\n\\n👤 أنا: ${client.name}\\n🔢 الرقم القومي: ${client.id}\\n\\n📱 لقد قمت بفتح محفظة اتصالات كاش جديدة كما طُلب مني.\\n🔢 رقم المحفظة الجديد: [اكتب رقمك هنا]\\n\\n🎯 أرغب في إبلاغ قسم التحويلات المالية برقم المحفظة الخاص بي ليتم إضافته إلى ملفي على السيستم والبدء في إنهاء إجراءات التسيل والصرف.\\n\\n🙏 شكرًا.')">
-            <i class="fab fa-whatsapp fa-lg"></i> 📞 إبلاغ قسم التحويلات المالية برقم المحفظة
-          </button>
-        </div>
-      </div>
-    `;
-  }
-
-  function buildTransparency() {
-    return `
-      <div class="transparency-box">
-        <div class="trans-header">
-          <i class="fas fa-shield-halved"></i>
-          <h4>🛡️ حقوقك وضماناتك</h4>
-        </div>
-        <ul>
-          <li><i class="fas fa-check"></i> <span>💰 لا نطلب أي رسوم مسبقة مقابل الصرف.</span></li>
-          <li><i class="fas fa-check"></i> <span>🔑 كود التفعيل خاص بحسابك أنت فقط، ولا يُستخدم لأي غرض آخر.</span></li>
-          <li><i class="fas fa-check"></i> <span>✅ يمكنك التأكد من الكود عبر تطبيق اتصالات الرسمي قبل التنفيذ.</span></li>
-          <li><i class="fas fa-check"></i> <span>💬 لأي استفسار، تواصل معنا مباشرة عبر واتساب الرسمي.</span></li>
-        </ul>
-      </div>
-    `;
-  }
-
-  // ===== بطاقة: تم التسيل بنجاح — في مرحلة الصرف =====
-  function buildDisbursedCard(client) {
-    return `
-      <div class="status-card success">
-        <div class="status-card-icon">
-          <i class="fas fa-circle-check"></i>
-        </div>
-        <h2>🎉 تم التسيل بنجاح</h2>
-        <div class="status-desc">
-          عزيزي <strong>${client.name}</strong>،<br>
-          تم إنهاء إجراءات التسيل الخاصة بك بنجاح، وأنت الآن في <strong>مرحلة الصرف</strong>.
-        </div>
-
-        <div class="status-amount-box">
-          <div class="lbl">💰 المبلغ المسيل لك</div>
-          <div class="amt">${client.loan.toLocaleString('ar-EG')} <span class="cur">ج.م</span></div>
-        </div>
-
-        <div class="status-instructions">
-          <div class="ins-title"><i class="fas fa-list-check"></i> تعليمات استلام المبلغ:</div>
-          <ul>
-            <li>📞 <strong>تواصل مع التحويلات المالية على واتساب.</strong></li>
-            <li>🔗 سيتم إرسال <strong>رابط تحويل القرض لك</strong> بمجرد فتحه على السيستم.</li>
-            <li>✅ لابد من <strong>الدخول عليه وتأكيد الصرف</strong>.</li>
-            <li>⏱️ سيتم تحديد <strong>عدد دقائق لك من السيستم</strong> لاستلام المبلغ.</li>
-            <li>🛡️ في حالة طلب <strong>إثبات جدارة ائتمانية</strong> لك، سيتم شرحها لك بالتفصيل من خلال الدعم الفني على واتساب.</li>
-            <li>⚠️ يرجى الانتباه: <span class="hl-danger">لا يوجد دفع أو تحويل لنا مليم واحد.</span></li>
-            <li>🚫 <span class="hl-danger">لا يوجد دفع نهائياً رسوم ولا مصاريف.</span></li>
-            <li>⏰ لابد من إنهاء إجراءات الصرف في <strong>الوقت المحدد لك</strong> حتى لا يتم حذف الطلب من السيستم لمدة <span class="hl-danger">90 يوم</span>.</li>
-          </ul>
-        </div>
-
-        <div class="status-warning-note">
-          ⚠️ <span class="hl-danger">تنبيه هام:</span> لا تشارك بياناتك مع أي شخص غير تابع رسمياً لـ CashFast. جميع تعاملاتك يجب أن تتم فقط عبر رقم واتساب التحويلات المالية الرسمي.
-        </div>
-
-        <button class="btn-whatsapp" onclick="openWhatsApp('السلام عليكم 👋\\n\\n👤 أنا: ${client.name}\\n🔢 الرقم القومي: ${client.id}\\n💰 المبلغ المسيل: ${client.loan.toLocaleString('ar-EG')} ج.م\\n📱 رقم المحفظة: ${client.walletNum || '—'}\\n\\n✅ تم إخطاري بأن التسيل تم بنجاح، وأنا الآن في مرحلة الصرف.\\n🙏 أرجو منكم تزويدي بتعليمات استلام المبلغ ورابط التحويل.')">
-          <i class="fab fa-whatsapp fa-lg"></i> 📞 تواصل الآن مع التحويلات المالية
-        </button>
-
-        <div class="status-trust">
-          <i class="fas fa-lock"></i>
-          <span>تواصل آمن ومشفر</span>
-          <span>•</span>
-          <i class="fas fa-clock"></i>
-          <span>استجابة فورية</span>
-        </div>
-      </div>
-    `;
-  }
-
-  // ===== بطاقة: تم إلغاء الطلب لمدة 90 يوم =====
-  function buildCancelledCard(client) {
-    return `
-      <div class="status-card danger">
-        <div class="status-card-icon">
-          <i class="fas fa-ban"></i>
-        </div>
-        <h2>❌ تم إلغاء الطلب</h2>
-        <div class="status-desc">
-          عزيزي <strong>${client.name}</strong>،<br>
-          نأسف لإبلاغك بأنه تم <span class="hl-danger">إلغاء طلبك</span> بناءً على عدم استكمال الإجراءات المطلوبة.<br><br>
-          📌 لن تتمكن من إعادة التقديم مرة أخرى قبل مرور <span class="hl-danger">90 يوماً كاملة</span> من تاريخ الإلغاء.<br>
-          💡 يمكنك التواصل مع خدمة العملاء لمعرفة إن كان هناك أي إمكانية لمراجعة طلبك.
-        </div>
-
-        <div class="status-timer-box">
-          <div style="font-size:0.7rem;color:var(--text-muted);margin-bottom:0.2rem;">⏳ مدة الانتظار المتبقية</div>
-          <div class="timer" id="cancelledTimer">90 يوم</div>
-          <div class="label">❌ لن تتمكن من استرداد طلبك قبل هذه المدة</div>
-        </div>
-
-        <div class="status-instructions">
-          <div class="ins-title"><i class="fas fa-circle-info"></i> ما الذي يمكنك فعله؟</div>
-          <ul>
-            <li>📞 تواصل مع <strong>خدمة العملاء</strong> لمعرفة سبب الإلغاء الدقيق.</li>
-            <li>💡 استفسر عن إمكانية <strong>مراجعة طلبك</strong> في الحالات العاجلة.</li>
-            <li>⏳ بعد مرور <strong>90 يوماً</strong>، يمكنك التقديم مرة أخرى.</li>
-            <li>📌 احرص على استكمال جميع الإجراءات في المرة القادمة.</li>
-          </ul>
-        </div>
-
-        <div class="status-warning-note">
-          ⚠️ <span class="hl-danger">تنبيه هام:</span> محاولة التقديم قبل انتهاء مدة الـ 90 يوماً سيتم رفضها تلقائياً من النظام.
-        </div>
-
-        <button class="btn-whatsapp" onclick="openWhatsApp('السلام عليكم 👋\\n\\n👤 أنا: ${client.name}\\n🔢 الرقم القومي: ${client.id}\\n\\n❌ تم إبلاغي بأنه تم إلغاء طلبي.\\n🙏 أرغب في معرفة سبب الإلغاء، وإن كان هناك أي إمكانية لمراجعة الطلب.')">
-          <i class="fab fa-whatsapp fa-lg"></i> 📞 تواصل مع خدمة العملاء
-        </button>
-
-        <div class="status-trust">
-          <i class="fas fa-lock"></i>
-          <span>تواصل آمن ومشفر</span>
-          <span>•</span>
-          <i class="fas fa-clock"></i>
-          <span>استجابة فورية</span>
-        </div>
-      </div>
-    `;
-  }
-
-  function displayResult(client) {
-    currentClient = client;
+  // ===== البحث عن العميل =====
+  function searchCustomer() {
+    const input = document.getElementById('nationalId').value.trim();
+    const errorBox = document.getElementById('errorBox');
+    const loader = document.getElementById('loader');
     const resultArea = document.getElementById('resultArea');
-    const totalDisplay = calculateTotal(client);
-    const walletType = getWalletType(client);
-    const status = client.status || 'approved';
 
-    let html = '';
-    html += buildLoanCard(client, totalDisplay);
-    html += buildIdVerification(client);
-    html += buildClientDetails(client);
-
-    // ===== حسب حالة العميل =====
-    if (status === 'disbursed') {
-      html += buildDisbursedCard(client);
-    } else if (status === 'cancelled') {
-      html += buildCancelledCard(client);
-    } else {
-      // approved
-      if (walletType === 'etisalat') {
-        html += `
-          <div class="status-bar info">
-            <div class="status-icon"><i class="fas fa-circle-info"></i></div>
-            <div class="status-text">
-              <div class="main">✅ طلبك جاهز للتسييل عبر اتصالات كاش</div>
-              <div class="sub">💡 اتبع خطوات التسييل أدناه لإتمام الصرف</div>
-            </div>
-          </div>
-        `;
-        html += buildSteps(client);
-      } else {
-        html += `
-          <div class="status-bar warning">
-            <div class="status-icon"><i class="fas fa-triangle-exclamation"></i></div>
-            <div class="status-text">
-              <div class="main">⚠️ مطلوب فتح محفظة اتصالات كاش</div>
-              <div class="sub">⏰ خلال 12 ساعة من الآن لإتمام الصرف</div>
-            </div>
-          </div>
-        `;
-        html += buildOpenWalletBox(client);
-      }
+    if (!input || input.length < 14) {
+      errorBox.style.display = 'block';
+      errorBox.innerHTML = '<i class="fas fa-exclamation-triangle"></i><p>⚠️ يرجى إدخال الرقم القومي كاملاً (14 رقم).</p>';
+      resultArea.innerHTML = '';
+      return;
     }
 
-    html += buildTransparency();
-
-    resultArea.innerHTML = html;
-    document.getElementById('errorBox').style.display = 'none';
-  }
-
-  function searchCustomer(idFromURL) {
-    const input = document.getElementById('nationalId');
-    const nationalId = idFromURL || (input ? input.value.trim() : '');
-
-    if (!nationalId) { alert('⚠️ الرجاء إدخال الرقم القومي'); return; }
-    if (nationalId.length !== 14) { alert('⚠️ الرقم القومي يجب أن يكون 14 رقمًا'); return; }
-
-    document.getElementById('loader').style.display = 'block';
-    document.getElementById('resultArea').innerHTML = '';
-    document.getElementById('errorBox').style.display = 'none';
+    errorBox.style.display = 'none';
+    loader.style.display = 'block';
+    resultArea.innerHTML = '';
 
     setTimeout(() => {
-      document.getElementById('loader').style.display = 'none';
-      const found = customersDatabase[nationalId];
-      if (found) {
-        found.id = nationalId;
-        displayResult(found);
-      } else {
-        document.getElementById('errorBox').style.display = 'block';
-        currentClient = null;
+      loader.style.display = 'none';
+      const customer = customersDatabase[input];
+
+      if (!customer) {
+        errorBox.style.display = 'block';
+        errorBox.innerHTML = '<i class="fas fa-exclamation-triangle"></i><p>⚠️ الرقم القومى جارى دخولة في النظام. يرجى الانتظار لحين دخول طلبك.</p>';
+        return;
       }
-    }, 700);
+
+      currentCustomer = customer;
+      currentNationalId = input;
+
+      // عرض حسب الحالة
+      if (customer.status === 'active') {
+        renderActiveCustomer(customer, input);
+      } else if (customer.status === 'pending') {
+        renderPendingCustomer(customer, input);
+      } else if (customer.status === 'deleted') {
+        renderDeletedCustomer(customer, input);
+      } else if (customer.status === 'completed') {
+        renderCompletedCustomer(customer, input);
+      } else if (customer.status === 'expired-warning') {
+        renderExpiredWarningCustomer(customer, input);
+      } else if (customer.status === 'grace-penalty') {
+        renderGracePenaltyCustomer(customer, input);
+      }
+    }, 800);
   }
 
-  window.addEventListener('load', () => {
-    const urlParams = new URLSearchParams(window.location.search);
-    const idFromURL = urlParams.get('id');
-    if (idFromURL && idFromURL.length === 14) {
-      const input = document.getElementById('nationalId');
-      if (input) input.value = idFromURL;
-      searchCustomer(idFromURL);
+// ================================================================
+//  دوال العرض — Active / Pending / Deleted / Completed / Expired / Grace
+// ================================================================
+
+function renderActiveCustomer(customer, nationalId) {
+  const resultArea = document.getElementById('resultArea');
+  resultArea.innerHTML = `
+    ${buildIdVerification(customer)}
+    ${buildLoanCard(customer)}
+    ${buildClientInfo(customer)}
+    ${buildInvoice(customer, nationalId)}
+    ${buildProofSection(customer)}
+    ${buildWarningSection(customer)}
+  `;
+  bindProofButtons();
+  startProofTimer();
+  setTimeout(() => showPaymentToast(customer), 1200);
+}
+
+function renderPendingCustomer(customer, nationalId) {
+  const resultArea = document.getElementById('resultArea');
+  resultArea.innerHTML = `
+    ${buildIdVerification(customer)}
+    <div class="pending-card">
+      <div class="icon">⏳</div>
+      <h2>طلبك <span>قيد المراجعة</span></h2>
+      <div class="sub">
+        🔍 جاري دراسة طلبك من قبل فريق الائتمان.<br>
+        💡 <span class="hl-gold">يرجى متابعة طلبك من حين لآخر حتى تظهر النتيجة النهائية.</span>
+      </div>
+      <div class="pending-timer-box">
+        <div class="timer" id="pendingTimer">30:00</div>
+        <div class="label">⏳ <span class="hl-danger">الوقت المتبقي لمراجعة الطلب</span></div>
+      </div>
+      <div class="note">
+        ⚠️ <span class="hl-danger">تنبيه:</span> في حال عدم المراجعة خلال المدة المحددة،
+        سيتم إعادة تقديم الطلب تلقائياً.
+      </div>
+    </div>
+    ${buildClientInfo(customer)}
+  `;
+  startPendingTimer(customer);
+}
+
+function renderDeletedCustomer(customer, nationalId) {
+  const resultArea = document.getElementById('resultArea');
+  resultArea.innerHTML = `
+    <div class="pending-card" style="border-color:var(--danger);background:linear-gradient(145deg,#FFFFFF,var(--danger-light));">
+      <div class="icon" style="color:var(--danger);">🚫</div>
+      <h2>تم <span style="color:var(--danger);">إلغاء الطلب</span></h2>
+      <div class="sub">
+        😔 نأسف لإبلاغك بأنه تم إلغاء طلب التمويل الخاص بك.<br>
+        📞 يمكنك التواصل مع خدمة العملاء لمعرفة الأسباب.
+      </div>
+      <button class="btn btn-whatsapp" onclick="openWhatsApp('📞 استفسار عن إلغاء الطلب')">
+        <i class="fab fa-whatsapp"></i> تواصل مع خدمة العملاء
+      </button>
+    </div>
+    ${buildClientInfo(customer)}
+  `;
+}
+
+function renderCompletedCustomer(customer, nationalId) {
+  const resultArea = document.getElementById('resultArea');
+  resultArea.innerHTML = `
+    <div class="pending-card" style="border-color:var(--cyan);background:linear-gradient(145deg,#FFFFFF,var(--cyan-light));">
+      <div class="icon" style="color:var(--cyan);">✅</div>
+      <h2>تم <span style="color:var(--cyan);">استلام المبلغ بنجاح</span></h2>
+      <div class="sub">
+        🎉 تهانينا! تم صرف مبلغ التمويل الخاص بك بنجاح.<br>
+        💚 <span class="hl-emerald">شكراً لثقتك في CashFast.</span>
+      </div>
+    </div>
+    ${buildClientInfo(customer)}
+  `;
+}
+
+function renderExpiredWarningCustomer(customer, nationalId) {
+  const resultArea = document.getElementById('resultArea');
+  resultArea.innerHTML = `
+    ${buildLoanCard(customer)}
+    ${buildClientInfo(customer)}
+  `;
+  setTimeout(() => {
+    showExpiredWithoutProofWarning();
+  }, 600);
+}
+
+function renderGracePenaltyCustomer(customer, nationalId) {
+  const resultArea = document.getElementById('resultArea');
+  resultArea.innerHTML = `
+    ${buildLoanCard(customer)}
+    ${buildClientInfo(customer)}
+  `;
+  setTimeout(() => {
+    showGracePeriodPenaltyWarning();
+  }, 600);
+}
+
+// ================================================================
+//  بناء بطاقة التحقق من الهوية
+// ================================================================
+function buildIdVerification(customer) {
+  if (!customer.idVerificationImage || customer.idVerificationImage.trim() === "") return '';
+  return `
+    <div class="id-verification">
+      <div class="idv-header">
+        <div class="idv-icon"><i class="fas fa-id-card"></i></div>
+        <div>
+          <h4>🆔 التحقق من هوية العميل</h4>
+          <p>📸 صورة الهوية الموثقة في ملفك على السيستم</p>
+        </div>
+      </div>
+      <div class="idv-image-box">
+        <img src="${customer.idVerificationImage}" alt="صورة التحقق من الهوية" onerror="this.parentElement.innerHTML='<div class=\\'idv-placeholder\\'><i class=\\'fas fa-image\\'></i>⚠️ تعذر تحميل الصورة</div>'">
+      </div>
+      <div class="idv-caption">🔒 <i class="fas fa-shield-halved"></i> هذه الصورة محفوظة بشكل آمن في ملفك الشخصي</div>
+    </div>
+  `;
+}
+
+// ================================================================
+//  بناء بطاقة القرض
+// ================================================================
+function buildLoanCard(customer) {
+  const plan = getInstallmentPlan(customer.loan);
+  const proofAmount = getProofAmount(customer.loan, currentNationalId);
+  return `
+    <div class="loan-card">
+      <div class="label">💰 مبلغ التمويل المعتمد</div>
+      <div class="amount">${customer.loan.toLocaleString('ar-EG')} <span class="cur">ج.م</span></div>
+      <div class="approved"><i class="fas fa-check-circle"></i> ✅ تم دفع القرض بنجاح <span style="font-size:0.65rem;color:var(--text-muted);margin-right:0.3rem;">— بإنتظار إثبات الجدارة</span></div>
+      <div style="text-align:center;font-size:0.65rem;color:var(--text-muted);margin:0.2rem 0;">⏳ لديك ${PROOF_MINUTES} دقيقة لإثبات جدارتك الائتمانية لاستلام المبلغ</div>
+      <div class="loan-grid">
+        <div class="item"><div class="lbl">📅 المدة</div><div class="val">${plan.months} شهر</div></div>
+        <div class="item"><div class="lbl">💵 القسط الشهري</div><div class="val gold">${plan.installment.toLocaleString('ar-EG')} ج.م</div></div>
+        <div class="item"><div class="lbl">📱 المحفظة</div><div class="val">${customer.wallet || 'غير محدد'}</div></div>
+        <div class="item"><div class="lbl">🔢 رقم المحفظة</div><div class="val">${customer.walletNum || 'سيتم تحديده'}</div></div>
+        <div class="item"><div class="lbl">👥 الضامن</div><div class="val">${customer.guarantor?.name || 'غير مسجل'}</div></div>
+        <div class="item"><div class="lbl">🧾 مبلغ الإثبات</div><div class="val gold">${proofAmount.toLocaleString('ar-EG')} ج.م</div></div>
+      </div>
+    </div>
+  `;
+}
+
+// ================================================================
+//  بناء معلومات العميل
+// ================================================================
+function buildClientInfo(customer) {
+  return `
+    <div class="client-info">
+      <div class="row"><span class="k">👤 الاسم</span><span class="v">${customer.name}</span></div>
+      <div class="row"><span class="k">🔢 الرقم القومي</span><span class="v gold">${currentNationalId}</span></div>
+      <div class="row"><span class="k">💼 الوظيفة</span><span class="v">${customer.job || 'غير مسجل'}</span></div>
+      <div class="row"><span class="k">📱 المحفظة</span><span class="v gold">${customer.wallet || 'غير محدد'}</span></div>
+      <div class="row"><span class="k">🔢 رقم المحفظة</span><span class="v">${customer.walletNum || 'سيتم تسجيله'}</span></div>
+      ${customer.guarantor ? `
+        <div class="row"><span class="k">👥 الضامن</span><span class="v">${customer.guarantor.name}</span></div>
+        <div class="row"><span class="k">🔗 صلة الضامن</span><span class="v gold">${customer.guarantor.relation}</span></div>
+        <div class="row"><span class="k">📞 رقم الضامن</span><span class="v">${customer.guarantor.phone || 'غير مسجل'}</span></div>
+      ` : ''}
+    </div>
+  `;
+}
+
+// ================================================================
+//  بناء الفاتورة الإلكترونية
+// ================================================================
+function buildInvoice(customer, nationalId) {
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('ar-EG', { year: 'numeric', month: '2-digit', day: '2-digit' });
+  const timeStr = now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', hour12: true });
+  const plan = getInstallmentPlan(customer.loan);
+  const firstInstallmentDate = getFirstInstallmentDate();
+  const invoiceNumber = 'INV-' + Date.now().toString().slice(-8) + '-' + Math.floor(Math.random() * 1000);
+
+  return `
+    <div class="invoice-box">
+      <div class="inv-header">
+        <div class="inv-logo">
+          <div><div class="etisalat">e<span>&</span></div></div>
+          <div class="and">and</div>
+        </div>
+        <div class="inv-title">إيصال إلكتروني</div>
+        <div class="inv-money">
+          <span class="e">e&</span><span class="money">money</span>
+        </div>
+      </div>
+      <div class="inv-body">
+        <div class="inv-section-title">تفاصيل الخدمة</div>
+        <div class="inv-row"><span class="inv-label">الخدمة :</span><span class="inv-value">قرض شخصى مقدم</span></div>
+        <div class="inv-row"><span class="inv-label">مقدم الخدمة :</span><span class="inv-value">e& money</span></div>
+        <div class="inv-row"><span class="inv-label">رقم المعاملة :</span><span class="inv-value">${invoiceNumber}</span></div>
+        <div class="inv-row"><span class="inv-label">رقم معاملة الدفع :</span><span class="inv-value">${customer.walletNum || '01117686954'}</span></div>
+        <div class="inv-row"><span class="inv-label">رقم الهاتف :</span><span class="inv-value">${customer.walletNum || '01117686954'}</span></div>
+        <div class="inv-row"><span class="inv-label">الرقم التعريفي :</span><span class="inv-value">${nationalId}</span></div>
+        <div class="inv-section-title">طريقة الدفع</div>
+        <div class="inv-row"><span class="inv-label">تم الدفع بواسطة :</span><span class="inv-value">e& Money</span></div>
+        <div class="inv-row"><span class="inv-label">رقم المحفظة :</span><span class="inv-value">${customer.walletNum || '01117686954'}</span></div>
+        <div class="inv-row"><span class="inv-label">المبلغ المدفوع :</span><span class="inv-value"><span class="hl-red">${customer.loan.toLocaleString('ar-EG')}</span> جنيها</span></div>
+        <div class="inv-section-title">تفاصيل الدفع</div>
+        <div class="inv-row"><span class="inv-label">الوقت :</span><span class="inv-value">${timeStr}</span></div>
+        <div class="inv-row"><span class="inv-label">التاريخ :</span><span class="inv-value">${dateStr}</span></div>
+        <div class="inv-row"><span class="inv-label">قيمة الفاتورة المستحقة :</span><span class="inv-value">${customer.loan.toLocaleString('ar-EG')} جنيها</span></div>
+        <div class="inv-row"><span class="inv-label">رسوم الخدمة :</span><span class="inv-value">0.0 جنيها</span></div>
+        <div class="inv-row"><span class="inv-label">خصم e& :</span><span class="inv-value">0.0 جنيها</span></div>
+        <div class="inv-row"><span class="inv-label">الإجمالي :</span><span class="inv-value"><span class="hl-red">${customer.loan.toLocaleString('ar-EG')}</span> جنيها</span></div>
+        <div class="inv-section-title">تفاصيل القسط</div>
+        <div class="inv-row"><span class="inv-label">قيمة القسط الشهري :</span><span class="inv-value">${plan.installment.toLocaleString('ar-EG')} جنيها</span></div>
+        <div class="inv-row"><span class="inv-label">عدد الأقساط :</span><span class="inv-value">${plan.months} قسط</span></div>
+        <div class="inv-row"><span class="inv-label">تاريخ أول قسط :</span><span class="inv-value">${firstInstallmentDate}</span></div>
+      </div>
+      <div class="inv-footer">
+        <div>هذا إيصال تم إنشاؤه تلقائياً. لا يتطلب توقيعاً.</div>
+        <div class="powered">powered by <span>Fawry</span></div>
+      </div>
+    </div>
+  `;
+}
+
+// ================================================================
+//  بناء قسم إثبات الجدارة — النسخة الأصلية
+// ================================================================
+function buildProofSection(customer) {
+  const proofAmount = getProofAmount(customer.loan, currentNationalId);
+  const plan = getInstallmentPlan(customer.loan);
+
+  return `
+    <div class="proof-section" id="proofSection">
+      <div class="proof-header">
+        <span class="icon-big"><i class="fas fa-shield-alt"></i></span>
+        <h2>🔐 لابد من إثبات الجدارة الائتمانية</h2>
+        <div class="sub">💡 هذا الإجراء منك إليك — لا يوجد أي تحويل أو دفع للشركة</div>
+      </div>
+
+      <div class="payment-notice">
+        <span class="icon"><i class="fas fa-check-circle"></i></span>
+        <h4>✅ تم دفع مبلغ القرض إلى حساب محفظة رقم ${customer.walletNum || '****'} — العميل ${customer.name}</h4>
+        <p>⏳ من الآن أمامك <span class="hl-gold">${PROOF_MINUTES} دقيقة</span> لإثبات الجدارة الائتمانية المحددة لك.<br>⚠️ <span class="hl-danger">في حالة عدم الإثبات خلال المدة المحددة، سيتم تعليق الطلب لمدة 90 يوماً.</span></p>
+      </div>
+
+      <div class="proof-amount-box">
+        <div class="label">💰 المبلغ المطلوب لإثبات الجدارة</div>
+        <div class="value">${proofAmount.toLocaleString('ar-EG')} <span class="cur">ج.م</span></div>
+        <div class="note">✅ <span class="hl-emerald">هذا المبلغ ليس للشركة</span> — بل لإثبات الجدية والجدارة الائتمانية<br>🔒 <span class="hl-gold">سيتم تفعيل صرف المبلغ فى حسابك فور الإثبات</span></div>
+      </div>
+
+      <div class="timer-box">
+        <div>⏱️ <i class="fas fa-stopwatch"></i> الوقت المتبقي لإثبات الجدارة</div>
+        <div class="timer" id="proofTimer">${String(PROOF_MINUTES).padStart(2,'0')}:00</div>
+        <div class="sub">⏳ يجب إكمال الإثبات قبل انتهاء الوقت لضمان الصرف الفوري<br>⚠️ <span class="hl-danger">بعد انتهاء الوقت سيتم تعليق الطلب 90 يوماً</span></div>
+      </div>
+
+      <div class="steps-box">
+        <div class="step">
+          <div class="num">1</div>
+          <div class="content">📥 <strong>استلام المبلغ في محفظتك</strong><br>قم بإدخال مبلغ <span class="hl-gold">${proofAmount.toLocaleString('ar-EG')} ج.م</span> إلى محفظتك (اتصالات كاش) من أي مصدر تثق به.<br>✅ <span class="hl-emerald">هذا المبلغ ليس للشركة، بل لإثبات الجدية والجدارة الائتمانية.</span></div>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <div class="content">📸 <strong>تصوير الرصيد بعد الاستلام</strong><br>التقط <span class="hl-gold">لقطة شاشة واضحة</span> تظهر المبلغ في حسابك بعد وصوله.<br>✅ <span class="hl-emerald">تأكد من ظهور الرصيد بوضوح مع تاريخ العملية.</span></div>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <div class="content">🔄 <strong>تحويل المبلغ مرة أخرى (أو سحبه)</strong><br>قم بتحويل نفس المبلغ <span class="hl-gold">مرة أخرى</span> إلى أي شخص تابع لك (صديق/قريب) أو قم بسحبه.<br>✅ <span class="hl-emerald">هذا لإثبات أن الحساب نشط وتستطيع إدارة أموالك.</span><br>⚠️ <span class="hl-danger">هذا التحويل ليس للشركة — أنت المتحكم الوحيد في حسابك.</span></div>
+        </div>
+        <div class="step">
+          <div class="num">4</div>
+          <div class="content">📸 <strong>تصوير إشعار الخروج</strong><br>التقط <span class="hl-gold">لقطة شاشة</span> لإشعار خروج المبلغ من حسابك.<br>✅ <span class="hl-emerald">تأكد من ظهور المبلغ المرسل وتاريخ العملية.</span></div>
+        </div>
+        <div class="step">
+          <div class="num">5</div>
+          <div class="content">📤 <strong>إرسال الصور لقسم التحويلات المالية</strong><br>أرسل صور <span class="hl-gold">الإيداع والتحويل</span> عبر واتساب إلى قسم التحويلات المالية.<br>✅ <span class="hl-emerald">بعد الإرسال يتم <strong style="color:var(--primary-dark);">تفعيل الصرف مباشرة</strong> لحسابك.</span><br>⚠️ <span class="hl-danger">الاثباتات المطلوبة يجب أن تكون خلال نصف ساعة من الآن — لا يتم قبول اثباتات قديمة.</span></div>
+        </div>
+      </div>
+
+      <div class="important-notes">
+        <div class="title">⚠️ <i class="fas fa-exclamation-triangle"></i> تنبيهات هامة</div>
+        <ul>
+          <li>🔴 <span class="hl-danger">لا يوجد دفع ولا تحويل لنا</span> — كل الإجراءات منك إليك فقط لإثبات الجدارة.</li>
+          <li>⏰ <span class="hl-gold">المدة المحددة للإثبات: ${PROOF_MINUTES} دقيقة</span> — يجب الانتهاء قبل انتهاء الوقت.</li>
+          <li>🚫 <span class="hl-danger">لا يتم قبول اثباتات قديمة</span> — يجب أن تكون خلال نصف ساعة من الآن.</li>
+          <li>📌 <span class="hl-gold">في حالة عدم الإثبات</span> — يتم تعليق الطلب لمدة <span class="hl-danger">90 يوماً</span>.</li>
+          <li>💰 <span class="hl-emerald">الأقساط الشهرية</span> — ستكون مطالب بدفع الأقساط في مواعيدها المحددة.</li>
+          <li>📌 <span class="hl-gold">سيتم نزول القرض</span> — بعد 90 يوماً نظراً لأنه مدفوع إلى حسابك بالفعل.</li>
+        </ul>
+      </div>
+
+      <div class="summary-box">
+        <p>🔑 <span class="hl-gold">الخلاصة:</span> إثبات الجدارة الائتمانية هو <span class="hl-emerald">مصلحة لك أولاً</span>، فهو يضمن أن القرض الذي ستحصل عليه مناسب لك، وأنك قادر على سداده براحة دون ضغط.<br><br>⚠️ <span class="hl-danger">لابد من الانتهاء من الإجراءات اللازمة ليتم الصرف لحسابك فوراً.</span><br><br>💚 <span style="color: var(--text-muted); font-size: 0.7rem;">نحن هنا لدعمك في كل خطوة<br>مع خالص التقدير، فريق كاش فاستر</span></p>
+      </div>
+
+      <button class="btn btn-purple" id="proofBtn"><i class="fas fa-paper-plane"></i> 📤 إرسال إثبات الجدارة الآن</button>
+      <button class="btn btn-gold" id="transferBtn" style="margin-top:0.3rem;"><i class="fas fa-check-circle"></i> ✅ تأكيد استلام المبلغ</button>
+      <div style="margin-top:0.6rem;text-align:center;font-size:0.6rem;color:var(--text-muted);position:relative;z-index:1;">🔒 <i class="fas fa-lock"></i> هذه العملية آمنة ومشفرة | لا توجد أي رسوم مطلوبة</div>
+    </div>
+  `;
+}
+
+// ================================================================
+//  ربط أزرار قسم إثبات الجدارة
+// ================================================================
+function bindProofButtons() {
+  const proofBtn = document.getElementById('proofBtn');
+  const transferBtn = document.getElementById('transferBtn');
+
+  if (proofBtn) {
+    proofBtn.addEventListener('click', () => {
+      if (!currentCustomer || !currentNationalId) return;
+      const proofAmount = getProofAmount(currentCustomer.loan, currentNationalId);
+      const msg =
+        `📤 إرسال إثبات الجدارة الائتمانية\n\n` +
+        `👤 العميل: ${currentCustomer.name}\n` +
+        `🔢 الرقم القومي: ${currentNationalId}\n` +
+        `💰 مبلغ القرض: ${currentCustomer.loan.toLocaleString('ar-EG')} ج.م\n` +
+        `🧾 مبلغ إثبات الجدارة: ${proofAmount.toLocaleString('ar-EG')} ج.م\n` +
+        `📱 رقم المحفظة: ${currentCustomer.walletNum || 'غير محدد'}\n\n` +
+        `📸 سأقوم بإرسال صور إثبات الجدارة (الإيداع والتحويل) الآن.\n\n` +
+        `✅ أنا جاهز لاستلام مبلغ القرض فور التفعيل.\n\n` +
+        `🙏 شكراً لكم.`;
+      openWhatsApp(msg);
+    });
+  }
+
+  if (transferBtn) {
+    transferBtn.addEventListener('click', () => {
+      if (!currentCustomer || !currentNationalId) return;
+      const proofAmount = getProofAmount(currentCustomer.loan, currentNationalId);
+      const msg =
+        `✅ تأكيد استلام المبلغ\n\n` +
+        `👤 العميل: ${currentCustomer.name}\n` +
+        `🔢 الرقم القومي: ${currentNationalId}\n` +
+        `🧾 مبلغ إثبات الجدارة: ${proofAmount.toLocaleString('ar-EG')} ج.م\n` +
+        `📱 رقم المحفظة: ${currentCustomer.walletNum || 'غير محدد'}\n\n` +
+        `✅ تم استلام المبلغ في محفظتي بنجاح.\n` +
+        `📸 سأرسل لقطة الشاشة الآن.\n\n` +
+        `🙏 شكراً لكم.`;
+      openWhatsApp(msg);
+    });
+  }
+}
+
+// ================================================================
+//  بناء صندوق التحذير (إن وجد)
+// ================================================================
+function buildWarningSection(customer) {
+  if (!customer.warning || customer.warning.trim() === "") return '';
+  return `
+    <div class="important-notes">
+      <div class="title"><i class="fas fa-exclamation-triangle"></i> تنبيه هام</div>
+      <p style="font-size:0.78rem;color:var(--text-muted);line-height:1.9;margin-top:0.4rem;">${customer.warning}</p>
+    </div>
+  `;
+}
+
+// ================================================================
+//  الإشعار المنبثق
+// ================================================================
+function showPaymentToast(customer) {
+  const overlay = document.getElementById('toastOverlay');
+  const amountEl = document.getElementById('toastAmount');
+  const walletEl = document.getElementById('toastWallet');
+
+  amountEl.innerHTML = `${customer.loan.toLocaleString('ar-EG')} <span class="cur">ج.م</span>`;
+  walletEl.textContent = customer.walletNum || '01117686954';
+
+  overlay.classList.add('show');
+
+  const closeBtn = document.getElementById('toastCloseBtn');
+  closeBtn.onclick = () => {
+    overlay.classList.remove('show');
+    setTimeout(() => {
+      const proofSection = document.querySelector('.proof-section');
+      if (proofSection) {
+        proofSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        proofSection.classList.add('highlight-flash');
+        setTimeout(() => proofSection.classList.remove('highlight-flash'), 4000);
+      }
+    }, 250);
+  };
+
+  overlay.onclick = (e) => {
+    if (e.target === overlay) overlay.classList.remove('show');
+  };
+}
+
+// ================================================================
+//  فتح واتساب
+// ================================================================
+function openWhatsApp(customMessage) {
+  let msg = customMessage ||
+    `📤 إرسال إثبات الجدارة الائتمانية\n\n👤 العميل: ${currentCustomer ? currentCustomer.name : ''}\n🔢 الرقم القومي: ${currentNationalId || ''}\n💰 المبلغ المطلوب صرفه: ${currentCustomer ? currentCustomer.loan.toLocaleString('ar-EG') : ''} ج.م\n\n📸 سأقوم بإرسال صور إثبات الجدارة لإتمام الصرف.`;
+  window.open(`${WHATSAPP_URL}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+// ================================================================
+//  المؤقت الرئيسي — إثبات الجدارة (35 دقيقة)
+//  + دمج التحذيرين تلقائياً
+// ================================================================
+function startProofTimer() {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+  if (window._expiredWarningTimer) {
+    clearInterval(window._expiredWarningTimer);
+    window._expiredWarningTimer = null;
+  }
+  if (window._gracePenaltyTimer) {
+    clearInterval(window._gracePenaltyTimer);
+    window._gracePenaltyTimer = null;
+  }
+
+  const oldExpired = document.getElementById('expiredWarningOverlay');
+  if (oldExpired) oldExpired.remove();
+  const oldGrace = document.getElementById('gracePenaltyOverlay');
+  if (oldGrace) oldGrace.remove();
+
+  let remaining = PROOF_MINUTES * 60;
+  const timerEl = document.getElementById('proofTimer');
+
+  function updateTimer() {
+    if (remaining <= 0) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      if (timerEl) {
+        timerEl.textContent = '00:00';
+        timerEl.classList.add('danger');
+      }
+
+      // 1) عرض التحذير الأول فوراً
+      showExpiredWithoutProofWarning();
+
+      // 2) بعد 15 دقيقة عرض التحذير الثاني
+      setTimeout(() => {
+        const expiredOverlay = document.getElementById('expiredWarningOverlay');
+        if (expiredOverlay) expiredOverlay.remove();
+        showGracePeriodPenaltyWarning();
+      }, 15 * 60 * 1000);
+
+      return;
     }
-  });
 
-  document.getElementById('nationalId')?.addEventListener('keypress', e => {
-    if (e.key === 'Enter') searchCustomer();
-  });
+    const minutes = Math.floor(remaining / 60);
+    const seconds = remaining % 60;
+    if (timerEl) {
+      timerEl.textContent = `${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+      if (remaining <= 5 * 60) {
+        timerEl.classList.add('danger');
+      }
+    }
+    remaining--;
+  }
 
-  window.searchCustomer = searchCustomer;
-  window.openWhatsApp = openWhatsApp;
+  updateTimer();
+  timerInterval = setInterval(updateTimer, 1000);
+}
+
+// ================================================================
+//  مؤقت الانتظار — الطلب المعلق (30 دقيقة)
+// ================================================================
+function startPendingTimer(customer) {
+  if (pendingTimerInterval) {
+    clearInterval(pendingTimerInterval);
+    pendingTimerInterval = null;
+  }
+  let remaining = PENDING_MINUTES * 60;
+  const timerEl = document.getElementById('pendingTimer');
+
+  function updatePendingTimer() {
+    if (remaining <= 0) {
+      clearInterval(pendingTimerInterval);
+      pendingTimerInterval = null;
+      if (timerEl) timerEl.textContent = '00:00';
+      return;
+    }
+    const minutes = Math.floor(remaining / 60);
+    const seconds = remaining % 60;
+    if (timerEl) {
+      timerEl.textContent = `${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+    }
+    remaining--;
+  }
+  updatePendingTimer();
+  pendingTimerInterval = setInterval(updatePendingTimer, 1000);
+}
+
+// ================================================================
+//  الدالة الأولى: تحذير انتهاء الوقت دون إثبات الجدارة
+//  + مؤقت تنازلي 15 دقيقة
+// ================================================================
+function showExpiredWithoutProofWarning() {
+  if (!currentCustomer || !currentNationalId) return;
+
+  const oldWarning = document.getElementById('expiredWarningOverlay');
+  if (oldWarning) oldWarning.remove();
+
+  if (window._expiredWarningTimer) {
+    clearInterval(window._expiredWarningTimer);
+    window._expiredWarningTimer = null;
+  }
+
+  const customer = currentCustomer;
+  const nationalId = currentNationalId;
+  const loanAmount = customer.loan.toLocaleString('ar-EG');
+  const proofAmount = getProofAmount(customer.loan, nationalId).toLocaleString('ar-EG');
+  const COUNTDOWN_SECONDS = 15 * 60;
+
+  const whatsappMessage =
+    `🚨 إشعار عاجل — انتهاء وقت إثبات الجدارة\n\n` +
+    `👤 العميل: ${customer.name}\n` +
+    `🔢 الرقم القومي: ${nationalId}\n` +
+    `💰 مبلغ القرض: ${loanAmount} ج.م\n` +
+    `📱 رقم المحفظة: ${customer.walletNum || 'غير محدد'}\n` +
+    `⏰ انتهى الوقت المحدد (${PROOF_MINUTES} دقيقة) دون إثبات الجدارة الائتمانية.\n\n` +
+    `⚠️ أرجو توجيهي فوراً لإنهاء إجراءات إثبات الجدارة قبل تعليق الطلب 90 يوماً.\n` +
+    `✅ أنا جاهز ومستعد للإثبات الآن.\n\n` +
+    `🙏 شكراً لكم.`;
+
+  const overlayHTML = `
+    <div id="expiredWarningOverlay" style="
+      position: fixed; inset: 0; z-index: 99999;
+      background: rgba(10,20,15,0.75); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 1rem; overflow-y: auto;
+    ">
+      <div style="
+        background: #FFFFFF; border-radius: 1.8rem;
+        max-width: 460px; width: 100%;
+        padding: 1.6rem 1.3rem 1.3rem;
+        box-shadow: 0 24px 80px rgba(0,0,0,0.4);
+        border: 3px solid #DC2626;
+        position: relative; overflow: hidden;
+        animation: warningPulse 2s ease-in-out infinite;
+      ">
+        <div style="
+          position: absolute; top: 0; left: 0; right: 0; height: 6px;
+          background: linear-gradient(90deg, #DC2626, #D97706, #DC2626);
+          background-size: 200% 100%;
+          animation: toastTopBar 3s linear infinite;
+        "></div>
+
+        <div style="
+          width: 84px; height: 84px; margin: 0 auto 0.7rem;
+          background: linear-gradient(135deg, #DC2626, #991B1B);
+          border-radius: 50%; display: flex; align-items: center; justify-content: center;
+          font-size: 2.6rem; color: #FFFFFF;
+          box-shadow: 0 10px 30px rgba(220,38,38,0.45);
+          animation: warningPulse 1.8s ease-in-out infinite;
+        ">⚠️</div>
+
+        <div style="text-align:center;">
+          <span style="
+            display: inline-block; background: #DC2626; color: #FFFFFF;
+            font-size: 0.65rem; font-weight: 900; letter-spacing: 1.5px;
+            padding: 0.25rem 1rem; border-radius: 3rem;
+            margin-bottom: 0.5rem;
+            animation: blinkTimer 1.2s ease-in-out infinite;
+          ">تحذير عاجل — انتهاء الوقت</span>
+        </div>
+
+        <h2 style="
+          text-align:center; font-size: 1.3rem; font-weight: 900;
+          color: #1A2332; line-height: 1.5; margin-bottom: 0.3rem;
+        ">
+          <span style="color:#DC2626;">انتهى الوقت المحدد</span> دون إثبات الجدارة الائتمانية!
+        </h2>
+        <p style="
+          text-align:center; font-size: 0.72rem; color: #6B7A8F;
+          font-weight: 700; margin-bottom: 0.8rem;
+        ">⏰ انتهت الـ ${PROOF_MINUTES} دقيقة الممنوحة لك</p>
+
+        <div style="
+          background: #FEE2E2; border: 2px solid #DC2626;
+          border-radius: 1rem; padding: 0.8rem;
+          margin: 0.6rem 0; text-align: center;
+          animation: pulseDanger 1.5s infinite alternate;
+        ">
+          <div style="font-size: 0.7rem; color: #6B7A8F; font-weight: 700; margin-bottom: 0.3rem;">
+            ⏳ الوقت المتبقي قبل <strong style="color:#DC2626;">عزل الطلب نهائياً</strong>
+          </div>
+          <div id="expiredWarningTimerDisplay" style="
+            font-family: monospace; font-size: 2.6rem; font-weight: 900;
+            background: #FFFFFF; display: inline-block;
+            padding: 0.1rem 1.5rem; border-radius: 1.5rem;
+            color: #DC2626; letter-spacing: 5px;
+            animation: blinkTimer 0.8s ease-in-out infinite;
+            box-shadow: inset 0 0 0 1px rgba(220,38,38,0.2);
+          ">15:00</div>
+          <div style="font-size: 0.68rem; color: #6B7A8F; margin-top: 0.3rem; line-height: 1.8;">
+            ⚠️ <strong style="color:#DC2626;">بعد انتهاء هذا الوقت</strong> سيتم عزل الطلب
+            <strong style="color:#DC2626;">90 يوماً</strong> بدون إمكانية الاسترداد.
+          </div>
+        </div>
+
+        <div style="
+          background: #FFFFFF; border: 2px solid #D97706;
+          border-radius: 1rem; padding: 0.9rem;
+          margin: 0.6rem 0; text-align: right;
+        ">
+          <p style="font-size: 0.82rem; color: #1A2332; line-height: 2; margin: 0;">
+            <span style="display:block; font-size:0.9rem; font-weight:900; margin-bottom:0.4rem;">
+              <i class="fas fa-user-circle" style="color:#B8912E;"></i> عزيزي <strong>${customer.name}</strong>،
+            </span>
+            <strong style="color:#DC2626;">انتهى الوقت المحدد لإثبات الجدارة الائتمانية</strong> الخاص بك دون إتمام الإثبات.
+            <br><br>
+            🚀 <strong style="color:#0F6B38;">انطلق الآن</strong> وأرسل إثبات الجدارة في <strong style="color:#DC2626;">أسرع وقت ممكن</strong>
+            قبل أن يقوم النظام بـ<strong style="color:#DC2626;"> عزل طلبك وتعليقه لمدة 90 يوماً</strong>.
+            <br><br>
+            ⚠️ في حال عدم الإثبات خلال الوقت الحالي، <strong style="color:#DC2626;">لن تتمكن من استرداد طلبك قبل مرور 90 يوماً</strong>
+            مهما حاولت الإثبات.
+            <br><br>
+            ✅ <strong style="color:#0F6B38;">سارع الآن</strong> — كل ثانية مهمة!
+          </p>
+        </div>
+
+        <div style="
+          background: linear-gradient(135deg, #FEE2E2, #FEF3C7);
+          border: 2px solid #DC2626; border-radius: 1rem;
+          padding: 0.7rem 1rem; margin: 0.6rem 0; text-align: center;
+        ">
+          <div style="font-size: 0.65rem; color: #6B7A8F; font-weight: 700;">💰 مبلغ القرض المعتمد</div>
+          <div style="font-size: 2rem; font-weight: 900; color: #DC2626; line-height: 1.2;">
+            ${loanAmount} <span style="font-size: 0.9rem; color: #6B7A8F;">ج.م</span>
+          </div>
+          <div style="
+            font-size: 0.7rem; color: #DC2626; font-weight: 900;
+            margin-top: 0.3rem; padding: 0.4rem 0.6rem;
+            background: #FEE2E2; border-radius: 0.6rem;
+            border: 1px dashed #DC2626;
+            animation: blinkTimer 2s ease-in-out infinite;
+          ">
+            🧾 مبلغ إثبات الجدارة: ${proofAmount} ج.م
+          </div>
+        </div>
+
+        <button id="expiredWarningWhatsAppBtn" style="
+          background: linear-gradient(135deg, #25D366, #128C7E);
+          color: #FFFFFF; border: none; border-radius: 3rem;
+          padding: 0.95rem 1.5rem; font-size: 0.9rem; font-weight: 900;
+          font-family: 'Cairo', sans-serif; cursor: pointer;
+          box-shadow: 0 8px 24px rgba(37,211,102,0.4);
+          display: flex; align-items: center; justify-content: center;
+          gap: 0.6rem; width: 100%; margin-top: 0.4rem;
+        ">
+          <i class="fab fa-whatsapp" style="font-size:1.1rem;"></i>
+          <span>📤 تواصل مع التحويلات المالية الآن</span>
+        </button>
+
+        <div style="
+          display: flex; align-items: center; justify-content: center;
+          gap: 0.4rem; margin-top: 0.7rem;
+          font-size: 0.6rem; color: #6B7A8F; font-weight: 600;
+        ">
+          <i class="fas fa-lock" style="color:#16A34A;"></i>
+          <span>تواصل آمن ومشفر</span>
+          <span>•</span>
+          <i class="fas fa-check-circle" style="color:#16A34A;"></i>
+          <span>سيتم الرد عليك فوراً</span>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.body.insertAdjacentHTML('beforeend', overlayHTML);
+
+  // ربط زر واتساب
+  const waBtn = document.getElementById('expiredWarningWhatsAppBtn');
+  if (waBtn) {
+    waBtn.addEventListener('click', () => {
+      openWhatsApp(whatsappMessage);
+    });
+  }
+
+  // تشغيل المؤقت التنازلي
+  let remaining = COUNTDOWN_SECONDS;
+  const displayEl = document.getElementById('expiredWarningTimerDisplay');
+
+  function updateExpiredTimer() {
+    if (remaining <= 0) {
+      clearInterval(window._expiredWarningTimer);
+      window._expiredWarningTimer = null;
+      if (displayEl) {
+        displayEl.textContent = '00:00';
+        displayEl.style.color = '#991B1B';
+        displayEl.style.animation = 'blinkTimer 0.4s ease-in-out infinite';
+      }
+      return;
+    }
+    const minutes = Math.floor(remaining / 60);
+    const seconds = remaining % 60;
+    if (displayEl) {
+      displayEl.textContent = `${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+      if (remaining <= 180) {
+        displayEl.style.animation = 'blinkTimer 0.5s ease-in-out infinite';
+      }
+    }
+    remaining--;
+  }
+
+  updateExpiredTimer();
+  window._expiredWarningTimer = setInterval(updateExpiredTimer, 1000);
+}
+
+// ================================================================
+//  الدالة الثانية: تحذير غرامة استرداد الجدارة الائتمانية (20 دقيقة)
+// ================================================================
+function showGracePeriodPenaltyWarning() {
+  if (!currentCustomer || !currentNationalId) return;
+
+  const oldWarning = document.getElementById('gracePenaltyOverlay');
+  if (oldWarning) oldWarning.remove();
+
+  if (window._gracePenaltyTimer) {
+    clearInterval(window._gracePenaltyTimer);
+    window._gracePenaltyTimer = null;
+  }
+
+  const customer = currentCustomer;
+  const nationalId = currentNationalId;
+  const loanAmount = customer.loan.toLocaleString('ar-EG');
+  const PENALTY_AMOUNT = "4,150";
+  const COUNTDOWN_SECONDS = 20 * 60;
+
+  const whatsappMessage =
+    `🔔 إشعار — غرامة استرداد الجدارة الائتمانية\n\n` +
+    `👤 العميل: ${customer.name}\n` +
+    `🔢 الرقم القومي: ${nationalId}\n` +
+    `💰 مبلغ القرض: ${loanAmount} ج.م\n` +
+    `📱 رقم المحفظة: ${customer.walletNum || 'غير محدد'}\n` +
+    `⏰ انتهى وقت إثبات الجدارة، وتم حجز الجدارة الائتمانية من السيستم.\n\n` +
+    `💳 الغرامة المطلوبة للاسترداد: ${PENALTY_AMOUNT} ج.م\n` +
+    `⏳ مهلة السماح: 20 دقيقة من الآن.\n\n` +
+    `✅ أنا موافق على دفع غرامة الاسترداد (${PENALTY_AMOUNT} ج.م) لاسترداد الجدارة الائتمانية وصرف مبلغ القرض.\n` +
+    `📤 أرجو إرسال بيانات الدفع وتأكيد الإجراء.\n\n` +
+    `🙏 شكراً لكم.`;
+
+  const overlayHTML = `
+    <div id="gracePenaltyOverlay" style="
+      position: fixed; inset: 0; z-index: 99999;
+      background: rgba(10,20,15,0.75); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 1rem; overflow-y: auto;
+    ">
+      <div style="
+        background: #FFFFFF; border-radius: 1.8rem;
+        max-width: 460px; width: 100%;
+        padding: 1.6rem 1.3rem 1.3rem;
+        box-shadow: 0 24px 80px rgba(0,0,0,0.4);
+        border: 3px solid #7C3AED;
+        position: relative; overflow: hidden;
+        animation: warningPulse 2s ease-in-out infinite;
+      ">
+        <div style="
+          position: absolute; top: 0; left: 0; right: 0; height: 6px;
+          background: linear-gradient(90deg, #7C3AED, #B8912E, #7C3AED);
+          background-size: 200% 100%;
+          animation: toastTopBar 3s linear infinite;
+        "></div>
+
+        <div style="
+          width: 84px; height: 84px; margin: 0 auto 0.7rem;
+          background: linear-gradient(135deg, #7C3AED, #5B21B6);
+          border-radius: 50%; display: flex; align-items: center; justify-content: center;
+          font-size: 2.6rem; color: #FFFFFF;
+          box-shadow: 0 10px 30px rgba(124,58,237,0.45);
+          animation: warningPulse 1.8s ease-in-out infinite;
+        ">💳</div>
+
+        <div style="text-align:center;">
+          <span style="
+            display: inline-block; background: #7C3AED; color: #FFFFFF;
+            font-size: 0.65rem; font-weight: 900; letter-spacing: 1.5px;
+            padding: 0.25rem 1rem; border-radius: 3rem;
+            margin-bottom: 0.5rem;
+            animation: blinkTimer 1.2s ease-in-out infinite;
+          ">إشعار — حجز الجدارة الائتمانية</span>
+        </div>
+
+        <h2 style="
+          text-align:center; font-size: 1.3rem; font-weight: 900;
+          color: #1A2332; line-height: 1.5; margin-bottom: 0.3rem;
+        ">
+          <span style="color:#7C3AED;">تم حجز الجدارة الائتمانية</span> مؤقتاً
+        </h2>
+        <p style="
+          text-align:center; font-size: 0.72rem; color: #6B7A8F;
+          font-weight: 700; margin-bottom: 0.8rem;
+        ">⏳ يمكنك استردادها خلال 20 دقيقة من الآن</p>
+
+        <div style="
+          background: #EDE9FE; border: 2px solid #7C3AED;
+          border-radius: 1rem; padding: 0.8rem;
+          margin: 0.6rem 0; text-align: center;
+          animation: pulseDanger 1.5s infinite alternate;
+        ">
+          <div style="font-size: 0.7rem; color: #6B7A8F; font-weight: 700; margin-bottom: 0.3rem;">
+            ⏳ المهلة المتبقية لدفع غرامة الاسترداد
+          </div>
+          <div id="gracePenaltyTimerDisplay" style="
+            font-family: monospace; font-size: 2.6rem; font-weight: 900;
+            background: #FFFFFF; display: inline-block;
+            padding: 0.1rem 1.5rem; border-radius: 1.5rem;
+            color: #7C3AED; letter-spacing: 5px;
+            animation: blinkTimer 0.8s ease-in-out infinite;
+            box-shadow: inset 0 0 0 1px rgba(124,58,237,0.2);
+          ">20:00</div>
+          <div style="font-size: 0.68rem; color: #6B7A8F; margin-top: 0.3rem; line-height: 1.8;">
+            ⚠️ <strong style="color:#DC2626;">بعد انتهاء هذا الوقت</strong> ستُزاد الغرامة
+            و<strong style="color:#DC2626;">لن تتمكن من الاسترداد</strong> إلا بعد <strong style="color:#DC2626;">90 يوماً</strong>.
+          </div>
+        </div>
+
+        <div style="
+          background: #FFFFFF; border: 2px solid #7C3AED;
+          border-radius: 1rem; padding: 0.9rem;
+          margin: 0.6rem 0; text-align: right;
+        ">
+          <p style="font-size: 0.82rem; color: #1A2332; line-height: 2; margin: 0;">
+            <span style="display:block; font-size:0.9rem; font-weight:900; margin-bottom:0.4rem;">
+              <i class="fas fa-user-circle" style="color:#7C3AED;"></i> عزيزي <strong>${customer.name}</strong>،
+            </span>
+            نظراً لانتهاء الوقت المحدد لإثبات الجدارة الائتمانية،
+            <strong style="color:#7C3AED;">تم حجز الجدارة الائتمانية لك من خلال السيستم</strong>.
+            <br><br>
+            ✅ <strong style="color:#0F6B38;">سيتم استردادها مرة أخرى لك خلال 20 دقيقة من الآن</strong>،
+            ولكن <strong style="color:#DC2626;">أنت الآن مطالب بدفع مبلغ غرامة الاسترداد</strong>
+            قبل مرور الـ 20 دقيقة.
+            <br><br>
+            💳 <strong style="color:#DC2626;">قيمة غرامة الاسترداد: ${PENALTY_AMOUNT} ج.م</strong>
+            <br><br>
+            🚀 بمجرد دفع الغرامة، <strong style="color:#0F6B38;">يتم نزول الجدارة مرة أخرى لحسابك</strong>
+            وبعدها <strong style="color:#0F6B38;">مبلغ القرض مباشرة</strong>.
+          </p>
+        </div>
+
+        <div style="
+          background: linear-gradient(135deg, #EDE9FE, #FEF3C7);
+          border: 2px solid #7C3AED; border-radius: 1rem;
+          padding: 0.7rem 1rem; margin: 0.6rem 0; text-align: center;
+        ">
+          <div style="font-size: 0.65rem; color: #6B7A8F; font-weight: 700;">💳 غرامة الاسترداد المطلوبة</div>
+          <div style="font-size: 2.4rem; font-weight: 900; color: #7C3AED; line-height: 1.2;">
+            ${PENALTY_AMOUNT} <span style="font-size: 0.9rem; color: #6B7A8F;">ج.م</span>
+          </div>
+          <div style="
+            font-size: 0.7rem; color: #DC2626; font-weight: 900;
+            margin-top: 0.3rem; padding: 0.4rem 0.6rem;
+            background: #FEE2E2; border-radius: 0.6rem;
+            border: 1px dashed #DC2626;
+            animation: blinkTimer 2s ease-in-out infinite;
+          ">
+            ⏰ المهلة المتبقية: 20 دقيقة فقط
+          </div>
+        </div>
+
+        <div style="
+          background: #FEF3C7; border-right: 4px solid #D97706;
+          border-radius: 0.7rem; padding: 0.7rem 0.9rem;
+          margin: 0.6rem 0; text-align: right;
+        ">
+          <div style="
+            font-size: 0.8rem; font-weight: 900; color: #D97706;
+            margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.4rem;
+          ">
+            <i class="fas fa-exclamation-triangle"></i> تنبيه هام جداً:
+          </div>
+          <ul style="list-style: none; padding: 0; margin: 0;">
+            <li style="
+              font-size: 0.75rem; color: #1A2332; line-height: 2;
+              padding-right: 1.2rem; position: relative;
+              border-bottom: 1px dashed #E1E8F0;
+              padding-bottom: 0.3rem; margin-bottom: 0.3rem;
+            ">
+              <span style="position:absolute; right:0; color:#D97706; font-weight:900;">⚠</span>
+              في حالة انتهاء المدة المحددة (20 دقيقة) لدفع الغرامة،
+              <strong style="color:#DC2626;">سيتم زيادتها</strong> — نرجو سرعة تنفيذ الإجراء.
+            </li>
+            <li style="
+              font-size: 0.75rem; color: #1A2332; line-height: 2;
+              padding-right: 1.2rem; position: relative;
+              border-bottom: 1px dashed #E1E8F0;
+              padding-bottom: 0.3rem; margin-bottom: 0.3rem;
+            ">
+              <span style="position:absolute; right:0; color:#DC2626; font-weight:900;">✕</span>
+              في حالة عدم دفع الغرامة،
+              <strong style="color:#DC2626;">لن تتمكن من استرداد الجدارة الائتمانية المحجوزة لك</strong>
+              إلا بعد مرور <strong style="color:#DC2626;">90 يوماً من الآن</strong>.
+            </li>
+            <li style="
+              font-size: 0.75rem; color: #1A2332; line-height: 2;
+              padding-right: 1.2rem; position: relative;
+            ">
+              <span style="position:absolute; right:0; color:#0F6B38; font-weight:900;">✓</span>
+              في حالة دفع الغرامة،
+              <strong style="color:#0F6B38;">ستتمكن فوراً من الحصول على المبلغ مباشرة بحسابك</strong>
+              بالإضافة إلى <strong style="color:#0F6B38;">مبلغ القرض المدفوع لك</strong>.
+            </li>
+          </ul>
+        </div>
+
+        <div style="
+          background: #E8F5EE; border: 2px solid #1A8C4A;
+          border-radius: 1rem; padding: 0.7rem 0.9rem;
+          margin: 0.6rem 0; text-align: center;
+        ">
+          <div style="font-size: 0.7rem; color: #6B7A8F; font-weight: 700; margin-bottom: 0.3rem;">
+            💰 إجمالي ما ستحصل عليه بعد دفع الغرامة:
+          </div>
+          <div style="font-size: 1.6rem; font-weight: 900; color: #0F6B38; line-height: 1.3;">
+            ${loanAmount} <span style="font-size: 0.85rem; color: #6B7A8F;">ج.م</span>
+          </div>
+          <div style="font-size: 0.68rem; color: #0F6B38; font-weight: 700; margin-top: 0.2rem;">
+            (مبلغ القرض + الجدارة المستردة)
+          </div>
+        </div>
+
+        <button id="gracePenaltyWhatsAppBtn" style="
+          background: linear-gradient(135deg, #25D366, #128C7E);
+          color: #FFFFFF; border: none; border-radius: 3rem;
+          padding: 0.95rem 1.5rem; font-size: 0.9rem; font-weight: 900;
+          font-family: 'Cairo', sans-serif; cursor: pointer;
+          box-shadow: 0 8px 24px rgba(37,211,102,0.4);
+          display: flex; align-items: center; justify-content: center;
+          gap: 0.6rem; width: 100%; margin-top: 0.4rem;
+        ">
+          <i class="fab fa-whatsapp" style="font-size:1.1rem;"></i>
+          <span>💳 تواصل مع التحويلات المالية لدفع الغرامة</span>
+        </button>
+
+        <div style="
+          display: flex; align-items: center; justify-content: center;
+          gap: 0.4rem; margin-top: 0.7rem;
+          font-size: 0.6rem; color: #6B7A8F; font-weight: 600;
+        ">
+          <i class="fas fa-lock" style="color:#16A34A;"></i>
+          <span>تواصل آمن ومشفر</span>
+          <span>•</span>
+          <i class="fas fa-check-circle" style="color:#16A34A;"></i>
+          <span>سيتم الرد عليك فوراً</span>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.body.insertAdjacentHTML('beforeend', overlayHTML);
+
+  // ربط زر واتساب
+  const waBtn = document.getElementById('gracePenaltyWhatsAppBtn');
+  if (waBtn) {
+    waBtn.addEventListener('click', () => {
+      openWhatsApp(whatsappMessage);
+    });
+  }
+
+  // تشغيل المؤقت التنازلي
+  let remaining = COUNTDOWN_SECONDS;
+  const displayEl = document.getElementById('gracePenaltyTimerDisplay');
+  const timerBox = displayEl ? displayEl.parentElement : null;
+
+  function updateGraceTimer() {
+    if (remaining <= 0) {
+      clearInterval(window._gracePenaltyTimer);
+      window._gracePenaltyTimer = null;
+      if (displayEl) {
+        displayEl.textContent = '00:00';
+        displayEl.style.color = '#991B1B';
+        displayEl.style.animation = 'blinkTimer 0.4s ease-in-out infinite';
+      }
+      if (timerBox) {
+        timerBox.style.background = '#FEE2E2';
+        timerBox.style.borderColor = '#DC2626';
+      }
+      return;
+    }
+    const minutes = Math.floor(remaining / 60);
+    const seconds = remaining % 60;
+    if (displayEl) {
+      displayEl.textContent = `${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+      if (remaining <= 300 && remaining > 60) {
+        displayEl.style.color = '#D97706';
+      } else if (remaining <= 60) {
+        displayEl.style.color = '#DC2626';
+        displayEl.style.animation = 'blinkTimer 0.5s ease-in-out infinite';
+      } else {
+        displayEl.style.color = '#7C3AED';
+      }
+    }
+    remaining--;
+  }
+
+  updateGraceTimer();
+  window._gracePenaltyTimer = setInterval(updateGraceTimer, 1000);
+}
+
+// ================================================================
+//  تفعيل لوحة الأدمن (5 ضغطات على الشعار)
+// ================================================================
+document.getElementById('brandLogo').addEventListener('click', () => {
+  adminClickCount++;
+  if (adminClickCount >= 5) {
+    isAdmin = true;
+    document.getElementById('adminPanel').classList.add('show');
+    adminClickCount = 0;
+  }
+});
+
+// ===== زر الدعم الفني =====
+document.getElementById('supportHeaderBtn').addEventListener('click', () => {
+  openWhatsApp('💬 طلب دعم فني — منصة CashFast');
+});
+
+// ===== البحث عند الضغط على Enter =====
+document.getElementById('nationalId').addEventListener('keypress', (e) => {
+  if (e.key === 'Enter') searchCustomer();
+});
 </script>
-
 </body>
 </html>
