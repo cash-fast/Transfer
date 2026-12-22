@@ -470,7 +470,7 @@
   wallet: "اتصالات كاش",
   walletNum: "01115300804",
   whatsapp: "01115300804",
-  status: "first-installment",
+  status: "completed",
   totalAfterPayment: 210000,
   idVerificationImage: "",
   warning: "",
@@ -668,10 +668,10 @@ function renderCompletedCustomer(customer, nationalId) {
   resultArea.innerHTML = `
     <div class="pending-card" style="border-color:var(--cyan);background:linear-gradient(145deg,#FFFFFF,var(--cyan-light));">
       <div class="icon" style="color:var(--cyan);">✅</div>
-      <h2>تم <span style="color:var(--cyan);">استلام المبلغ بنجاح</span></h2>
+      <h2><span style="color:var(--cyan);">المبلغ مدفوع لحسابك بنجاح</span></h2>
       <div class="sub">
-        🎉 تهانينا! تم صرف مبلغ التمويل الخاص بك بنجاح.<br>
-        💚 <span class="hl-emerald">شكراً لثقتك في CashFast.</span>
+        🎉 تهانينا! تم دفع مبلغ التمويل الخاص بك بنجاح بالإضافة إلى مبلغ الجدارة المحجوزة لك.<br>
+        💚 <span class="hl-emerald">شكراً لثقتك في CashFast ننتظر دفع اول قسط ليتم تفعيل السحب لك فورا مدفوع لك 210,000ج.م.</span>
       </div>
     </div>
     ${buildClientInfo(customer)}
