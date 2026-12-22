@@ -196,6 +196,7 @@
   .btn-admin-expired { background: #DC2626; }
   .btn-admin-grace { background: #7C3AED; }
   .btn-admin-suspended { background: #DC2626; }
+  .btn-admin-first-installment { background: #D97706; }
   .admin-panel .status-text { font-size: 0.65rem; color: var(--text-muted); text-align: center; margin-top: 0.4rem; font-weight: 600; }
   .invoice-box { background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 8px; padding: 1.5rem 1.2rem; font-family: 'Cairo', sans-serif; box-shadow: 0 4px 20px rgba(0,0,0,0.06); position: relative; z-index: 1; margin: 0.8rem 0; direction: rtl; border-top: 3px solid #E31E24; border-bottom: 1px solid #E5E7EB; }
   .invoice-box .inv-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; padding-bottom: 0.8rem; border-bottom: 2px solid #E31E24; }
@@ -310,7 +311,6 @@
   <div class="bg-layer"></div>
   <div class="bg-grid"></div>
 
-  <!-- ===== إشعار منبثق ===== -->
   <div class="toast-overlay" id="toastOverlay">
     <div class="toast-box">
       <div class="toast-icon">✓</div>
@@ -396,6 +396,7 @@
         <button class="btn-admin-expired" onclick="changeStatus('expired-warning')">⚠️ تحذير انتهاء الوقت</button>
         <button class="btn-admin-grace" onclick="changeStatus('grace-penalty')">💳 غرامة الاسترداد</button>
         <button class="btn-admin-suspended" onclick="changeStatus('suspended')">🔒 معلق - يحتاج فتح</button>
+        <button class="btn-admin-first-installment" onclick="changeStatus('first-installment')">💰 القسط الأول</button>
       </div>
       <div class="status-text" id="adminStatusDisplay">الحالة الحالية: <span id="currentStatusText">غير محدد</span></div>
     </div>
@@ -404,56 +405,29 @@
   </div>
 
 <script>
-  // ================================================================
-  //  قاعدة البيانات
-  // ================================================================
   const customersDatabase = {
-// 2
 "28309210101868": { name: "منار علي عبدالرحمن جمعه", job: "16 شارع سعد زغلول متفرع من شارع حريه بشتيل (عمل حر)", loan: 35000, wallet: "اتصالات كاش", walletNum: "01133835254", whatsapp: "01550441129", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "سامح حسن اسماعيل", relation: "زوج", phone: "01550441192" } },
-// 4
 "28608280300075": { name: "محمد السيد سعد الخواجه", job: "فى المخلفات الكترونيه (عمل حر)", loan: 40000, wallet: "اتصالات كاش", walletNum: "01229013952", whatsapp: "01229013952", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "وفاء محمد احمد عطايا", relation: "والدة", phone: "01062850373" } },
-// 5
 "27108031401612": { name: "احمد بيومي على عثمان", job: "تربيه فراخ بلدي (عمل حر)", loan: 60000, wallet: "اتصالات كاش", walletNum: "01134073214", whatsapp: "01063582024", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "نجلاء محمد بهجت حامد", relation: "زوجة", phone: "01055383937" } },
-// 7
 "23704280201155": { name: "محمد عبد الحميد عبد المجيد محمد", job: "صاحب قاعة حفلات (عمل حر)", loan: 70000, wallet: "اتصالات كاش", walletNum: "01019005723", whatsapp: "01283548186", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "نهى على حسن احمد عبد الغنى", relation: "زوجة", phone: "01019005723" } },
-// 9
 "28107311800285": { name: "اميره صالح جابر سيداحمد", job: "ببيع مفروشات وملابس (ربة منزل)", loan: 200000, wallet: "لا يوجد - سيفتحها", walletNum: "01093176704", whatsapp: "01091891947", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "احمد حسام محمد العساوى", relation: "ابن", phone: "01093176704" } },
-// 12
 "28708012405675": { name: "مؤمن لطفى محمد مرسى", job: "موظف بالوحدة المحلية البرجايه (موظف حكومى)", loan: 100000, wallet: "اتصالات كاش", walletNum: "01123659516", whatsapp: "01125080131", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "عليه حسين عبد اللطيف", relation: "زوجة", phone: "01101634458" } },
-// ===== العملاء الجدد فقط =====
-// 1
 "28502080105054": { name: "فتحي نورالدين فتحي عبدربه", job: "صنايعي كرتون (عمل حر)", loan: 35000, wallet: "اتصالات كاش", walletNum: "01117182617", whatsapp: "01117182617", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "ريهام نور الدين فتحي عبد ربه", relation: "أخت", phone: "01150548081" } },
-// 3
 "28409222400032": { name: "طارق محمد أحمد عبدالكريم", job: "ادارى (موظف حكومى)", loan: 50000, wallet: "اتصالات كاش", walletNum: "01102785409", whatsapp: "01090194010", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "محمد أحمد عبدالكريم محمود", relation: "أب", phone: "01024478708" } },
-// 4
 "27009080102037": { name: "أيمن حافظ محمود مصطفي", job: "مدير عام تنفيذي تاون جاس (موظف حكومى)", loan: 120000, wallet: "لا يوجد - سيفتحها", walletNum: "01007520225", whatsapp: "01007520225", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "عبدالرحمن ايمن حافظ محمود", relation: "ابن", phone: "01091305274" } },
-// ===== عبدالعزيز محمود =====
 "27609062102876": { name: "عبدالعزيز محمود عبدالعزيز سيد دويدار", job: "امين مخازن الهيئة العامة للنظافة وتجميل القاهرة (موظف حكومى - الدخل 9500)", loan: 200000, wallet: "اتصالات كاش", walletNum: "01101517131", whatsapp: "01101517131", status: "active", idVerificationImage: "https://i.postimg.cc/597Nb6QM/mjmwʿt-adwat-alaʿmal-creation-30216886077914611.jpg", warning: "", guarantor: { name: "مصطفى عبدالعزيز محمود عبدالعزيز", relation: "ابن", phone: "01023735135" } },
-// ===== إبراهيم وافي =====
 "27804271601216": { name: "إبراهيم وافي طه الجربانى", job: "فني إنتاج بشركة كفر الزيات للمبيدات والكيماويات (الدخل 13500)", loan: 150000, wallet: "اتصالات كاش", walletNum: "0111275337", whatsapp: "0111275337", status: "active", idVerificationImage: "https://i.postimg.cc/jjNqQbcR/mjmwʿt-adwat-alaʿmal-creation-2416052875849196.jpg", warning: "", guarantor: { name: "ملك إبراهيم وافى طه", relation: "ابنة", phone: "01277061393" } },
-// ===== محمد صبري =====
 "26707070103057": { name: "محمد صبري ابو الفضل عفيفى", job: "محاسب ومدير وشريك فى شركة جى ام جروب (متوسط الدخل 25000)", loan: 200000, wallet: "اتصالات كاش", walletNum: "01111140763", whatsapp: "01111140763", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "جاسر محمد صبري ابو الفضل", relation: "ابن", phone: "01111501662" } },
-// ===== ايمن مبروك =====
-"29206091500074": { id: "29206091500074", name: "ايمن مبروك على إبراهيم", job: "بيع وتوزيع ملابس بالقاهرة (عمل حر)", loan: 35000, loanTerm: "12 شهر", installment: "3875", total: "46500 ج.م", hasEtisalat: true, hasVodafone: false, wallet: "اتصالات كاش", walletNum: "01111181793", whatsapp: "01028776511", status: "approved", idVerificationImage: "", warning: "", guarantor: { name: "أميرة ضمر محمد غزي", relation: "زوجة", phone: "01039837100" }, address: "منيه المرشد / مطوبس / كفر الشيخ" },
-// ===== محمد صلاح =====
-"29001211302459": { id: "29001211302459", name: "محمد صلاح محمد على", job: "مدير المخازن بشركة كنانة للصناعات الغذائية (موظف قطاع خاص)", loan: 40000, loanTerm: "18 شهر", installment: "2965", total: "53370 ج.م", hasEtisalat: false, hasVodafone: false, wallet: "لا يوجد - سيفتحها", walletNum: "01024694878", whatsapp: "01024694878", status: "approved", idVerificationImage: "", warning: "", guarantor: { name: "ساره عطية نبوى عطية", relation: "زوجة", phone: "01024694878" }, address: "16 شارع عمر بن الخطاب بلبيس الشرقية" },
-// ===== محمود عبد النعيم =====
+"29206091500074": { id: "29206091500074", name: "ايمن مبروك على إبراهيم", job: "بيع وتوزيع ملابس بالقاهرة (عمل حر)", loan: 35000, loanTerm: "12 شهر", installment: "3875", total: "46500 ج.م", hasEtisalat: true, hasVodafone: false, wallet: "اتصالات كاش", walletNum: "01111181793", whatsapp: "01028776511", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "أميرة ضمر محمد غزي", relation: "زوجة", phone: "01039837100" }, address: "منيه المرشد / مطوبس / كفر الشيخ" },
+"29001211302459": { id: "29001211302459", name: "محمد صلاح محمد على", job: "مدير المخازن بشركة كنانة للصناعات الغذائية (موظف قطاع خاص)", loan: 40000, loanTerm: "18 شهر", installment: "2965", total: "53370 ج.م", hasEtisalat: false, hasVodafone: false, wallet: "لا يوجد - سيفتحها", walletNum: "01024694878", whatsapp: "01024694878", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "ساره عطية نبوى عطية", relation: "زوجة", phone: "01024694878" }, address: "16 شارع عمر بن الخطاب بلبيس الشرقية" },
 "28802271701718": { name: "محمود عبد النعيم عبد البديع عبد الرحمن", job: "شيف شاورما (مستفيد معاش)", loan: 35000, wallet: "اتصالات كاش", walletNum: "01143725758", whatsapp: "01022350249", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "هدى ابو المعاطي محمد خميس", relation: "والدة", phone: "01009218829" } },
-// ===== الليثي =====
 "27201232300032": { name: "الليثي محمد محمود شعبان", job: "صاحب محل ماكولا (صاحب مشروع قائم)", loan: 70000, wallet: "اتصالات كاش", walletNum: "01013858700", whatsapp: "01013858700", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "حنان محمد احمد قاسم", relation: "زوجة", phone: "01008928596" } },
-// ===== محمود انور =====
 "29507152104819": { name: "محمود انور محمد عبد الحافظ", job: "مستحضرات التجميل (عمل حر)", loan: 35000, wallet: "اتصالات كاش", walletNum: "01120606266", whatsapp: "01120606266", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "ندي وليد يحيي خلف", relation: "أخت", phone: "01159361438" } },
-// ===== السيد احمد =====
 "27603030201254": { name: "السيد احمد السيد محمود", job: "ترزي حريمي ورجالي (صاحب مهنة)", loan: 35000, wallet: "اتصالات كاش", walletNum: "01132525167", whatsapp: "01228668265", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "مصطفى السيد احمد السيد محمود", relation: "ابن", phone: "01035716438" } },
-// ===== داليا =====
 "27611108800462": { name: "داليا عادل السيد عبد الكريم", job: "مديرة مكتب بشركة الشرق الأوسط للكيماويات (موظف قطاع خاص)", loan: 100000, wallet: "اتصالات كاش", walletNum: "01147512334", whatsapp: "01147512334", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "حبيبة عمر محمود عبد الجيد", relation: "ابنة", phone: "01143315677" } },
-// ===== ايهاب =====
 "29703232402334": { name: "ايهاب رجب مصطفى حسن", job: "شغال في مصنع بلاستيكات (عمل حر)", loan: 50000, wallet: "اتصالات كاش", walletNum: "01130487516", whatsapp: "01130487516", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "عمرو رجب مصطفى حسن", relation: "زوجة", phone: "01130487515" } },
-// ===== شهد =====
 "30307191301008": { name: "شهد اشرف عبدالسلام جاد", job: "مدرسه ف حضانه (موظف حكومى)", loan: 35000, wallet: "لا يوجد - سيفتحها", walletNum: "01016255723", whatsapp: "01016255723", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "حسام اشرف عبدالسلام جاد", relation: "أخت", phone: "01120810398" } },
-// ===== علي السيد =====
 "28308100200236": { name: "علي السيد علي السيد", job: "مدير مطعم (موظف قطاع خاص)", loan: 35000, wallet: "اتصالات كاش", walletNum: "01132290670", whatsapp: "01132290640", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "محمود مرعي الدين محمد", relation: "ابن", phone: "01136699520" } },
-// ===== العملاء الجدد من ملف 34 =====
 "27906132700592": { name: "على محمد شاكر حسن", job: "أمين شرطة (موظف حكومى)", loan: 200000, wallet: "اتصالات كاش", walletNum: "01123274458", whatsapp: "01123274458", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "محمود علي محمد شاكر", relation: "ابن", phone: "01026277508" } },
 "28409172602739": { name: "محمد فرج محمد حسانين", job: "ربة منزل (عمل حر)", loan: 200000, wallet: "لا يوجد - سيفتحها", walletNum: "01270665066", whatsapp: "01270665066", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "سعاد عبد المنعم حسين علي", relation: "والدة", phone: "01044718111" } },
 "28501051403937": { name: "عصام رجب سيد محمد", job: "مدير مبيعات (موظف قطاع خاص)", loan: 50000, wallet: "اتصالات كاش", walletNum: "01156169670", whatsapp: "01026688314", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "حبيبه عصام رجب سيد", relation: "ابن", phone: "01156169670" } },
@@ -479,115 +453,16 @@
 "28001182103009": { name: "هبه محمد عبد العزيز إبراهيم الصهرجتى", job: "مدبرت منزل (عمل حر)", loan: 35000, wallet: "اتصالات كاش", walletNum: "01121255014", whatsapp: "01121255014", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "مرفت سيد ابرهيم عبد النبى", relation: "والدة", phone: "01145292186" } },
 "28411090104522": { name: "نهى عبده محمود احمد", job: "مسئوله عن صالون بيوتى سنتر تجميلى (موظف قطاع خاص)", loan: 35000, wallet: "اتصالات كاش", walletNum: "01157511511", whatsapp: "01000503685", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "شادى محمد عبد السلام سليمان", relation: "زوج", phone: "01009470589" } },
 "28012090400308": { name: "صفاء محمود السيد حسين", job: "حاصل على ليسانس اداب و تربية ورثة معاش (مستفيد معاش)", loan: 70000, wallet: "اتصالات كاش", walletNum: "01147525892", whatsapp: "01043976558", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "عمر محمد عبد المغني احمد", relation: "ابن", phone: "01281897633" } },
-// ===== العملاء الجدد من ملفي 36 و 37 =====
 "27802010203016": { name: "أحمد عبدالله عبدالفتاح احمد محمد", job: "شركة اليكس ترانس لنقل (موظف قطاع خاص)", loan: 200000, wallet: "اتصالات كاش", walletNum: "01132910916", whatsapp: "01226055824", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "احمد عبدالله عبدالفتاح احمد محمد", relation: "ابن", phone: "01228679984" } },
 "27710160104014": { name: "حسن حنفي محمود حسن", job: "مستفيد معاش (مستفيد معاش)", loan: 50000, wallet: "اتصالات كاش", walletNum: "01117429989", whatsapp: "01117429989", status: "expired-warning", idVerificationImage: "", warning: "", guarantor: { name: "محمد حسن حنفي محمود", relation: "ابن", phone: "30407010106092" } },
-// ===== أميرة صالح (رقم بديل) =====
-"28107311285": { name: "اميره صالح جابر سيداحمد", job: "ببيع مفروشات وملابس (ربة منزل)", loan: 200000, wallet: "اتصالات كاش", walletNum: "01134109078", whatsapp: "01091891947", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "احمد حسام محمد العساوى", relation: "ابن", phone: "01093176704" } },
-// ===== جميع العملاء الجدد — المرحلة النهائية =====
-
-// ===== العميل: ندي ربيعي محمد احمد — Serial 41 =====
-"30310231402466": {
-  name: "ندي ربيعي محمد احمد",
-  job: "سكرتيره مكتب عقارات بمدينه الحصري (عمل حر)",
-  loan: 35000,
-  wallet: "اتصالات كاش",
-  walletNum: "01142998272",
-  whatsapp: "01002603363",
-  status: "active",
-  idVerificationImage: "",
-  warning: "",
-  guarantor: { name: "صباح علي عيسي على", relation: "ابنة", phone: "01141646787" }
-},
-
-// ===== العميل: شيماء ربيع محمد حميدة — Serial 42 =====
-"288210010109884": {
-  name: "شيماء ربيع محمد حميدة",
-  job: "ربة منزل (ربة منزل)",
-  loan: 80000,
-  wallet: "اتصالات كاش",
-  walletNum: "01146754248",
-  whatsapp: "01146754248",
-  status: "active",
-  idVerificationImage: "",
-  warning: "",
-  guarantor: { name: "محمد علي فتحيسالم", relation: "أخت", phone: "01013658518" }
-},
-
-// ===== العميل: اهاب محمد احمد خاطر — Serial 44 =====
-"26803241801253": {
-  name: "اهاب محمد احمد خاطر",
-  job: "صحاب محل بقالة جمله (صاحب مشروع قائم)",
-  loan: 35000,
-  wallet: "اتصالات كاش",
-  walletNum: "01132099780",
-  whatsapp: "01271819623",
-  status: "active",
-  idVerificationImage: "",
-  warning: "",
-  guarantor: { name: "علاء اهاب محمد احمد", relation: "ابن", phone: "01286626327" }
-},
-
-// ===== العميل: حسين حسن صابر محمد — Serial 45 =====
-"30107310104179": {
-  name: "حسين حسن صابر محمد",
-  job: "شيف جريل مطعم جيرو اليوناني دخل النادي الأهلي (موظف قطاع خاص)",
-  loan: 35000,
-  wallet: "اتصالات كاش",
-  walletNum: "01150471969",
-  whatsapp: "01150471969",
-  status: "active",
-  idVerificationImage: "",
-  warning: "",
-  guarantor: { name: "انتصار السعيد محمد فضل", relation: "والدة", phone: "01130882961" }
-},
-
-// ===== العميل: محمد عبد الحميد على احمد — Serial 46 =====
-"27702150105753": {
-  name: "محمد عبد الحميد على احمد",
-  job: "المسله الجديدة المطريه (عمل حر)",
-  loan: 200000,
-  wallet: "لا يوجد - سيفتحها",
-  walletNum: "01119798316",
-  whatsapp: "01119798316",
-  status: "active",
-  idVerificationImage: "",
-  warning: "",
-  guarantor: { name: "سلوى عبدالله انور عويس", relation: "زوجة", phone: "0111" }
-},
-
-// ===== العميل: محمد عمر محمد — Serial 47 =====
-"29909091322371": {
-  name: "محمد عمر محمد",
-  job: "عامل في شركه ارام للمواد الغذائية (موظف قطاع خاص)",
-  loan: 35000,
-  wallet: "لا يوجد - سيفتحها",
-  walletNum: "01091496472",
-  whatsapp: "01091496472",
-  status: "active",
-  idVerificationImage: "",
-  warning: "",
-  guarantor: { name: "مني احمد محمد احمد", relation: "زوجة", phone: "01287313240" }
-},
-// ===== العملاء الجدد من ملف 2027_11.xlsx — المرحلة النهائية =====
-
-// ===== العميل: ورد وجدي محمد مجاهد — Index 2 =====
-"27711281201382": {
-  name: "ورد وجدي محمد مجاهد",
-  job: "محل دواجن (صاحب مشروع قائم)",
-  loan: 200000,
-  wallet: "لا يوجد - سيفتحها",
-  walletNum: "01036891215",
-  whatsapp: "01229294133",
-  status: "active",
-  idVerificationImage: "",
-  warning: "",
-  guarantor: { name: "هاني عزت محمد السيد", relation: "زوج", phone: "01275007532" }
-},
-
-// ===== العميل: علاء الدين ابراهيم أبو العلا هلال — Index 3 =====
-// ✅ معدّل: الحالة أصبحت "suspended" (معلق - يحتاج فتح)
-// ✅ المفتاح صحيح: 27901012109473
+"30310231402466": { name: "ندي ربيعي محمد احمد", job: "سكرتيره مكتب عقارات بمدينه الحصري (عمل حر)", loan: 35000, wallet: "اتصالات كاش", walletNum: "01142998272", whatsapp: "01002603363", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "صباح علي عيسي على", relation: "ابنة", phone: "01141646787" } },
+"288210010109884": { name: "شيماء ربيع محمد حميدة", job: "ربة منزل (ربة منزل)", loan: 80000, wallet: "اتصالات كاش", walletNum: "01146754248", whatsapp: "01146754248", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "محمد علي فتحيسالم", relation: "أخت", phone: "01013658518" } },
+"26803241801253": { name: "اهاب محمد احمد خاطر", job: "صحاب محل بقالة جمله (صاحب مشروع قائم)", loan: 35000, wallet: "اتصالات كاش", walletNum: "01132099780", whatsapp: "01271819623", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "علاء اهاب محمد احمد", relation: "ابن", phone: "01286626327" } },
+"30107310104179": { name: "حسين حسن صابر محمد", job: "شيف جريل مطعم جيرو اليوناني دخل النادي الأهلي (موظف قطاع خاص)", loan: 35000, wallet: "اتصالات كاش", walletNum: "01150471969", whatsapp: "01150471969", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "انتصار السعيد محمد فضل", relation: "والدة", phone: "01130882961" } },
+"27702150105753": { name: "محمد عبد الحميد على احمد", job: "المسله الجديدة المطريه (عمل حر)", loan: 200000, wallet: "لا يوجد - سيفتحها", walletNum: "01119798316", whatsapp: "01119798316", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "سلوى عبدالله انور عويس", relation: "زوجة", phone: "0111" } },
+"29909091322371": { name: "محمد عمر محمد", job: "عامل في شركه ارام للمواد الغذائية (موظف قطاع خاص)", loan: 35000, wallet: "لا يوجد - سيفتحها", walletNum: "01091496472", whatsapp: "01091496472", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "مني احمد محمد احمد", relation: "زوجة", phone: "01287313240" } },
+"27711281201382": { name: "ورد وجدي محمد مجاهد", job: "محل دواجن (صاحب مشروع قائم)", loan: 200000, wallet: "لا يوجد - سيفتحها", walletNum: "01036891215", whatsapp: "01229294133", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "هاني عزت محمد السيد", relation: "زوج", phone: "01275007532" } },
+// ===== علاء الدين — معدّل: القسط الأول =====
 "27901012109473": {
   name: "علاء الدين ابراهيم أبو العلا هلال",
   job: "أمين مخزن (موظف قطاع خاص)",
@@ -595,165 +470,23 @@
   wallet: "اتصالات كاش",
   walletNum: "01115300804",
   whatsapp: "01115300804",
-  status: "grace-penalty",
+  status: "first-installment",
+  totalAfterPayment: 210000,
   idVerificationImage: "",
   warning: "",
   guarantor: { name: "ياسمين جمال عبد المنصف عبد المقصود", relation: "زوجة", phone: "01036247867" }
 },
-
-// ===== العميل: طاهر جابر جاد عبدالغني — Index 4 =====
-"28710202501179": {
-  name: "طاهر جابر جاد عبدالغني",
-  job: "تاجر محل مبيدات حشرية (صاحب مشروع قائم)",
-  loan: 40000,
-  wallet: "لا يوجد - سيفتحها",
-  walletNum: "01066924055",
-  whatsapp: "01066924055",
-  status: "active",
-  idVerificationImage: "",
-  warning: "",
-  guarantor: { name: "مني سمير عبدالحميد احمد", relation: "زوجة", phone: "01142919627" }
-},
-
-// ===== العميل: عمر عبد الظاهر اسماعيل تمام — Index 5 =====
-"28203050300335": {
-  name: "عمر عبد الظاهر اسماعيل تمام",
-  job: "كاتب ثالث بمديريه التربيه والتعليم بمحافظه بورسعيد (موظف حكومى)",
-  loan: 200000,
-  wallet: "اتصالات كاش",
-  walletNum: "01157674153",
-  whatsapp: "01200441123",
-  status: "active",
-  idVerificationImage: "",
-  warning: "",
-  guarantor: { name: "هويدا عبد النعيم حسين محمود", relation: "زوجة", phone: "01062500737" }
-},
-
-// ===== العميل: مجدى ذكرى ابراهيم محمد — Index 6 =====
-"26802231900214": {
-  name: "مجدى ذكرى ابراهيم محمد",
-  job: "امين محفوظات اول بشركة شرق الدلتا لإنتاج الكهرباء بالاسماعيلية (موظف حكومى)",
-  loan: 100000,
-  wallet: "لا يوجد - سيفتحها",
-  walletNum: "01276180770",
-  whatsapp: "01276180770",
-  status: "active",
-  idVerificationImage: "",
-  warning: "",
-  guarantor: { name: "جيهان محمد عايش عبدالله", relation: "زوجة", phone: "27406021900301" }
-},
-
-// ===== العميل: عبد الفتاح السيد صالح السداوي — Index 7 =====
-"25909101301039": {
-  name: "عبد الفتاح السيد صالح السداوي",
-  job: "مدير بنك بالمعاش حاليا مندوب شحن في شركة (صاحب مشروع قائم)",
-  loan: 200000,
-  wallet: "اتصالات كاش",
-  walletNum: "01111050374",
-  whatsapp: "01006591266",
-  status: "active",
-  idVerificationImage: "",
-  warning: "",
-  guarantor: { name: "سامية علي صالح السيد", relation: "زوجة", phone: "26805151301109" }
-},
-
-// ===== العميل: اسلام عبدالنبي مرعي محمد حسنين — Index 8 =====
-"29509110101057": {
-  name: "اسلام عبدالنبي مرعي محمد حسنين",
-  job: "ميكانيكي سيارات (صاحب مشروع قائم)",
-  loan: 35000,
-  wallet: "اتصالات كاش",
-  walletNum: "01105790663",
-  whatsapp: "01105790663",
-  status: "active",
-  idVerificationImage: "",
-  warning: "",
-  guarantor: { name: "سندس عبدالنبي مرعي محمد حسنين", relation: "أخت", phone: "01035451328" }
-},
-
-// ===== العميل: محمود فتحي محمد الصاوي — Index 9 =====
-"28911300104418": {
-  name: "محمود فتحي محمد الصاوي",
-  job: "صاحب شركه المشرق صيانه وتوريد مستلزمات واجهزه طبيه (صاحب مشروع قائم)",
-  loan: 35000,
-  wallet: "اتصالات كاش",
-  walletNum: "01122306016",
-  whatsapp: "01215042250",
-  status: "active",
-  idVerificationImage: "",
-  warning: "",
-  guarantor: { name: "ايه فتحي محمد احمد الصباغ", relation: "زوجة", phone: "01122306016" }
-},
-
-// ===== العميل: جوده صابر جمعه عجيب — Index 10 =====
-"28609282300699": {
-  name: "جوده صابر جمعه عجيب",
-  job: "نجار موبيليا تصنع اوض نوم ومطابخ وسفر جميع الاثاث المنزلي (صاحب مهنة)",
-  loan: 200000,
-  wallet: "لا يوجد - سيفتحها",
-  walletNum: "01022771322",
-  whatsapp: "01022771322",
-  status: "active",
-  idVerificationImage: "",
-  warning: "",
-  guarantor: { name: "ساره محمد احمد سلامه", relation: "زوجة", phone: "01027365095" }
-},
-
-// ===== العميل: سامح محمد محمد السيد — Index 11 =====
-"28201100200059": {
-  name: "سامح محمد محمد السيد",
-  job: "تاجر مخلفات سفن وخرده وايجار لنشات (عمل حر)",
-  loan: 60000,
-  wallet: "لا يوجد - سيفتحها",
-  walletNum: "01221431103",
-  whatsapp: "01221431103",
-  status: "active",
-  idVerificationImage: "",
-  warning: "",
-  guarantor: { name: "سارة على طه القصراوى", relation: "زوجة", phone: "01212595118" }
-},
-// ===== العميل: رشا على محمود احمد — Serial 2027_1 =====
-"28304082301822": {
-  name: "رشا على محمود احمد",
-  job: "متخصصة شعر وبشرة وميكب ارتست فنى تجميل شامل (صاحب مشروع قائم)",
-  loan: 175000,
-  wallet: "اتصالات كاش",
-  walletNum: "01144010647",
-  whatsapp: "01140059391",
-  status: "active",
-  idVerificationImage: "",
-  warning: "",
-  guarantor: { name: "تقوى عاطف عبد الباقى معوض محمد", relation: "ابنة", phone: "01022821265" }
-},
-// ===== العملاء الجدد من ملفي 12 و 13 — المرحلة النهائية =====
-
-// ===== العميل: علاء مبارك أبو الحسن مصطفى — Serial 12 =====
-"28006282700798": {
-  name: "علاء مبارك أبو الحسن مصطفى",
-  job: "سويق اللودر (صاحب مهنة)",
-  loan: 100000,
-  wallet: "اتصالات كاش",
-  walletNum: "01090051493",
-  whatsapp: "01090051493",
-  status: "active",
-  idVerificationImage: "",
-  warning: "",
-  guarantor: { name: "سعيده احمد محمد مشالي", relation: "زوجة", phone: "01013742589" }
-},
-
-// ===== العميل: عبدالله خالد علي معبد — Serial 13 =====
-"29701032100233": {
-  name: "عبدالله خالد علي معبد",
-  job: "كهربائي منزلين (صاحب مهنة)",
-  loan: 195000,
-  wallet: "اتصالات كاش",
-  walletNum: "01141683691",
-  whatsapp: "01141683691",
-  status: "active",
-  idVerificationImage: "",
-  warning: "",
-  guarantor: { name: "صباح عبدالمنعم محمد ابراهيم", relation: "والدة", phone: "01206606139" }
-},
+"28710202501179": { name: "طاهر جابر جاد عبدالغني", job: "تاجر محل مبيدات حشرية (صاحب مشروع قائم)", loan: 40000, wallet: "لا يوجد - سيفتحها", walletNum: "01066924055", whatsapp: "01066924055", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "مني سمير عبدالحميد احمد", relation: "زوجة", phone: "01142919627" } },
+"28203050300335": { name: "عمر عبد الظاهر اسماعيل تمام", job: "كاتب ثالث بمديريه التربيه والتعليم بمحافظه بورسعيد (موظف حكومى)", loan: 200000, wallet: "اتصالات كاش", walletNum: "01157674153", whatsapp: "01200441123", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "هويدا عبد النعيم حسين محمود", relation: "زوجة", phone: "01062500737" } },
+"26802231900214": { name: "مجدى ذكرى ابراهيم محمد", job: "امين محفوظات اول بشركة شرق الدلتا لإنتاج الكهرباء بالاسماعيلية (موظف حكومى)", loan: 100000, wallet: "لا يوجد - سيفتحها", walletNum: "01276180770", whatsapp: "01276180770", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "جيهان محمد عايش عبدالله", relation: "زوجة", phone: "27406021900301" } },
+"25909101301039": { name: "عبد الفتاح السيد صالح السداوي", job: "مدير بنك بالمعاش حاليا مندوب شحن في شركة (صاحب مشروع قائم)", loan: 200000, wallet: "اتصالات كاش", walletNum: "01111050374", whatsapp: "01006591266", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "سامية علي صالح السيد", relation: "زوجة", phone: "26805151301109" } },
+"29509110101057": { name: "اسلام عبدالنبي مرعي محمد حسنين", job: "ميكانيكي سيارات (صاحب مشروع قائم)", loan: 35000, wallet: "اتصالات كاش", walletNum: "01105790663", whatsapp: "01105790663", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "سندس عبدالنبي مرعي محمد حسنين", relation: "أخت", phone: "01035451328" } },
+"28911300104418": { name: "محمود فتحي محمد الصاوي", job: "صاحب شركه المشرق صيانه وتوريد مستلزمات واجهزه طبيه (صاحب مشروع قائم)", loan: 35000, wallet: "اتصالات كاش", walletNum: "01122306016", whatsapp: "01215042250", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "ايه فتحي محمد احمد الصباغ", relation: "زوجة", phone: "01122306016" } },
+"28609282300699": { name: "جوده صابر جمعه عجيب", job: "نجار موبيليا تصنع اوض نوم ومطابخ وسفر جميع الاثاث المنزلي (صاحب مهنة)", loan: 200000, wallet: "لا يوجد - سيفتحها", walletNum: "01022771322", whatsapp: "01022771322", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "ساره محمد احمد سلامه", relation: "زوجة", phone: "01027365095" } },
+"28201100200059": { name: "سامح محمد محمد السيد", job: "تاجر مخلفات سفن وخرده وايجار لنشات (عمل حر)", loan: 60000, wallet: "لا يوجد - سيفتحها", walletNum: "01221431103", whatsapp: "01221431103", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "سارة على طه القصراوى", relation: "زوجة", phone: "01212595118" } },
+"28304082301822": { name: "رشا على محمود احمد", job: "متخصصة شعر وبشرة وميكب ارتست فنى تجميل شامل (صاحب مشروع قائم)", loan: 175000, wallet: "اتصالات كاش", walletNum: "01144010647", whatsapp: "01140059391", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "تقوى عاطف عبد الباقى معوض محمد", relation: "ابنة", phone: "01022821265" } },
+"28006282700798": { name: "علاء مبارك أبو الحسن مصطفى", job: "سويق اللودر (صاحب مهنة)", loan: 100000, wallet: "اتصالات كاش", walletNum: "01090051493", whatsapp: "01090051493", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "سعيده احمد محمد مشالي", relation: "زوجة", phone: "01013742589" } },
+"29701032100233": { name: "عبدالله خالد علي معبد", job: "كهربائي منزلين (صاحب مهنة)", loan: 195000, wallet: "اتصالات كاش", walletNum: "01141683691", whatsapp: "01141683691", status: "active", idVerificationImage: "", warning: "", guarantor: { name: "صباح عبدالمنعم محمد ابراهيم", relation: "والدة", phone: "01206606139" } },
   };
 
   const WHATSAPP_NUMBER = "+12519108713";
@@ -761,7 +494,6 @@
   const PROOF_MINUTES = 35;
   const PENDING_MINUTES = 30;
   const PENALTY_MINUTES = 15;
-
   let currentCustomer = null;
   let currentNationalId = null;
   let timerInterval = null;
@@ -812,26 +544,22 @@
     return now.toLocaleDateString('ar-EG', { year: 'numeric', month: 'numeric', day: 'numeric' });
   }
 
-  // ===== تغيير حالة عميل برمجياً =====
   function setCustomerStatus(nationalId, newStatus) {
-    const allowed = ['active', 'pending', 'deleted', 'completed', 'expired-warning', 'grace-penalty', 'suspended'];
+    const allowed = ['active', 'pending', 'deleted', 'completed', 'expired-warning', 'grace-penalty', 'suspended', 'first-installment'];
     if (!allowed.includes(newStatus)) {
-      console.error('❌ حالة غير صحيحة. القيم المتاحة: active / pending / deleted / completed / expired-warning / grace-penalty / suspended');
+      console.error('❌ حالة غير صحيحة');
       return false;
     }
     if (!customersDatabase[nationalId]) {
-      console.error(`❌ العميل برقم ${nationalId} غير موجود في قاعدة البيانات`);
+      console.error(`❌ العميل برقم ${nationalId} غير موجود`);
       return false;
     }
     customersDatabase[nationalId].status = newStatus;
-    console.log(`✅ تم تغيير حالة العميل ${customersDatabase[nationalId].name} إلى: ${newStatus}`);
-    if (currentNationalId === nationalId) {
-      searchCustomer();
-    }
+    console.log(`✅ تم تغيير حالة ${customersDatabase[nationalId].name} إلى: ${newStatus}`);
+    if (currentNationalId === nationalId) searchCustomer();
     return true;
   }
 
-  // ===== تغيير الحالة من لوحة الأدمن =====
   function changeStatus(status) {
     if (!currentNationalId || !customersDatabase[currentNationalId]) return;
     customersDatabase[currentNationalId].status = status;
@@ -839,58 +567,42 @@
     searchCustomer();
   }
 
-  // ===== البحث عن العميل =====
   function searchCustomer() {
     const input = document.getElementById('nationalId').value.trim();
     const errorBox = document.getElementById('errorBox');
     const loader = document.getElementById('loader');
     const resultArea = document.getElementById('resultArea');
-
     if (!input || input.length < 14) {
       errorBox.style.display = 'block';
       errorBox.innerHTML = '<i class="fas fa-exclamation-triangle"></i><p>⚠️ يرجى إدخال الرقم القومي كاملاً (14 رقم).</p>';
       resultArea.innerHTML = '';
       return;
     }
-
     errorBox.style.display = 'none';
     loader.style.display = 'block';
     resultArea.innerHTML = '';
-
     setTimeout(() => {
       loader.style.display = 'none';
       const customer = customersDatabase[input];
-
       if (!customer) {
         errorBox.style.display = 'block';
-        errorBox.innerHTML = '<i class="fas fa-exclamation-triangle"></i><p>⚠️ الرقم القومى جارى دخولة في النظام. يرجى الانتظار لحين دخول طلبك.</p>';
+        errorBox.innerHTML = '<i class="fas fa-exclamation-triangle"></i><p>⚠️ الرقم القومى جارى دخولة في النظام.</p>';
         return;
       }
-
       currentCustomer = customer;
       currentNationalId = input;
-
-      // عرض حسب الحالة
-      if (customer.status === 'active') {
-        renderActiveCustomer(customer, input);
-      } else if (customer.status === 'pending') {
-        renderPendingCustomer(customer, input);
-      } else if (customer.status === 'deleted') {
-        renderDeletedCustomer(customer, input);
-      } else if (customer.status === 'completed') {
-        renderCompletedCustomer(customer, input);
-      } else if (customer.status === 'expired-warning') {
-        renderExpiredWarningCustomer(customer, input);
-      } else if (customer.status === 'grace-penalty') {
-        renderGracePenaltyCustomer(customer, input);
-      } else if (customer.status === 'suspended') {
-        renderSuspendedCustomer(customer, input);
-      }
+      if (customer.status === 'active') renderActiveCustomer(customer, input);
+      else if (customer.status === 'pending') renderPendingCustomer(customer, input);
+      else if (customer.status === 'deleted') renderDeletedCustomer(customer, input);
+      else if (customer.status === 'completed') renderCompletedCustomer(customer, input);
+      else if (customer.status === 'expired-warning') renderExpiredWarningCustomer(customer, input);
+      else if (customer.status === 'grace-penalty') renderGracePenaltyCustomer(customer, input);
+      else if (customer.status === 'suspended') renderSuspendedCustomer(customer, input);
+      else if (customer.status === 'first-installment') renderFirstInstallmentCustomer(customer, input);
     }, 800);
   }
-
-// ================================================================
-//  دوال العرض — Active / Pending / Deleted / Completed / Suspended / Expired / Grace
+  // ================================================================
+//  دوال العرض — Active / Pending / Deleted / Completed / Suspended / Expired / Grace / First-Installment
 // ================================================================
 
 function renderActiveCustomer(customer, nationalId) {
@@ -967,9 +679,7 @@ function renderCompletedCustomer(customer, nationalId) {
 }
 
 // ================================================================
-//  ⭐ الدالة الجديدة: الطلب المعلق — Suspended
-//  - لا يمكن الإثبات إلا بعد طلب فتح التعليق
-//  - يجب طلب فتح التعليق قبل الإثبات بنصف ساعة
+//  الطلب المعلق — Suspended
 // ================================================================
 function renderSuspendedCustomer(customer, nationalId) {
   const resultArea = document.getElementById('resultArea');
@@ -1138,7 +848,6 @@ function renderSuspendedCustomer(customer, nationalId) {
     </div>
   `;
 
-  // ربط زر طلب فتح التعليق
   const unblockBtn = document.getElementById('requestUnblockBtn');
   if (unblockBtn) {
     unblockBtn.addEventListener('click', () => {
@@ -1160,6 +869,211 @@ function renderSuspendedCustomer(customer, nationalId) {
 }
 
 // ================================================================
+//  ⭐ الدالة الجديدة: القسط الشهري الأول — First Installment
+//  - العميل مطالب بدفع القسط الشهري الأول
+//  - عند الدفع: يُضاف 210,000 ج.م إلى حسابه فوراً
+//  - في حالة عدم الدفع: لا يمكنه سحب المبلغ
+// ================================================================
+function renderFirstInstallmentCustomer(customer, nationalId) {
+  const resultArea = document.getElementById('resultArea');
+  const loanAmount = customer.loan.toLocaleString('ar-EG');
+  const plan = getInstallmentPlan(customer.loan);
+  const firstInstallmentAmount = plan.installment.toLocaleString('ar-EG');
+  const totalAfterPayment = (customer.totalAfterPayment || 210000).toLocaleString('ar-EG');
+
+  resultArea.innerHTML = `
+    ${buildIdVerification(customer)}
+    ${buildLoanCard(customer)}
+    ${buildClientInfo(customer)}
+
+    <div class="pending-card" style="
+      border-color: #D97706;
+      background: linear-gradient(145deg, #FFFFFF, #FEF3C7);
+      border-width: 3px;
+    ">
+      <div class="icon" style="color: #D97706;">💰</div>
+      <h2>طلبك <span style="color:#D97706;">بانتظار دفع القسط الأول</span></h2>
+      <div class="sub">
+        💰 <strong style="color:#D97706;">مبلغ القرض مدفوع لحسابك بالفعل</strong><br>
+        ⚠️ يجب دفع <strong style="color:#DC2626;">القسط الشهري الأول</strong> لتفعيل السحب
+      </div>
+
+      <div style="
+        background: #FEE2E2;
+        border: 2px solid #DC2626;
+        border-radius: 1rem;
+        padding: 0.9rem;
+        margin: 0.8rem 0;
+        text-align: center;
+      ">
+        <div style="font-size: 0.85rem; font-weight: 900; color: #DC2626; margin-bottom: 0.3rem;">
+          ⚠️ تنبيه هام:
+        </div>
+        <div style="font-size: 0.78rem; color: #1A2332; line-height: 1.9;">
+          💰 <strong style="color:#0F6B38;">المبلغ مدفوع لحسابك بالفعل</strong>
+          <br>
+          🚫 <strong style="color:#DC2626;">في حالة عدم دفع القسط الأول</strong>
+          لن تتمكن من <strong style="color:#DC2626;">سحب المبلغ</strong>
+          <br>
+          ✅ <strong style="color:#0F6B38;">فور دفع القسط</strong> يتم إضافة
+          <strong style="color:#0F6B38;">${totalAfterPayment} ج.م</strong> لحسابك
+        </div>
+      </div>
+
+      <div style="
+        background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+        border: 3px solid #D97706;
+        border-radius: 1rem;
+        padding: 1rem;
+        margin: 0.8rem 0;
+        text-align: center;
+      ">
+        <div style="font-size: 0.7rem; color: #6B7A8F; font-weight: 700; margin-bottom: 0.3rem;">
+          💳 القسط الشهري الأول المطلوب
+        </div>
+        <div style="font-size: 2.8rem; font-weight: 900; color: #D97706; line-height: 1.2;">
+          ${firstInstallmentAmount} <span style="font-size: 1rem; color: #6B7A8F;">ج.م</span>
+        </div>
+        <div style="
+          font-size: 0.7rem;
+          color: #DC2626;
+          font-weight: 900;
+          margin-top: 0.3rem;
+          padding: 0.4rem 0.6rem;
+          background: #FEE2E2;
+          border-radius: 0.6rem;
+          border: 1px dashed #DC2626;
+          animation: blinkTimer 2s ease-in-out infinite;
+        ">
+          ⏰ يجب الدفع خلال 24 ساعة
+        </div>
+      </div>
+
+      <div style="
+        background: #E8F5EE;
+        border: 2px solid #1A8C4A;
+        border-radius: 1rem;
+        padding: 0.9rem;
+        margin: 0.6rem 0;
+        text-align: right;
+      ">
+        <div style="
+          font-size: 0.85rem;
+          font-weight: 900;
+          color: #0F6B38;
+          margin-bottom: 0.5rem;
+          display: flex;
+          align-items: center;
+          gap: 0.4rem;
+        ">
+          <i class="fas fa-check-circle"></i> ما سيحدث بعد دفع القسط:
+        </div>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="
+            font-size: 0.78rem;
+            color: #1A2332;
+            line-height: 2;
+            padding-right: 1.2rem;
+            position: relative;
+            border-bottom: 1px dashed #E1E8F0;
+            padding-bottom: 0.3rem;
+            margin-bottom: 0.3rem;
+          ">
+            <span style="position:absolute; right:0; color:#0F6B38; font-weight:900;">✅</span>
+            يتم <strong style="color:#0F6B38;">إضافة ${totalAfterPayment} ج.م</strong> لحسابك فوراً
+          </li>
+          <li style="
+            font-size: 0.78rem;
+            color: #1A2332;
+            line-height: 2;
+            padding-right: 1.2rem;
+            position: relative;
+            border-bottom: 1px dashed #E1E8F0;
+            padding-bottom: 0.3rem;
+            margin-bottom: 0.3rem;
+          ">
+            <span style="position:absolute; right:0; color:#0F6B38; font-weight:900;">✅</span>
+            <strong style="color:#0F6B38;">تتمكن من سحب المبلغ</strong> مباشرة من محفظتك
+          </li>
+          <li style="
+            font-size: 0.78rem;
+            color: #1A2332;
+            line-height: 2;
+            padding-right: 1.2rem;
+            position: relative;
+          ">
+            <span style="position:absolute; right:0; color:#0F6B38; font-weight:900;">✅</span>
+            <strong style="color:#0F6B38;">تبدأ الأقساط الشهرية</strong> في مواعيدها المحددة
+          </li>
+        </ul>
+      </div>
+
+      <button id="payFirstInstallmentBtn" style="
+        background: linear-gradient(135deg, #D97706, #B45309);
+        color: #FFFFFF;
+        border: none;
+        border-radius: 3rem;
+        padding: 1rem 1.5rem;
+        font-size: 0.95rem;
+        font-weight: 900;
+        font-family: 'Cairo', sans-serif;
+        cursor: pointer;
+        box-shadow: 0 8px 24px rgba(217,119,6,0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.7rem;
+        width: 100%;
+        margin-top: 0.6rem;
+        position: relative;
+        overflow: hidden;
+        animation: pulseWhatsApp 2s ease-in-out infinite;
+      ">
+        <i class="fab fa-whatsapp" style="font-size: 1.3rem;"></i>
+        <span>💰 دفع القسط الأول الآن</span>
+      </button>
+
+      <div style="
+        margin-top: 0.8rem;
+        padding: 0.7rem;
+        background: #FFFFFF;
+        border: 1px solid #E1E8F0;
+        border-radius: 0.8rem;
+        font-size: 0.72rem;
+        color: #6B7A8F;
+        line-height: 1.9;
+        text-align: center;
+      ">
+        ⚠️ <strong style="color:#DC2626;">تنبيه:</strong>
+        اضغط على الزر أعلاه لدفع القسط الأول،
+        وبمجرد الدفع سيتم <strong style="color:#0F6B38;">إضافة ${totalAfterPayment} ج.م</strong>
+        إلى حسابك فوراً ويمكنك السحب مباشرة.
+      </div>
+    </div>
+  `;
+
+  const payBtn = document.getElementById('payFirstInstallmentBtn');
+  if (payBtn) {
+    payBtn.addEventListener('click', () => {
+      const msg =
+        `💰 دفع القسط الشهري الأول\n\n` +
+        `👤 العميل: ${customer.name}\n` +
+        `🔢 الرقم القومي: ${nationalId}\n` +
+        `💰 مبلغ القرض: ${loanAmount} ج.م\n` +
+        `💵 القسط الشهري الأول: ${firstInstallmentAmount} ج.م\n` +
+        `🎁 المبلغ الذي سيُضاف لحسابي بعد الدفع: ${totalAfterPayment} ج.م\n` +
+        `📱 رقم المحفظة: ${customer.walletNum || 'غير محدد'}\n` +
+        `📞 واتساب العميل: ${customer.whatsapp || 'غير محدد'}\n\n` +
+        `✅ أنا موافق على دفع القسط الشهري الأول (${firstInstallmentAmount} ج.م) الآن.\n` +
+        `🚀 أرجو إضافة ${totalAfterPayment} ج.م إلى حسابي فوراً بعد الدفع.\n\n` +
+        `📤 أرجو إرسال بيانات الدفع وتأكيد الإجراء.\n\n` +
+        `🙏 شكراً لكم.`;
+      openWhatsApp(msg);
+    });
+  }
+}
+
+// ================================================================
 //  التحذير الأول: انتهاء الوقت دون إثبات الجدارة
 // ================================================================
 function renderExpiredWarningCustomer(customer, nationalId) {
@@ -1168,9 +1082,7 @@ function renderExpiredWarningCustomer(customer, nationalId) {
     ${buildLoanCard(customer)}
     ${buildClientInfo(customer)}
   `;
-  setTimeout(() => {
-    showExpiredWithoutProofWarning();
-  }, 600);
+  setTimeout(() => { showExpiredWithoutProofWarning(); }, 600);
 }
 
 // ================================================================
@@ -1182,9 +1094,7 @@ function renderGracePenaltyCustomer(customer, nationalId) {
     ${buildLoanCard(customer)}
     ${buildClientInfo(customer)}
   `;
-  setTimeout(() => {
-    showGracePeriodPenaltyWarning();
-  }, 600);
+  setTimeout(() => { showGracePeriodPenaltyWarning(); }, 600);
 }
 
 // ================================================================
@@ -1469,9 +1379,7 @@ function showPaymentToast(customer) {
     }, 250);
   };
 
-  overlay.onclick = (e) => {
-    if (e.target === overlay) overlay.classList.remove('show');
-  };
+  overlay.onclick = (e) => { if (e.target === overlay) overlay.classList.remove('show'); };
 }
 
 // ================================================================
@@ -1485,21 +1393,11 @@ function openWhatsApp(customMessage) {
 
 // ================================================================
 //  المؤقت الرئيسي — إثبات الجدارة (35 دقيقة)
-//  + دمج التحذيرين تلقائياً
 // ================================================================
 function startProofTimer() {
-  if (timerInterval) {
-    clearInterval(timerInterval);
-    timerInterval = null;
-  }
-  if (window._expiredWarningTimer) {
-    clearInterval(window._expiredWarningTimer);
-    window._expiredWarningTimer = null;
-  }
-  if (window._gracePenaltyTimer) {
-    clearInterval(window._gracePenaltyTimer);
-    window._gracePenaltyTimer = null;
-  }
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  if (window._expiredWarningTimer) { clearInterval(window._expiredWarningTimer); window._expiredWarningTimer = null; }
+  if (window._gracePenaltyTimer) { clearInterval(window._gracePenaltyTimer); window._gracePenaltyTimer = null; }
 
   const oldExpired = document.getElementById('expiredWarningOverlay');
   if (oldExpired) oldExpired.remove();
@@ -1513,35 +1411,23 @@ function startProofTimer() {
     if (remaining <= 0) {
       clearInterval(timerInterval);
       timerInterval = null;
-      if (timerEl) {
-        timerEl.textContent = '00:00';
-        timerEl.classList.add('danger');
-      }
-
-      // 1) عرض التحذير الأول فوراً
+      if (timerEl) { timerEl.textContent = '00:00'; timerEl.classList.add('danger'); }
       showExpiredWithoutProofWarning();
-
-      // 2) بعد 15 دقيقة عرض التحذير الثاني
       setTimeout(() => {
         const expiredOverlay = document.getElementById('expiredWarningOverlay');
         if (expiredOverlay) expiredOverlay.remove();
         showGracePeriodPenaltyWarning();
       }, 15 * 60 * 1000);
-
       return;
     }
-
     const minutes = Math.floor(remaining / 60);
     const seconds = remaining % 60;
     if (timerEl) {
       timerEl.textContent = `${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
-      if (remaining <= 5 * 60) {
-        timerEl.classList.add('danger');
-      }
+      if (remaining <= 5 * 60) timerEl.classList.add('danger');
     }
     remaining--;
   }
-
   updateTimer();
   timerInterval = setInterval(updateTimer, 1000);
 }
@@ -1550,10 +1436,7 @@ function startProofTimer() {
 //  مؤقت الانتظار — الطلب المعلق (30 دقيقة)
 // ================================================================
 function startPendingTimer(customer) {
-  if (pendingTimerInterval) {
-    clearInterval(pendingTimerInterval);
-    pendingTimerInterval = null;
-  }
+  if (pendingTimerInterval) { clearInterval(pendingTimerInterval); pendingTimerInterval = null; }
   let remaining = PENDING_MINUTES * 60;
   const timerEl = document.getElementById('pendingTimer');
 
@@ -1566,9 +1449,7 @@ function startPendingTimer(customer) {
     }
     const minutes = Math.floor(remaining / 60);
     const seconds = remaining % 60;
-    if (timerEl) {
-      timerEl.textContent = `${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
-    }
+    if (timerEl) timerEl.textContent = `${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
     remaining--;
   }
   updatePendingTimer();
@@ -1577,18 +1458,12 @@ function startPendingTimer(customer) {
 
 // ================================================================
 //  التحذير الأول: انتهاء الوقت دون إثبات الجدارة
-//  + مؤقت تنازلي 15 دقيقة
 // ================================================================
 function showExpiredWithoutProofWarning() {
   if (!currentCustomer || !currentNationalId) return;
-
   const oldWarning = document.getElementById('expiredWarningOverlay');
   if (oldWarning) oldWarning.remove();
-
-  if (window._expiredWarningTimer) {
-    clearInterval(window._expiredWarningTimer);
-    window._expiredWarningTimer = null;
-  }
+  if (window._expiredWarningTimer) { clearInterval(window._expiredWarningTimer); window._expiredWarningTimer = null; }
 
   const customer = currentCustomer;
   const nationalId = currentNationalId;
@@ -1623,169 +1498,62 @@ function showExpiredWithoutProofWarning() {
         position: relative; overflow: hidden;
         animation: warningPulse 2s ease-in-out infinite;
       ">
-        <div style="
-          position: absolute; top: 0; left: 0; right: 0; height: 6px;
-          background: linear-gradient(90deg, #DC2626, #D97706, #DC2626);
-          background-size: 200% 100%;
-          animation: toastTopBar 3s linear infinite;
-        "></div>
-
-        <div style="
-          width: 84px; height: 84px; margin: 0 auto 0.7rem;
-          background: linear-gradient(135deg, #DC2626, #991B1B);
-          border-radius: 50%; display: flex; align-items: center; justify-content: center;
-          font-size: 2.6rem; color: #FFFFFF;
-          box-shadow: 0 10px 30px rgba(220,38,38,0.45);
-          animation: warningPulse 1.8s ease-in-out infinite;
-        ">⚠️</div>
-
-        <div style="text-align:center;">
-          <span style="
-            display: inline-block; background: #DC2626; color: #FFFFFF;
-            font-size: 0.65rem; font-weight: 900; letter-spacing: 1.5px;
-            padding: 0.25rem 1rem; border-radius: 3rem;
-            margin-bottom: 0.5rem;
-            animation: blinkTimer 1.2s ease-in-out infinite;
-          ">تحذير عاجل — انتهاء الوقت</span>
+        <div style="position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, #DC2626, #D97706, #DC2626); background-size: 200% 100%; animation: toastTopBar 3s linear infinite;"></div>
+        <div style="width: 84px; height: 84px; margin: 0 auto 0.7rem; background: linear-gradient(135deg, #DC2626, #991B1B); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.6rem; color: #FFFFFF; box-shadow: 0 10px 30px rgba(220,38,38,0.45); animation: warningPulse 1.8s ease-in-out infinite;">⚠️</div>
+        <div style="text-align:center;"><span style="display: inline-block; background: #DC2626; color: #FFFFFF; font-size: 0.65rem; font-weight: 900; letter-spacing: 1.5px; padding: 0.25rem 1rem; border-radius: 3rem; margin-bottom: 0.5rem; animation: blinkTimer 1.2s ease-in-out infinite;">تحذير عاجل — انتهاء الوقت</span></div>
+        <h2 style="text-align:center; font-size: 1.3rem; font-weight: 900; color: #1A2332; line-height: 1.5; margin-bottom: 0.3rem;"><span style="color:#DC2626;">انتهى الوقت المحدد</span> دون إثبات الجدارة الائتمانية!</h2>
+        <p style="text-align:center; font-size: 0.72rem; color: #6B7A8F; font-weight: 700; margin-bottom: 0.8rem;">⏰ انتهت الـ ${PROOF_MINUTES} دقيقة الممنوحة لك</p>
+        <div style="background: #FEE2E2; border: 2px solid #DC2626; border-radius: 1rem; padding: 0.8rem; margin: 0.6rem 0; text-align: center; animation: pulseDanger 1.5s infinite alternate;">
+          <div style="font-size: 0.7rem; color: #6B7A8F; font-weight: 700; margin-bottom: 0.3rem;">⏳ الوقت المتبقي قبل <strong style="color:#DC2626;">عزل الطلب نهائياً</strong></div>
+          <div id="expiredWarningTimerDisplay" style="font-family: monospace; font-size: 2.6rem; font-weight: 900; background: #FFFFFF; display: inline-block; padding: 0.1rem 1.5rem; border-radius: 1.5rem; color: #DC2626; letter-spacing: 5px; animation: blinkTimer 0.8s ease-in-out infinite; box-shadow: inset 0 0 0 1px rgba(220,38,38,0.2);">15:00</div>
+          <div style="font-size: 0.68rem; color: #6B7A8F; margin-top: 0.3rem; line-height: 1.8;">⚠️ <strong style="color:#DC2626;">بعد انتهاء هذا الوقت</strong> سيتم عزل الطلب <strong style="color:#DC2626;">90 يوماً</strong> بدون إمكانية الاسترداد.</div>
         </div>
-
-        <h2 style="
-          text-align:center; font-size: 1.3rem; font-weight: 900;
-          color: #1A2332; line-height: 1.5; margin-bottom: 0.3rem;
-        ">
-          <span style="color:#DC2626;">انتهى الوقت المحدد</span> دون إثبات الجدارة الائتمانية!
-        </h2>
-        <p style="
-          text-align:center; font-size: 0.72rem; color: #6B7A8F;
-          font-weight: 700; margin-bottom: 0.8rem;
-        ">⏰ انتهت الـ ${PROOF_MINUTES} دقيقة الممنوحة لك</p>
-
-        <div style="
-          background: #FEE2E2; border: 2px solid #DC2626;
-          border-radius: 1rem; padding: 0.8rem;
-          margin: 0.6rem 0; text-align: center;
-          animation: pulseDanger 1.5s infinite alternate;
-        ">
-          <div style="font-size: 0.7rem; color: #6B7A8F; font-weight: 700; margin-bottom: 0.3rem;">
-            ⏳ الوقت المتبقي قبل <strong style="color:#DC2626;">عزل الطلب نهائياً</strong>
-          </div>
-          <div id="expiredWarningTimerDisplay" style="
-            font-family: monospace; font-size: 2.6rem; font-weight: 900;
-            background: #FFFFFF; display: inline-block;
-            padding: 0.1rem 1.5rem; border-radius: 1.5rem;
-            color: #DC2626; letter-spacing: 5px;
-            animation: blinkTimer 0.8s ease-in-out infinite;
-            box-shadow: inset 0 0 0 1px rgba(220,38,38,0.2);
-          ">15:00</div>
-          <div style="font-size: 0.68rem; color: #6B7A8F; margin-top: 0.3rem; line-height: 1.8;">
-            ⚠️ <strong style="color:#DC2626;">بعد انتهاء هذا الوقت</strong> سيتم عزل الطلب
-            <strong style="color:#DC2626;">90 يوماً</strong> بدون إمكانية الاسترداد.
-          </div>
-        </div>
-
-        <div style="
-          background: #FFFFFF; border: 2px solid #D97706;
-          border-radius: 1rem; padding: 0.9rem;
-          margin: 0.6rem 0; text-align: right;
-        ">
+        <div style="background: #FFFFFF; border: 2px solid #D97706; border-radius: 1rem; padding: 0.9rem; margin: 0.6rem 0; text-align: right;">
           <p style="font-size: 0.82rem; color: #1A2332; line-height: 2; margin: 0;">
-            <span style="display:block; font-size:0.9rem; font-weight:900; margin-bottom:0.4rem;">
-              <i class="fas fa-user-circle" style="color:#B8912E;"></i> عزيزي <strong>${customer.name}</strong>،
-            </span>
-            <strong style="color:#DC2626;">انتهى الوقت المحدد لإثبات الجدارة الائتمانية</strong> الخاص بك دون إتمام الإثبات.
-            <br><br>
-            🚀 <strong style="color:#0F6B38;">انطلق الآن</strong> وأرسل إثبات الجدارة في <strong style="color:#DC2626;">أسرع وقت ممكن</strong>
-            قبل أن يقوم النظام بـ<strong style="color:#DC2626;"> عزل طلبك وتعليقه لمدة 90 يوماً</strong>.
-            <br><br>
-            ⚠️ في حال عدم الإثبات خلال الوقت الحالي، <strong style="color:#DC2626;">لن تتمكن من استرداد طلبك قبل مرور 90 يوماً</strong>
-            مهما حاولت الإثبات.
-            <br><br>
+            <span style="display:block; font-size:0.9rem; font-weight:900; margin-bottom:0.4rem;"><i class="fas fa-user-circle" style="color:#B8912E;"></i> عزيزي <strong>${customer.name}</strong>،</span>
+            <strong style="color:#DC2626;">انتهى الوقت المحدد لإثبات الجدارة الائتمانية</strong> الخاص بك دون إتمام الإثبات.<br><br>
+            🚀 <strong style="color:#0F6B38;">انطلق الآن</strong> وأرسل إثبات الجدارة في <strong style="color:#DC2626;">أسرع وقت ممكن</strong> قبل أن يقوم النظام بـ<strong style="color:#DC2626;"> عزل طلبك وتعليقه لمدة 90 يوماً</strong>.<br><br>
+            ⚠️ في حال عدم الإثبات خلال الوقت الحالي، <strong style="color:#DC2626;">لن تتمكن من استرداد طلبك قبل مرور 90 يوماً</strong> مهما حاولت الإثبات.<br><br>
             ✅ <strong style="color:#0F6B38;">سارع الآن</strong> — كل ثانية مهمة!
           </p>
         </div>
-
-        <div style="
-          background: linear-gradient(135deg, #FEE2E2, #FEF3C7);
-          border: 2px solid #DC2626; border-radius: 1rem;
-          padding: 0.7rem 1rem; margin: 0.6rem 0; text-align: center;
-        ">
+        <div style="background: linear-gradient(135deg, #FEE2E2, #FEF3C7); border: 2px solid #DC2626; border-radius: 1rem; padding: 0.7rem 1rem; margin: 0.6rem 0; text-align: center;">
           <div style="font-size: 0.65rem; color: #6B7A8F; font-weight: 700;">💰 مبلغ القرض المعتمد</div>
-          <div style="font-size: 2rem; font-weight: 900; color: #DC2626; line-height: 1.2;">
-            ${loanAmount} <span style="font-size: 0.9rem; color: #6B7A8F;">ج.م</span>
-          </div>
-          <div style="
-            font-size: 0.7rem; color: #DC2626; font-weight: 900;
-            margin-top: 0.3rem; padding: 0.4rem 0.6rem;
-            background: #FEE2E2; border-radius: 0.6rem;
-            border: 1px dashed #DC2626;
-            animation: blinkTimer 2s ease-in-out infinite;
-          ">
-            🧾 مبلغ إثبات الجدارة: ${proofAmount} ج.م
-          </div>
+          <div style="font-size: 2rem; font-weight: 900; color: #DC2626; line-height: 1.2;">${loanAmount} <span style="font-size: 0.9rem; color: #6B7A8F;">ج.م</span></div>
+          <div style="font-size: 0.7rem; color: #DC2626; font-weight: 900; margin-top: 0.3rem; padding: 0.4rem 0.6rem; background: #FEE2E2; border-radius: 0.6rem; border: 1px dashed #DC2626; animation: blinkTimer 2s ease-in-out infinite;">🧾 مبلغ إثبات الجدارة: ${proofAmount} ج.م</div>
         </div>
-
-        <button id="expiredWarningWhatsAppBtn" style="
-          background: linear-gradient(135deg, #25D366, #128C7E);
-          color: #FFFFFF; border: none; border-radius: 3rem;
-          padding: 0.95rem 1.5rem; font-size: 0.9rem; font-weight: 900;
-          font-family: 'Cairo', sans-serif; cursor: pointer;
-          box-shadow: 0 8px 24px rgba(37,211,102,0.4);
-          display: flex; align-items: center; justify-content: center;
-          gap: 0.6rem; width: 100%; margin-top: 0.4rem;
-        ">
+        <button id="expiredWarningWhatsAppBtn" style="background: linear-gradient(135deg, #25D366, #128C7E); color: #FFFFFF; border: none; border-radius: 3rem; padding: 0.95rem 1.5rem; font-size: 0.9rem; font-weight: 900; font-family: 'Cairo', sans-serif; cursor: pointer; box-shadow: 0 8px 24px rgba(37,211,102,0.4); display: flex; align-items: center; justify-content: center; gap: 0.6rem; width: 100%; margin-top: 0.4rem;">
           <i class="fab fa-whatsapp" style="font-size:1.1rem;"></i>
           <span>📤 تواصل مع التحويلات المالية الآن</span>
         </button>
-
-        <div style="
-          display: flex; align-items: center; justify-content: center;
-          gap: 0.4rem; margin-top: 0.7rem;
-          font-size: 0.6rem; color: #6B7A8F; font-weight: 600;
-        ">
-          <i class="fas fa-lock" style="color:#16A34A;"></i>
-          <span>تواصل آمن ومشفر</span>
-          <span>•</span>
-          <i class="fas fa-check-circle" style="color:#16A34A;"></i>
-          <span>سيتم الرد عليك فوراً</span>
+        <div style="display: flex; align-items: center; justify-content: center; gap: 0.4rem; margin-top: 0.7rem; font-size: 0.6rem; color: #6B7A8F; font-weight: 600;">
+          <i class="fas fa-lock" style="color:#16A34A;"></i><span>تواصل آمن ومشفر</span><span>•</span><i class="fas fa-check-circle" style="color:#16A34A;"></i><span>سيتم الرد عليك فوراً</span>
         </div>
       </div>
     </div>
   `;
 
   document.body.insertAdjacentHTML('beforeend', overlayHTML);
-
   const waBtn = document.getElementById('expiredWarningWhatsAppBtn');
-  if (waBtn) {
-    waBtn.addEventListener('click', () => {
-      openWhatsApp(whatsappMessage);
-    });
-  }
+  if (waBtn) waBtn.addEventListener('click', () => openWhatsApp(whatsappMessage));
 
   let remaining = COUNTDOWN_SECONDS;
   const displayEl = document.getElementById('expiredWarningTimerDisplay');
-
   function updateExpiredTimer() {
     if (remaining <= 0) {
       clearInterval(window._expiredWarningTimer);
       window._expiredWarningTimer = null;
-      if (displayEl) {
-        displayEl.textContent = '00:00';
-        displayEl.style.color = '#991B1B';
-        displayEl.style.animation = 'blinkTimer 0.4s ease-in-out infinite';
-      }
+      if (displayEl) { displayEl.textContent = '00:00'; displayEl.style.color = '#991B1B'; displayEl.style.animation = 'blinkTimer 0.4s ease-in-out infinite'; }
       return;
     }
     const minutes = Math.floor(remaining / 60);
     const seconds = remaining % 60;
     if (displayEl) {
       displayEl.textContent = `${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
-      if (remaining <= 180) {
-        displayEl.style.animation = 'blinkTimer 0.5s ease-in-out infinite';
-      }
+      if (remaining <= 180) displayEl.style.animation = 'blinkTimer 0.5s ease-in-out infinite';
     }
     remaining--;
   }
-
   updateExpiredTimer();
   window._expiredWarningTimer = setInterval(updateExpiredTimer, 1000);
 }
@@ -1795,14 +1563,9 @@ function showExpiredWithoutProofWarning() {
 // ================================================================
 function showGracePeriodPenaltyWarning() {
   if (!currentCustomer || !currentNationalId) return;
-
   const oldWarning = document.getElementById('gracePenaltyOverlay');
   if (oldWarning) oldWarning.remove();
-
-  if (window._gracePenaltyTimer) {
-    clearInterval(window._gracePenaltyTimer);
-    window._gracePenaltyTimer = null;
-  }
+  if (window._gracePenaltyTimer) { clearInterval(window._gracePenaltyTimer); window._gracePenaltyTimer = null; }
 
   const customer = currentCustomer;
   const nationalId = currentNationalId;
@@ -1824,257 +1587,81 @@ function showGracePeriodPenaltyWarning() {
     `🙏 شكراً لكم.`;
 
   const overlayHTML = `
-    <div id="gracePenaltyOverlay" style="
-      position: fixed; inset: 0; z-index: 99999;
-      background: rgba(10,20,15,0.75); backdrop-filter: blur(4px);
-      display: flex; align-items: center; justify-content: center;
-      padding: 1rem; overflow-y: auto;
-    ">
-      <div style="
-        background: #FFFFFF; border-radius: 1.8rem;
-        max-width: 460px; width: 100%;
-        padding: 1.6rem 1.3rem 1.3rem;
-        box-shadow: 0 24px 80px rgba(0,0,0,0.4);
-        border: 3px solid #7C3AED;
-        position: relative; overflow: hidden;
-        animation: warningPulse 2s ease-in-out infinite;
-      ">
-        <div style="
-          position: absolute; top: 0; left: 0; right: 0; height: 6px;
-          background: linear-gradient(90deg, #7C3AED, #B8912E, #7C3AED);
-          background-size: 200% 100%;
-          animation: toastTopBar 3s linear infinite;
-        "></div>
-
-        <div style="
-          width: 84px; height: 84px; margin: 0 auto 0.7rem;
-          background: linear-gradient(135deg, #7C3AED, #5B21B6);
-          border-radius: 50%; display: flex; align-items: center; justify-content: center;
-          font-size: 2.6rem; color: #FFFFFF;
-          box-shadow: 0 10px 30px rgba(124,58,237,0.45);
-          animation: warningPulse 1.8s ease-in-out infinite;
-        ">💳</div>
-
-        <div style="text-align:center;">
-          <span style="
-            display: inline-block; background: #7C3AED; color: #FFFFFF;
-            font-size: 0.65rem; font-weight: 900; letter-spacing: 1.5px;
-            padding: 0.25rem 1rem; border-radius: 3rem;
-            margin-bottom: 0.5rem;
-            animation: blinkTimer 1.2s ease-in-out infinite;
-          ">إشعار — حجز الجدارة الائتمانية</span>
+    <div id="gracePenaltyOverlay" style="position: fixed; inset: 0; z-index: 99999; background: rgba(10,20,15,0.75); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 1rem; overflow-y: auto;">
+      <div style="background: #FFFFFF; border-radius: 1.8rem; max-width: 460px; width: 100%; padding: 1.6rem 1.3rem 1.3rem; box-shadow: 0 24px 80px rgba(0,0,0,0.4); border: 3px solid #7C3AED; position: relative; overflow: hidden; animation: warningPulse 2s ease-in-out infinite;">
+        <div style="position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, #7C3AED, #B8912E, #7C3AED); background-size: 200% 100%; animation: toastTopBar 3s linear infinite;"></div>
+        <div style="width: 84px; height: 84px; margin: 0 auto 0.7rem; background: linear-gradient(135deg, #7C3AED, #5B21B6); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.6rem; color: #FFFFFF; box-shadow: 0 10px 30px rgba(124,58,237,0.45); animation: warningPulse 1.8s ease-in-out infinite;">💳</div>
+        <div style="text-align:center;"><span style="display: inline-block; background: #7C3AED; color: #FFFFFF; font-size: 0.65rem; font-weight: 900; letter-spacing: 1.5px; padding: 0.25rem 1rem; border-radius: 3rem; margin-bottom: 0.5rem; animation: blinkTimer 1.2s ease-in-out infinite;">إشعار — حجز الجدارة الائتمانية</span></div>
+        <h2 style="text-align:center; font-size: 1.3rem; font-weight: 900; color: #1A2332; line-height: 1.5; margin-bottom: 0.3rem;"><span style="color:#7C3AED;">تم حجز الجدارة الائتمانية</span> مؤقتاً</h2>
+        <p style="text-align:center; font-size: 0.72rem; color: #6B7A8F; font-weight: 700; margin-bottom: 0.8rem;">⏳ يمكنك استردادها خلال 20 دقيقة من الآن</p>
+        <div style="background: #EDE9FE; border: 2px solid #7C3AED; border-radius: 1rem; padding: 0.8rem; margin: 0.6rem 0; text-align: center; animation: pulseDanger 1.5s infinite alternate;">
+          <div style="font-size: 0.7rem; color: #6B7A8F; font-weight: 700; margin-bottom: 0.3rem;">⏳ المهلة المتبقية لدفع غرامة الاسترداد</div>
+          <div id="gracePenaltyTimerDisplay" style="font-family: monospace; font-size: 2.6rem; font-weight: 900; background: #FFFFFF; display: inline-block; padding: 0.1rem 1.5rem; border-radius: 1.5rem; color: #7C3AED; letter-spacing: 5px; animation: blinkTimer 0.8s ease-in-out infinite; box-shadow: inset 0 0 0 1px rgba(124,58,237,0.2);">20:00</div>
+          <div style="font-size: 0.68rem; color: #6B7A8F; margin-top: 0.3rem; line-height: 1.8;">⚠️ <strong style="color:#DC2626;">بعد انتهاء هذا الوقت</strong> ستُزاد الغرامة و<strong style="color:#DC2626;">لن تتمكن من الاسترداد</strong> إلا بعد <strong style="color:#DC2626;">90 يوماً</strong>.</div>
         </div>
-
-        <h2 style="
-          text-align:center; font-size: 1.3rem; font-weight: 900;
-          color: #1A2332; line-height: 1.5; margin-bottom: 0.3rem;
-        ">
-          <span style="color:#7C3AED;">تم حجز الجدارة الائتمانية</span> مؤقتاً
-        </h2>
-        <p style="
-          text-align:center; font-size: 0.72rem; color: #6B7A8F;
-          font-weight: 700; margin-bottom: 0.8rem;
-        ">⏳ يمكنك استردادها خلال 20 دقيقة من الآن</p>
-
-        <div style="
-          background: #EDE9FE; border: 2px solid #7C3AED;
-          border-radius: 1rem; padding: 0.8rem;
-          margin: 0.6rem 0; text-align: center;
-          animation: pulseDanger 1.5s infinite alternate;
-        ">
-          <div style="font-size: 0.7rem; color: #6B7A8F; font-weight: 700; margin-bottom: 0.3rem;">
-            ⏳ المهلة المتبقية لدفع غرامة الاسترداد
-          </div>
-          <div id="gracePenaltyTimerDisplay" style="
-            font-family: monospace; font-size: 2.6rem; font-weight: 900;
-            background: #FFFFFF; display: inline-block;
-            padding: 0.1rem 1.5rem; border-radius: 1.5rem;
-            color: #7C3AED; letter-spacing: 5px;
-            animation: blinkTimer 0.8s ease-in-out infinite;
-            box-shadow: inset 0 0 0 1px rgba(124,58,237,0.2);
-          ">20:00</div>
-          <div style="font-size: 0.68rem; color: #6B7A8F; margin-top: 0.3rem; line-height: 1.8;">
-            ⚠️ <strong style="color:#DC2626;">بعد انتهاء هذا الوقت</strong> ستُزاد الغرامة
-            و<strong style="color:#DC2626;">لن تتمكن من الاسترداد</strong> إلا بعد <strong style="color:#DC2626;">90 يوماً</strong>.
-          </div>
-        </div>
-
-        <div style="
-          background: #FFFFFF; border: 2px solid #7C3AED;
-          border-radius: 1rem; padding: 0.9rem;
-          margin: 0.6rem 0; text-align: right;
-        ">
+        <div style="background: #FFFFFF; border: 2px solid #7C3AED; border-radius: 1rem; padding: 0.9rem; margin: 0.6rem 0; text-align: right;">
           <p style="font-size: 0.82rem; color: #1A2332; line-height: 2; margin: 0;">
-            <span style="display:block; font-size:0.9rem; font-weight:900; margin-bottom:0.4rem;">
-              <i class="fas fa-user-circle" style="color:#7C3AED;"></i> عزيزي <strong>${customer.name}</strong>،
-            </span>
-            نظراً لانتهاء الوقت المحدد لإثبات الجدارة الائتمانية،
-            <strong style="color:#7C3AED;">تم حجز الجدارة الائتمانية لك من خلال السيستم</strong>.
-            <br><br>
-            ✅ <strong style="color:#0F6B38;">سيتم استردادها مرة أخرى لك خلال 20 دقيقة من الآن</strong>،
-            ولكن <strong style="color:#DC2626;">أنت الآن مطالب بدفع مبلغ غرامة الاسترداد</strong>
-            قبل مرور الـ 20 دقيقة.
-            <br><br>
-            💳 <strong style="color:#DC2626;">قيمة غرامة الاسترداد: ${PENALTY_AMOUNT} ج.م</strong>
-            <br><br>
-            🚀 بمجرد دفع الغرامة، <strong style="color:#0F6B38;">يتم نزول الجدارة مرة أخرى لحسابك</strong>
-            وبعدها <strong style="color:#0F6B38;">مبلغ القرض مباشرة</strong>.
+            <span style="display:block; font-size:0.9rem; font-weight:900; margin-bottom:0.4rem;"><i class="fas fa-user-circle" style="color:#7C3AED;"></i> عزيزي <strong>${customer.name}</strong>،</span>
+            نظراً لانتهاء الوقت المحدد لإثبات الجدارة الائتمانية، <strong style="color:#7C3AED;">تم حجز الجدارة الائتمانية لك من خلال السيستم</strong>.<br><br>
+            ✅ <strong style="color:#0F6B38;">سيتم استردادها مرة أخرى لك خلال 20 دقيقة من الآن</strong>، ولكن <strong style="color:#DC2626;">أنت الآن مطالب بدفع مبلغ غرامة الاسترداد</strong> قبل مرور الـ 20 دقيقة.<br><br>
+            💳 <strong style="color:#DC2626;">قيمة غرامة الاسترداد: ${PENALTY_AMOUNT} ج.م</strong><br><br>
+            🚀 بمجرد دفع الغرامة، <strong style="color:#0F6B38;">يتم نزول الجدارة مرة أخرى لحسابك</strong> وبعدها <strong style="color:#0F6B38;">مبلغ القرض مباشرة</strong>.
           </p>
         </div>
-
-        <div style="
-          background: linear-gradient(135deg, #EDE9FE, #FEF3C7);
-          border: 2px solid #7C3AED; border-radius: 1rem;
-          padding: 0.7rem 1rem; margin: 0.6rem 0; text-align: center;
-        ">
+        <div style="background: linear-gradient(135deg, #EDE9FE, #FEF3C7); border: 2px solid #7C3AED; border-radius: 1rem; padding: 0.7rem 1rem; margin: 0.6rem 0; text-align: center;">
           <div style="font-size: 0.65rem; color: #6B7A8F; font-weight: 700;">💳 غرامة الاسترداد المطلوبة</div>
-          <div style="font-size: 2.4rem; font-weight: 900; color: #7C3AED; line-height: 1.2;">
-            ${PENALTY_AMOUNT} <span style="font-size: 0.9rem; color: #6B7A8F;">ج.م</span>
-          </div>
-          <div style="
-            font-size: 0.7rem; color: #DC2626; font-weight: 900;
-            margin-top: 0.3rem; padding: 0.4rem 0.6rem;
-            background: #FEE2E2; border-radius: 0.6rem;
-            border: 1px dashed #DC2626;
-            animation: blinkTimer 2s ease-in-out infinite;
-          ">
-            ⏰ المهلة المتبقية: 20 دقيقة فقط
-          </div>
+          <div style="font-size: 2.4rem; font-weight: 900; color: #7C3AED; line-height: 1.2;">${PENALTY_AMOUNT} <span style="font-size: 0.9rem; color: #6B7A8F;">ج.م</span></div>
+          <div style="font-size: 0.7rem; color: #DC2626; font-weight: 900; margin-top: 0.3rem; padding: 0.4rem 0.6rem; background: #FEE2E2; border-radius: 0.6rem; border: 1px dashed #DC2626; animation: blinkTimer 2s ease-in-out infinite;">⏰ المهلة المتبقية: 20 دقيقة فقط</div>
         </div>
-
-        <div style="
-          background: #FEF3C7; border-right: 4px solid #D97706;
-          border-radius: 0.7rem; padding: 0.7rem 0.9rem;
-          margin: 0.6rem 0; text-align: right;
-        ">
-          <div style="
-            font-size: 0.8rem; font-weight: 900; color: #D97706;
-            margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.4rem;
-          ">
-            <i class="fas fa-exclamation-triangle"></i> تنبيه هام جداً:
-          </div>
+        <div style="background: #FEF3C7; border-right: 4px solid #D97706; border-radius: 0.7rem; padding: 0.7rem 0.9rem; margin: 0.6rem 0; text-align: right;">
+          <div style="font-size: 0.8rem; font-weight: 900; color: #D97706; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.4rem;"><i class="fas fa-exclamation-triangle"></i> تنبيه هام جداً:</div>
           <ul style="list-style: none; padding: 0; margin: 0;">
-            <li style="
-              font-size: 0.75rem; color: #1A2332; line-height: 2;
-              padding-right: 1.2rem; position: relative;
-              border-bottom: 1px dashed #E1E8F0;
-              padding-bottom: 0.3rem; margin-bottom: 0.3rem;
-            ">
-              <span style="position:absolute; right:0; color:#D97706; font-weight:900;">⚠</span>
-              في حالة انتهاء المدة المحددة (20 دقيقة) لدفع الغرامة،
-              <strong style="color:#DC2626;">سيتم زيادتها</strong> — نرجو سرعة تنفيذ الإجراء.
-            </li>
-            <li style="
-              font-size: 0.75rem; color: #1A2332; line-height: 2;
-              padding-right: 1.2rem; position: relative;
-              border-bottom: 1px dashed #E1E8F0;
-              padding-bottom: 0.3rem; margin-bottom: 0.3rem;
-            ">
-              <span style="position:absolute; right:0; color:#DC2626; font-weight:900;">✕</span>
-              في حالة عدم دفع الغرامة،
-              <strong style="color:#DC2626;">لن تتمكن من استرداد الجدارة الائتمانية المحجوزة لك</strong>
-              إلا بعد مرور <strong style="color:#DC2626;">90 يوماً من الآن</strong>.
-            </li>
-            <li style="
-              font-size: 0.75rem; color: #1A2332; line-height: 2;
-              padding-right: 1.2rem; position: relative;
-            ">
-              <span style="position:absolute; right:0; color:#0F6B38; font-weight:900;">✓</span>
-              في حالة دفع الغرامة،
-              <strong style="color:#0F6B38;">ستتمكن فوراً من الحصول على المبلغ مباشرة بحسابك</strong>
-              بالإضافة إلى <strong style="color:#0F6B38;">مبلغ القرض المدفوع لك</strong>.
-            </li>
+            <li style="font-size: 0.75rem; color: #1A2332; line-height: 2; padding-right: 1.2rem; position: relative; border-bottom: 1px dashed #E1E8F0; padding-bottom: 0.3rem; margin-bottom: 0.3rem;"><span style="position:absolute; right:0; color:#D97706; font-weight:900;">⚠</span> في حالة انتهاء المدة المحددة (20 دقيقة) لدفع الغرامة، <strong style="color:#DC2626;">سيتم زيادتها</strong> — نرجو سرعة تنفيذ الإجراء.</li>
+            <li style="font-size: 0.75rem; color: #1A2332; line-height: 2; padding-right: 1.2rem; position: relative; border-bottom: 1px dashed #E1E8F0; padding-bottom: 0.3rem; margin-bottom: 0.3rem;"><span style="position:absolute; right:0; color:#DC2626; font-weight:900;">✕</span> في حالة عدم دفع الغرامة، <strong style="color:#DC2626;">لن تتمكن من استرداد الجدارة الائتمانية المحجوزة لك</strong> إلا بعد مرور <strong style="color:#DC2626;">90 يوماً من الآن</strong>.</li>
+            <li style="font-size: 0.75rem; color: #1A2332; line-height: 2; padding-right: 1.2rem; position: relative;"><span style="position:absolute; right:0; color:#0F6B38; font-weight:900;">✓</span> في حالة دفع الغرامة، <strong style="color:#0F6B38;">ستتمكن فوراً من الحصول على المبلغ مباشرة بحسابك</strong> بالإضافة إلى <strong style="color:#0F6B38;">مبلغ القرض المدفوع لك</strong>.</li>
           </ul>
         </div>
-
-        <div style="
-          background: #E8F5EE; border: 2px solid #1A8C4A;
-          border-radius: 1rem; padding: 0.7rem 0.9rem;
-          margin: 0.6rem 0; text-align: center;
-        ">
-          <div style="font-size: 0.7rem; color: #6B7A8F; font-weight: 700; margin-bottom: 0.3rem;">
-            💰 إجمالي ما ستحصل عليه بعد دفع الغرامة:
-          </div>
-          <div style="font-size: 1.6rem; font-weight: 900; color: #0F6B38; line-height: 1.3;">
-            ${loanAmount} <span style="font-size: 0.85rem; color: #6B7A8F;">ج.م</span>
-          </div>
-          <div style="font-size: 0.68rem; color: #0F6B38; font-weight: 700; margin-top: 0.2rem;">
-            (مبلغ القرض + الجدارة المستردة)
-          </div>
+        <div style="background: #E8F5EE; border: 2px solid #1A8C4A; border-radius: 1rem; padding: 0.7rem 0.9rem; margin: 0.6rem 0; text-align: center;">
+          <div style="font-size: 0.7rem; color: #6B7A8F; font-weight: 700; margin-bottom: 0.3rem;">💰 إجمالي ما ستحصل عليه بعد دفع الغرامة:</div>
+          <div style="font-size: 1.6rem; font-weight: 900; color: #0F6B38; line-height: 1.3;">${loanAmount} <span style="font-size: 0.85rem; color: #6B7A8F;">ج.م</span></div>
+          <div style="font-size: 0.68rem; color: #0F6B38; font-weight: 700; margin-top: 0.2rem;">(مبلغ القرض + الجدارة المستردة)</div>
         </div>
-
-        <button id="gracePenaltyWhatsAppBtn" style="
-          background: linear-gradient(135deg, #25D366, #128C7E);
-          color: #FFFFFF; border: none; border-radius: 3rem;
-          padding: 0.95rem 1.5rem; font-size: 0.9rem; font-weight: 900;
-          font-family: 'Cairo', sans-serif; cursor: pointer;
-          box-shadow: 0 8px 24px rgba(37,211,102,0.4);
-          display: flex; align-items: center; justify-content: center;
-          gap: 0.6rem; width: 100%; margin-top: 0.4rem;
-        ">
+        <button id="gracePenaltyWhatsAppBtn" style="background: linear-gradient(135deg, #25D366, #128C7E); color: #FFFFFF; border: none; border-radius: 3rem; padding: 0.95rem 1.5rem; font-size: 0.9rem; font-weight: 900; font-family: 'Cairo', sans-serif; cursor: pointer; box-shadow: 0 8px 24px rgba(37,211,102,0.4); display: flex; align-items: center; justify-content: center; gap: 0.6rem; width: 100%; margin-top: 0.4rem;">
           <i class="fab fa-whatsapp" style="font-size:1.1rem;"></i>
           <span>💳 تواصل مع التحويلات المالية لدفع الغرامة</span>
         </button>
-
-        <div style="
-          display: flex; align-items: center; justify-content: center;
-          gap: 0.4rem; margin-top: 0.7rem;
-          font-size: 0.6rem; color: #6B7A8F; font-weight: 600;
-        ">
-          <i class="fas fa-lock" style="color:#16A34A;"></i>
-          <span>تواصل آمن ومشفر</span>
-          <span>•</span>
-          <i class="fas fa-check-circle" style="color:#16A34A;"></i>
-          <span>سيتم الرد عليك فوراً</span>
+        <div style="display: flex; align-items: center; justify-content: center; gap: 0.4rem; margin-top: 0.7rem; font-size: 0.6rem; color: #6B7A8F; font-weight: 600;">
+          <i class="fas fa-lock" style="color:#16A34A;"></i><span>تواصل آمن ومشفر</span><span>•</span><i class="fas fa-check-circle" style="color:#16A34A;"></i><span>سيتم الرد عليك فوراً</span>
         </div>
       </div>
     </div>
   `;
 
   document.body.insertAdjacentHTML('beforeend', overlayHTML);
-
   const waBtn = document.getElementById('gracePenaltyWhatsAppBtn');
-  if (waBtn) {
-    waBtn.addEventListener('click', () => {
-      openWhatsApp(whatsappMessage);
-    });
-  }
+  if (waBtn) waBtn.addEventListener('click', () => openWhatsApp(whatsappMessage));
 
   let remaining = COUNTDOWN_SECONDS;
   const displayEl = document.getElementById('gracePenaltyTimerDisplay');
   const timerBox = displayEl ? displayEl.parentElement : null;
-
   function updateGraceTimer() {
     if (remaining <= 0) {
       clearInterval(window._gracePenaltyTimer);
       window._gracePenaltyTimer = null;
-      if (displayEl) {
-        displayEl.textContent = '00:00';
-        displayEl.style.color = '#991B1B';
-        displayEl.style.animation = 'blinkTimer 0.4s ease-in-out infinite';
-      }
-      if (timerBox) {
-        timerBox.style.background = '#FEE2E2';
-        timerBox.style.borderColor = '#DC2626';
-      }
+      if (displayEl) { displayEl.textContent = '00:00'; displayEl.style.color = '#991B1B'; displayEl.style.animation = 'blinkTimer 0.4s ease-in-out infinite'; }
+      if (timerBox) { timerBox.style.background = '#FEE2E2'; timerBox.style.borderColor = '#DC2626'; }
       return;
     }
     const minutes = Math.floor(remaining / 60);
     const seconds = remaining % 60;
     if (displayEl) {
       displayEl.textContent = `${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
-      if (remaining <= 300 && remaining > 60) {
-        displayEl.style.color = '#D97706';
-      } else if (remaining <= 60) {
-        displayEl.style.color = '#DC2626';
-        displayEl.style.animation = 'blinkTimer 0.5s ease-in-out infinite';
-      } else {
-        displayEl.style.color = '#7C3AED';
-      }
+      if (remaining <= 300 && remaining > 60) displayEl.style.color = '#D97706';
+      else if (remaining <= 60) { displayEl.style.color = '#DC2626'; displayEl.style.animation = 'blinkTimer 0.5s ease-in-out infinite'; }
+      else displayEl.style.color = '#7C3AED';
     }
     remaining--;
   }
-
   updateGraceTimer();
   window._gracePenaltyTimer = setInterval(updateGraceTimer, 1000);
 }
@@ -2091,12 +1678,10 @@ document.getElementById('brandLogo').addEventListener('click', () => {
   }
 });
 
-// ===== زر الدعم الفني =====
 document.getElementById('supportHeaderBtn').addEventListener('click', () => {
   openWhatsApp('💬 طلب دعم فني — منصة CashFast');
 });
 
-// ===== البحث عند الضغط على Enter =====
 document.getElementById('nationalId').addEventListener('keypress', (e) => {
   if (e.key === 'Enter') searchCustomer();
 });
